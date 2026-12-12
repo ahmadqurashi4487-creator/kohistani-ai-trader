@@ -1,31 +1,75 @@
+
 <!DOCTYPE html>
-<html lang="ur">
+<html lang="ur" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kohistani AI Trader</title>
 <style>
-body {
-  background: #071426;
-  color: white;
-  font-family: Arial;
-  text-align: center;
-  padding: 30px;
-}
-h1 { color: #00e5a8; }
-button {
-  background: #00e5a8;
-  padding: 14px 25px;
-  border: none;
-  border-radius: 10px;
-  font-size: 17px;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#071525;color:white;font-family:Arial,sans-serif;text-align:center}
+header{background:#102b3d;padding:25px;color:#00e6a0}
+h1{font-size:26px}
+main{padding:15px;max-width:600px;margin:auto}
+.card{background:#10283a;padding:20px;margin:15px 0;border-radius:14px;border:1px solid #24506a}
+h2{color:#00e6a0}
+button{background:#00c98b;color:#041b19;border:0;padding:13px 20px;border-radius:8px;font-size:16px;font-weight:bold;margin:8px}
+input{padding:13px;width:90%;border-radius:8px;border:0;margin:8px;font-size:16px}
+.result{color:#00e6a0;font-size:19px;font-weight:bold}
+p{line-height:1.8}
+footer{padding:20px;color:#9bb3c2}
 </style>
 </head>
 <body>
-<h1>Kohistani AI Trader 🚀</h1>
-<h2>Welcome to AI Trading</h2>
-<p>Learn Trading in Urdu</p>
-<button>Start Learning</button>
+<header>
+<h1>⛰️ Kohistani AI Trader</h1>
+<p>Learn • Analyze • Practice</p>
+</header>
+<main>
+<div class="card">
+<h2>خوش آمدید!</h2>
+<p>اردو میں ٹریڈنگ سیکھیں اور Demo میں مشق کریں۔</p>
+</div>
+<div class="card">
+<h2>📚 Trading Course</h2>
+<p>1۔ Trading کیا ہے؟</p>
+<p>2۔ Candlestick کیا ہے؟</p>
+<p>3۔ Support اور Resistance</p>
+<p>4۔ Risk Management</p>
+<button onclick="alert('Trading Course جلد شامل ہوگا!')">Start Learning</button>
+</div>
+<div class="card">
+<h2>🤖 AI Market Analysis</h2>
+<p>یہ ابتدائی Demo سیکشن ہے۔ حقیقی مارکیٹ ڈیٹا ابھی منسلک نہیں ہے۔</p>
+<button onclick="alert('AI Analysis اگلے مرحلے میں تیار ہوگا۔')">Start Analysis</button>
+</div>
+<div class="card">
+<h2>📈 Demo Trading Calculator</h2>
+<p>اپنی فرضی رقم لکھیں:</p>
+<input id="money" type="number" placeholder="مثلاً 10000">
+<p>فرضی منافع فیصد لکھیں:</p>
+<input id="profit" type="number" placeholder="مثلاً 5">
+<button onclick="calculate()">Calculate</button>
+<p id="result" class="result"></p>
+</div>
+<div class="card">
+<h2>🛡️ Risk Management</h2>
+<p>ہمیشہ پہلے Demo میں مشق کریں۔</p>
+<p>بغیر علم کے حقیقی رقم خطرے میں نہ ڈالیں۔</p>
+</div>
+</main>
+<footer>Kohistani AI Trader © 2026</footer>
+<script>
+function calculate(){
+let m=Number(document.getElementById('money').value);
+let p=Number(document.getElementById('profit').value);
+if(m<=0 || p<0){
+document.getElementById('result').innerText='درست رقم اور فیصد لکھیں';
+return;
+}
+let gain=m*p/100;
+document.getElementById('result').innerText='فرضی منافع: '+gain+' | کل رقم: '+(m+gain);
+}
+</script>
 </body>
 </html>
