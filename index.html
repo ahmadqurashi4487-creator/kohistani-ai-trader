@@ -1,75 +1,213 @@
 
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<html lang="ur">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kohistani AI Trader</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#071525;color:white;font-family:Arial,sans-serif;text-align:center}
-header{background:#102b3d;padding:25px;color:#00e6a0}
-h1{font-size:26px}
-main{padding:15px;max-width:600px;margin:auto}
-.card{background:#10283a;padding:20px;margin:15px 0;border-radius:14px;border:1px solid #24506a}
-h2{color:#00e6a0}
-button{background:#00c98b;color:#041b19;border:0;padding:13px 20px;border-radius:8px;font-size:16px;font-weight:bold;margin:8px}
-input{padding:13px;width:90%;border-radius:8px;border:0;margin:8px;font-size:16px}
-.result{color:#00e6a0;font-size:19px;font-weight:bold}
-p{line-height:1.8}
-footer{padding:20px;color:#9bb3c2}
+body{margin:0;background:#071426;color:white;font-family:Arial,sans-serif;padding:20px}
+header{text-align:center;color:#00e6a0}
+h1{font-size:27px}
+.card{background:#122943;padding:18px;margin:15px 0;border-radius:14px}
+select,input,button{width:100%;padding:13px;margin-top:10px;border:0;border-radius:8px;font-size:16px}
+button{background:#00c98d;color:#001b17;font-weight:bold}
+p{line-height:1.7}
 </style>
 </head>
 <body>
 <header>
-<h1>⛰️ Kohistani AI Trader</h1>
-<p>Learn • Analyze • Practice</p>
+<h1>Kohistani AI Trader</h1>
+<p id="welcome">ٹریڈنگ سیکھیں، سمجھداری سے آگے بڑھیں</p>
 </header>
-<main>
+
 <div class="card">
-<h2>خوش آمدید!</h2>
-<p>اردو میں ٹریڈنگ سیکھیں اور Demo میں مشق کریں۔</p>
+<h2 id="languageTitle">اپنی زبان منتخب کریں</h2>
+<select id="language" onchange="changeLanguage()">
+<option value="ur">اردو</option>
+<option value="en">English</option>
+<option value="ar">العربية</option>
+<option value="es">Español</option>
+<option value="zh">中文</option>
+<option value="hi">हिन्दी</option>
+<option value="fr">Français</option>
+<option value="tr">Türkçe</option>
+</select>
 </div>
+
 <div class="card">
-<h2>📚 Trading Course</h2>
-<p>1۔ Trading کیا ہے؟</p>
-<p>2۔ Candlestick کیا ہے؟</p>
-<p>3۔ Support اور Resistance</p>
-<p>4۔ Risk Management</p>
-<button onclick="alert('Trading Course جلد شامل ہوگا!')">Start Learning</button>
+<h2 id="courseTitle">مکمل ٹریڈنگ کورس</h2>
+<div id="lessons"></div>
 </div>
+
 <div class="card">
-<h2>🤖 AI Market Analysis</h2>
-<p>یہ ابتدائی Demo سیکشن ہے۔ حقیقی مارکیٹ ڈیٹا ابھی منسلک نہیں ہے۔</p>
-<button onclick="alert('AI Analysis اگلے مرحلے میں تیار ہوگا۔')">Start Analysis</button>
+<h2 id="analysisTitle">AI مارکیٹ تجزیہ</h2>
+<p id="analysisText">یہ حصہ فی الحال حقیقی مارکیٹ ڈیٹا سے منسلک نہیں ہے۔</p>
 </div>
+
 <div class="card">
-<h2>📈 Demo Trading Calculator</h2>
-<p>اپنی فرضی رقم لکھیں:</p>
-<input id="money" type="number" placeholder="مثلاً 10000">
-<p>فرضی منافع فیصد لکھیں:</p>
-<input id="profit" type="number" placeholder="مثلاً 5">
-<button onclick="calculate()">Calculate</button>
-<p id="result" class="result"></p>
+<h2 id="demoTitle">ڈیمو ٹریڈنگ کیلکولیٹر</h2>
+<input type="number" id="amount" placeholder="رقم درج کریں">
+<input type="number" id="profit" placeholder="فرضی منافع فیصد">
+<button onclick="calculate()" id="calculateButton">حساب کریں</button>
+<p id="result"></p>
 </div>
+
 <div class="card">
-<h2>🛡️ Risk Management</h2>
-<p>ہمیشہ پہلے Demo میں مشق کریں۔</p>
-<p>بغیر علم کے حقیقی رقم خطرے میں نہ ڈالیں۔</p>
+<h2 id="riskTitle">رسک مینجمنٹ</h2>
+<p id="riskText">ہمیشہ نقصان کے خطرے کو سمجھیں اور اپنی استطاعت کے مطابق ڈیمو پریکٹس کریں۔</p>
 </div>
-</main>
-<footer>Kohistani AI Trader © 2026</footer>
+
 <script>
+const data={
+ur:{
+welcome:"ٹریڈنگ سیکھیں، سمجھداری سے آگے بڑھیں",
+language:"اپنی زبان منتخب کریں",
+course:"مکمل ٹریڈنگ کورس",
+analysis:"AI مارکیٹ تجزیہ",
+analysisText:"حقیقی مارکیٹ ڈیٹا ابھی منسلک نہیں ہے۔",
+demo:"ڈیمو ٹریڈنگ کیلکولیٹر",
+amount:"رقم درج کریں",
+profit:"فرضی منافع فیصد",
+calculate:"حساب کریں",
+risk:"رسک مینجمنٹ",
+riskText:"ہمیشہ نقصان کے خطرے کو سمجھیں۔",
+lessons:["ٹریڈنگ کا تعارف","فاریکس ٹریڈنگ","کرپٹو ٹریڈنگ","اسٹاک مارکیٹ","ٹیکنیکل اینالیسس","فَنڈامینٹل اینالیسس","رسک مینجمنٹ","اسلامک اور حلال ٹریڈنگ","ایڈوانس ٹریڈنگ حکمت عملیاں","ڈیمو پریکٹس"],
+result:"آپ کا فرضی منافع: "
+},
+en:{
+welcome:"Learn Trading, Move Forward Wisely",
+language:"Choose Your Language",
+course:"Complete Trading Course",
+analysis:"AI Market Analysis",
+analysisText:"Live market data is not connected yet.",
+demo:"Demo Trading Calculator",
+amount:"Enter Amount",
+profit:"Hypothetical Profit Percentage",
+calculate:"Calculate",
+risk:"Risk Management",
+riskText:"Always understand the risk of loss.",
+lessons:["Introduction to Trading","Forex Trading","Crypto Trading","Stock Market","Technical Analysis","Fundamental Analysis","Risk Management","Islamic and Halal Trading","Advanced Trading Strategies","Demo Practice"],
+result:"Your hypothetical profit: "
+},
+ar:{
+welcome:"تعلم التداول وتقدم بحكمة",
+language:"اختر لغتك",
+course:"دورة التداول الكاملة",
+analysis:"تحليل السوق بالذكاء الاصطناعي",
+analysisText:"بيانات السوق الحية غير متصلة بعد.",
+demo:"حاسبة التداول التجريبي",
+amount:"أدخل المبلغ",
+profit:"نسبة الربح الافتراضية",
+calculate:"احسب",
+risk:"إدارة المخاطر",
+riskText:"افهم دائمًا مخاطر الخسارة.",
+lessons:["مقدمة في التداول","تداول الفوركس","تداول العملات الرقمية","سوق الأسهم","التحليل الفني","التحليل الأساسي","إدارة المخاطر","التداول الإسلامي والحلال","استراتيجيات التداول المتقدمة","التدريب التجريبي"],
+result:"ربحك الافتراضي: "
+},
+es:{
+welcome:"Aprende trading y avanza con prudencia",
+language:"Elige tu idioma",
+course:"Curso completo de trading",
+analysis:"Análisis de mercado con IA",
+analysisText:"Los datos del mercado en vivo aún no están conectados.",
+demo:"Calculadora de trading demo",
+amount:"Introduce la cantidad",
+profit:"Porcentaje de beneficio hipotético",
+calculate:"Calcular",
+risk:"Gestión del riesgo",
+riskText:"Comprende siempre el riesgo de pérdida.",
+lessons:["Introducción al trading","Trading de Forex","Trading de criptomonedas","Mercado de acciones","Análisis técnico","Análisis fundamental","Gestión del riesgo","Trading islámico y halal","Estrategias avanzadas","Práctica demo"],
+result:"Tu beneficio hipotético: "
+},
+zh:{
+welcome:"学习交易，明智前进",
+language:"选择语言",
+course:"完整交易课程",
+analysis:"AI市场分析",
+analysisText:"实时市场数据尚未连接。",
+demo:"模拟交易计算器",
+amount:"输入金额",
+profit:"假设利润百分比",
+calculate:"计算",
+risk:"风险管理",
+riskText:"始终了解亏损风险。",
+lessons:["交易入门","外汇交易","加密货币交易","股票市场","技术分析","基本面分析","风险管理","伊斯兰与清真交易","高级交易策略","模拟练习"],
+result:"假设利润："
+},
+hi:{
+welcome:"ट्रेडिंग सीखें और समझदारी से आगे बढ़ें",
+language:"अपनी भाषा चुनें",
+course:"पूरा ट्रेडिंग कोर्स",
+analysis:"AI बाजार विश्लेषण",
+analysisText:"लाइव बाजार डेटा अभी जुड़ा नहीं है।",
+demo:"डेमो ट्रेडिंग कैलकुलेटर",
+amount:"राशि दर्ज करें",
+profit:"काल्पनिक लाभ प्रतिशत",
+calculate:"गणना करें",
+risk:"जोखिम प्रबंधन",
+riskText:"हमेशा नुकसान के जोखिम को समझें।",
+lessons:["ट्रेडिंग का परिचय","फॉरेक्स ट्रेडिंग","क्रिप्टो ट्रेडिंग","शेयर बाजार","तकनीकी विश्लेषण","मौलिक विश्लेषण","जोखिम प्रबंधन","इस्लामिक और हलाल ट्रेडिंग","उन्नत रणनीतियाँ","डेमो अभ्यास"],
+result:"आपका काल्पनिक लाभ: "
+},
+fr:{
+welcome:"Apprenez le trading et avancez avec prudence",
+language:"Choisissez votre langue",
+course:"Cours complet de trading",
+analysis:"Analyse du marché par IA",
+analysisText:"Les données du marché en direct ne sont pas encore connectées.",
+demo:"Calculateur de trading démo",
+amount:"Saisissez le montant",
+profit:"Pourcentage de profit hypothétique",
+calculate:"Calculer",
+risk:"Gestion des risques",
+riskText:"Comprenez toujours le risque de perte.",
+lessons:["Introduction au trading","Trading Forex","Trading crypto","Marché boursier","Analyse technique","Analyse fondamentale","Gestion des risques","Trading islamique et halal","Stratégies avancées","Pratique démo"],
+result:"Votre profit hypothétique : "
+},
+tr:{
+welcome:"Ticareti öğrenin, bilinçli ilerleyin",
+language:"Dilini seç",
+course:"Eksiksiz Ticaret Kursu",
+analysis:"Yapay Zeka Piyasa Analizi",
+analysisText:"Canlı piyasa verileri henüz bağlı değil.",
+demo:"Demo İşlem Hesaplayıcısı",
+amount:"Tutarı girin",
+profit:"Varsayımsal kâr yüzdesi",
+calculate:"Hesapla",
+risk:"Risk Yönetimi",
+riskText:"Her zaman zarar riskini anlayın.",
+lessons:["Ticarete Giriş","Forex Ticareti","Kripto Para Ticareti","Hisse Senedi Piyasası","Teknik Analiz","Temel Analiz","Risk Yönetimi","İslami ve Helal Ticaret","İleri Ticaret Stratejileri","Demo Alıştırma"],
+result:"Varsayımsal kârınız: "
+}
+};
+
+function changeLanguage(){
+const lang=document.getElementById("language").value;
+const d=data[lang];
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="ur"||lang==="ar"?"rtl":"ltr";
+document.getElementById("welcome").textContent=d.welcome;
+document.getElementById("languageTitle").textContent=d.language;
+document.getElementById("courseTitle").textContent=d.course;
+document.getElementById("analysisTitle").textContent=d.analysis;
+document.getElementById("analysisText").textContent=d.analysisText;
+document.getElementById("demoTitle").textContent=d.demo;
+document.getElementById("amount").placeholder=d.amount;
+document.getElementById("profit").placeholder=d.profit;
+document.getElementById("calculateButton").textContent=d.calculate;
+document.getElementById("riskTitle").textContent=d.risk;
+document.getElementById("riskText").textContent=d.riskText;
+document.getElementById("lessons").innerHTML=d.lessons.map((x,i)=>"<p>"+(i+1)+". "+x+"</p>").join("");
+}
 function calculate(){
-let m=Number(document.getElementById('money').value);
-let p=Number(document.getElementById('profit').value);
-if(m<=0 || p<0){
-document.getElementById('result').innerText='درست رقم اور فیصد لکھیں';
-return;
+const a=Number(document.getElementById("amount").value);
+const p=Number(document.getElementById("profit").value);
+if(a<=0||p<0){document.getElementById("result").textContent="درست رقم درج کریں";return;}
+const lang=document.getElementById("language").value;
+document.getElementById("result").textContent=data[lang].result+(a*p/100).toFixed(2);
 }
-let gain=m*p/100;
-document.getElementById('result').innerText='فرضی منافع: '+gain+' | کل رقم: '+(m+gain);
-}
+changeLanguage();
 </script>
 </body>
 </html>
