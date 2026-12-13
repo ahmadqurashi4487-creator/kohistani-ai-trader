@@ -216,6 +216,13 @@ scrolling="no">
 
 <h3 id="tradeResult">آپ کی Demo Trade یہاں دکھائی دے گی۔</h3>
  </section>
+ <section>
+<h2>📜 Trade History</h2>
+<p>آپ کی Demo Trades کا ریکارڈ:</p>
+<div id="tradeHistory">
+ابھی کوئی Trade موجود نہیں۔
+</div>
+ </section>
 <h2 id="riskTitle"></h2>
 <p id="riskDesc"></p>
 </section>
@@ -530,11 +537,12 @@ function setPriceAlert(){
  "<br>Current Value: $"+value.toFixed(2)+
  "<br>Profit/Loss: $"+profit.toFixed(2)+
  "<br>Change: "+percent.toFixed(2)+"%";
-  function saveWatchlist(){
+}
+
+function saveWatchlist(){
  const selected=document.querySelectorAll(
   'input[type="checkbox"]:checked'
  );
-
  const coins=Array.from(selected).map(item=>item.value);
  const result=document.getElementById("watchlistResult");
 
@@ -544,22 +552,43 @@ function setPriceAlert(){
  }
 
  result.textContent="آپ کی Watchlist: "+coins.join(", ");
- }  function demoTrade(action){
+}
+
+function demoTrade(action){
  const coin=document.getElementById("tradeCoin").value;
  const amount=Number(document.getElementById("tradeAmount").value);
  const result=document.getElementById("tradeResult");
+ const historyBox=document.getElementById("tradeHistory");
 
  if(!Number.isFinite(amount) || amount<=0){
   result.textContent="درست فرضی رقم درج کریں۔";
   return;
  }
 
- result.textContent=
- "Demo Order: "+action+
- " | Coin: "+coin+
- " | Amount: $"+amount.toFixed(2)+
- " | یہ حقیقی ٹریڈ نہیں ہے۔";
-  }}
+ const trade={
+  action:action,
+  coin:coin,
+  amount:amount,
+  date:new Date().toLocaleString()
+ };
+
+ let history=JSON.parse(
+  localStorage.getItem("kohistaniTradeHistory") || "[]"
+ );
+
+ history.unshift(trade);
+ localStorage.setItem(
+  "kohistaniTradeHistory",
+  JSON.stringify(history)
+ );
+
+ result.textContent="Demo Order: "+action+" | "+coin+" | $"+amount.toFixed(2);
+
+ historyBox.innerHTML=history.map(t=>
+  "<p>"+t.date+" — "+t.action+" — "+t.coin+
+  " — $"+t.amount.toFixed(2)+"</p>"
+ ).join("");
+}
 render();
 </script>
 </main>
