@@ -318,7 +318,8 @@ tr: [
 ]
 };
  let currentLesson = 0;
-
+let quizScore = 0;
+ let answeredLessons = [];
 const translations = {
 ur:["ابتدائی ٹریڈنگ کورس","آسان اسباق کے ذریعے ٹریڈنگ سیکھیں۔","کوئز شروع کریں","ڈیمو ٹریڈنگ کیلکولیٹر","یہ فرضی حساب ہے، حقیقی تجارت نہیں۔","فرضی سرمایہ","منافع یا نقصان فیصد","حساب کریں","AI مارکیٹ تجزیہ (ڈیمو)","یہ حقیقی AI یا لائیو ڈیٹا نہیں۔","قیمت اوپر جا رہی ہے","قیمت نیچے جا رہی ہے","قیمت ایک حد میں ہے","تجزیہ کریں","رسک مینجمنٹ","اپنا سارا سرمایہ ایک ٹریڈ میں نہ لگائیں۔","درست جواب! شاباش۔","درست رقم درج کریں۔"],
 en:["Beginner Trading Course","Learn trading through simple lessons.","Start Quiz","Demo Trading Calculator","This is a hypothetical calculation, not real trading.","Virtual Investment","Profit or Loss Percentage","Calculate","AI Market Analysis (Demo)","This is not real AI or live market data.","Price is going up","Price is going down","Price is moving sideways","Analyze","Risk Management","Do not invest all your money in one trade.","Correct answer! Well done.","Enter a valid amount."],
@@ -378,6 +379,8 @@ function openLesson(index){
 
 function calculate(){
  const lang=document.getElementById("language").value;
+ quizScore=0;
+answeredLessons=[];
  const t=translations[lang];
  const investment=Number(document.getElementById("investment").value);
  const change=Number(document.getElementById("change").value);
@@ -415,24 +418,27 @@ function showQuiz(){
   button.textContent=option;
   button.style.display="block";
   button.style.width="100%";
+button.onclick=()=>{
+ quiz.querySelectorAll("button").forEach(b=>b.disabled=true);
 
-  button.onclick=()=>{
-   const buttons=quiz.querySelectorAll("button");
-   buttons.forEach(b=>b.disabled=true);
+ const feedback=document.createElement("p");
 
-   const feedback=document.createElement("p");
+ if(option===lesson[3]){
+  if(!answeredLessons.includes(currentLesson)){
+   quizScore++;
+   answeredLessons.push(currentLesson);
+  }
+  feedback.textContent=translations[lang][16];
+ }else{
+  feedback.textContent="غلط جواب۔ درست جواب: "+lesson[3];
+ }
 
-   if(option===lesson[3]){
-    feedback.textContent=translations[lang][16];
-   }else{
-    feedback.textContent="غلط جواب۔ درست جواب: "+lesson[3];
-   }
+ const score=document.createElement("h3");
+ score.textContent="آپ کا اسکور: "+quizScore+" / 8";
 
-   quiz.appendChild(feedback);
-  };
-
-  quiz.appendChild(button);
- });
+ quiz.appendChild(feedback);
+ quiz.appendChild(score);
+};
 }
 function analyzeMarket(){
  const lang=document.getElementById("language").value;
