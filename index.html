@@ -223,6 +223,13 @@ scrolling="no">
 ابھی کوئی Trade موجود نہیں۔
 </div>
  </section>
+ <section>
+<h2>📊 Profit/Loss Dashboard</h2>
+<p>آپ کے Demo Trading کا مجموعی حساب:</p>
+<div id="profitLossDashboard">
+ابھی کوئی Trade موجود نہیں۔
+</div>
+</section>
 <h2 id="riskTitle"></h2>
 <p id="riskDesc"></p>
 </section>
@@ -585,9 +592,27 @@ function demoTrade(action){
  result.textContent="Demo Order: "+action+" | "+coin+" | $"+amount.toFixed(2);
 
  historyBox.innerHTML=history.map(t=>
+  updateProfitLossDashboard();
   "<p>"+t.date+" — "+t.action+" — "+t.coin+
   " — $"+t.amount.toFixed(2)+"</p>"
  ).join("");
+}function updateProfitLossDashboard(){
+ const history=JSON.parse(
+  localStorage.getItem("kohistaniTradeHistory") || "[]"
+ );
+
+ let buy=0;
+ let sell=0;
+
+ history.forEach(t=>{
+  if(t.action==="BUY") buy+=Number(t.amount);
+  if(t.action==="SELL") sell+=Number(t.amount);
+ });
+
+ document.getElementById("profitLossDashboard").innerHTML=
+  "Total BUY: $"+buy.toFixed(2)+
+  "<br>Total SELL: $"+sell.toFixed(2)+
+  "<br>BUY/SELL Difference: $"+(sell-buy).toFixed(2);
 }
 render();
 </script>
