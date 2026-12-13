@@ -374,21 +374,7 @@ function openLesson(index){
  document.getElementById("study").scrollIntoView({behavior:"smooth"});
 }
 
-function showQuiz(){
- const lang=document.getElementById("language").value;
- const lesson=courses[lang][currentLesson];
- const quiz=document.getElementById("quiz");
- quiz.innerHTML="";
- const question=document.createElement("h3");
- question.textContent=lesson[2];
- quiz.appendChild(question);
- const answer=document.createElement("button");
- answer.textContent=lesson[3];
- answer.onclick=()=>{
-  quiz.innerHTML="<p>"+translations[lang][16]+"</p>";
- };
- quiz.appendChild(answer);
-}
+
 
 function calculate(){
  const lang=document.getElementById("language").value;
@@ -403,7 +389,51 @@ function calculate(){
  const total=investment+(investment*change/100);
  result.textContent=total.toFixed(2);
 }
+function showQuiz(){
+ const lang=document.getElementById("language").value;
+ const lesson=courses[lang][currentLesson];
+ const quiz=document.getElementById("quiz");
 
+ quiz.innerHTML="";
+
+ const question=document.createElement("h3");
+ question.textContent=lesson[2];
+ quiz.appendChild(question);
+
+ const wrongAnswers=[...new Set(
+  courses[lang]
+   .map(item=>item[3])
+   .filter(answer=>answer!==lesson[3])
+ )].slice(0,3);
+
+ const options=[lesson[3],...wrongAnswers];
+
+ options.sort(()=>Math.random()-0.5);
+
+ options.forEach(option=>{
+  const button=document.createElement("button");
+  button.textContent=option;
+  button.style.display="block";
+  button.style.width="100%";
+
+  button.onclick=()=>{
+   const buttons=quiz.querySelectorAll("button");
+   buttons.forEach(b=>b.disabled=true);
+
+   const feedback=document.createElement("p");
+
+   if(option===lesson[3]){
+    feedback.textContent=translations[lang][16];
+   }else{
+    feedback.textContent="غلط جواب۔ درست جواب: "+lesson[3];
+   }
+
+   quiz.appendChild(feedback);
+  };
+
+  quiz.appendChild(button);
+ });
+}
 function analyzeMarket(){
  const lang=document.getElementById("language").value;
  const t=translations[lang];
