@@ -3,16 +3,18 @@
 <html lang="ur">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kohistani AI Trader</title>
 <style>
-body{margin:0;background:#071426;color:white;font-family:Arial,sans-serif;padding:20px}
+body{margin:0;background:#071426;color:white;font-family:Arial;padding:16px}
 header{text-align:center;color:#00e6a0}
-h1{font-size:27px}
-.card{background:#122943;padding:18px;margin:15px 0;border-radius:14px}
-select,input,button{width:100%;padding:13px;margin-top:10px;border:0;border-radius:8px;font-size:16px}
-button{background:#00c98d;color:#001b17;font-weight:bold}
-p{line-height:1.7}
+.card{background:#142b45;padding:17px;margin:14px 0;border-radius:13px}
+button,select{width:100%;padding:13px;margin:7px 0;border:0;border-radius:8px;font-size:16px}
+button{background:#00d69a;color:#00251b;font-weight:bold}
+select{background:white;color:#111}
+.lesson{background:#203d5c;padding:12px;border-radius:8px;margin:8px 0}
+.small{color:#b9cce0;line-height:1.7}
+#lecture{line-height:1.9;white-space:pre-line}
 </style>
 </head>
 <body>
@@ -22,8 +24,8 @@ p{line-height:1.7}
 </header>
 
 <div class="card">
-<h2 id="languageTitle">اپنی زبان منتخب کریں</h2>
-<select id="language" onchange="changeLanguage()">
+<h2 id="languageHeading">زبان منتخب کریں</h2>
+<select id="language" onchange="render()">
 <option value="ur">اردو</option>
 <option value="en">English</option>
 <option value="ar">العربية</option>
@@ -36,178 +38,153 @@ p{line-height:1.7}
 </div>
 
 <div class="card">
-<h2 id="courseTitle">مکمل ٹریڈنگ کورس</h2>
-<div id="lessons"></div>
+<h2 id="courseHeading">ابتدائی ٹریڈنگ کورس</h2>
+<p id="courseInfo" class="small">ہر سبق کھولیں، پڑھیں اور آخر میں سوال حل کریں۔</p>
+<div id="lessonList"></div>
+</div>
+
+<div class="card" id="lessonCard" hidden>
+<h2 id="lessonTitle"></h2>
+<p id="lecture"></p>
+<button onclick="showQuiz()" id="quizButton">سبق کا کوئز شروع کریں</button>
+<div id="quizArea"></div>
 </div>
 
 <div class="card">
-<h2 id="analysisTitle">AI مارکیٹ تجزیہ</h2>
-<p id="analysisText">یہ حصہ فی الحال حقیقی مارکیٹ ڈیٹا سے منسلک نہیں ہے۔</p>
-</div>
-
-<div class="card">
-<h2 id="demoTitle">ڈیمو ٹریڈنگ کیلکولیٹر</h2>
-<input type="number" id="amount" placeholder="رقم درج کریں">
-<input type="number" id="profit" placeholder="فرضی منافع فیصد">
-<button onclick="calculate()" id="calculateButton">حساب کریں</button>
+<h2 id="demoHeading">ڈیمو منافع کیلکولیٹر</h2>
+<input id="amount" type="number" placeholder="رقم">
+<input id="percent" type="number" placeholder="فرضی منافع فیصد">
+<button onclick="calc()" id="calcButton">حساب کریں</button>
 <p id="result"></p>
 </div>
 
 <div class="card">
-<h2 id="riskTitle">رسک مینجمنٹ</h2>
-<p id="riskText">ہمیشہ نقصان کے خطرے کو سمجھیں اور اپنی استطاعت کے مطابق ڈیمو پریکٹس کریں۔</p>
+<h2 id="riskHeading">رسک مینجمنٹ</h2>
+<p id="riskInfo">حقیقی رقم لگانے سے پہلے ڈیمو پریکٹس کریں۔</p>
 </div>
 
 <script>
-const data={
-ur:{
-welcome:"ٹریڈنگ سیکھیں، سمجھداری سے آگے بڑھیں",
-language:"اپنی زبان منتخب کریں",
-course:"مکمل ٹریڈنگ کورس",
-analysis:"AI مارکیٹ تجزیہ",
-analysisText:"حقیقی مارکیٹ ڈیٹا ابھی منسلک نہیں ہے۔",
-demo:"ڈیمو ٹریڈنگ کیلکولیٹر",
-amount:"رقم درج کریں",
-profit:"فرضی منافع فیصد",
-calculate:"حساب کریں",
-risk:"رسک مینجمنٹ",
-riskText:"ہمیشہ نقصان کے خطرے کو سمجھیں۔",
-lessons:["ٹریڈنگ کا تعارف","فاریکس ٹریڈنگ","کرپٹو ٹریڈنگ","اسٹاک مارکیٹ","ٹیکنیکل اینالیسس","فَنڈامینٹل اینالیسس","رسک مینجمنٹ","اسلامک اور حلال ٹریڈنگ","ایڈوانس ٹریڈنگ حکمت عملیاں","ڈیمو پریکٹس"],
-result:"آپ کا فرضی منافع: "
+const lessons=[
+{
+en:"Introduction to Trading",ur:"ٹریڈنگ کا تعارف",
+enText:"Trading means buying and selling financial assets such as shares, currencies or cryptocurrencies.\n\nA trader tries to benefit from changes in market prices. Prices can rise or fall, so trading always involves risk.\n\nExample: If you buy an asset for 100 and sell it for 110, your gross profit is 10 before fees.\n\nImportant: Never trade money you cannot afford to lose.",
+urText:"ٹریڈنگ کا مطلب مالی اثاثوں کی خرید و فروخت ہے، جیسے شیئرز، کرنسی یا کرپٹو کرنسی۔\n\nٹریڈر مارکیٹ کی قیمتوں میں تبدیلی سے فائدہ اٹھانے کی کوشش کرتا ہے۔ قیمت اوپر بھی جا سکتی ہے اور نیچے بھی، اس لیے ٹریڈنگ میں ہمیشہ خطرہ ہوتا ہے۔\n\nمثال: آپ کوئی چیز 100 روپے میں خریدیں اور 110 روپے میں فروخت کریں تو فیس سے پہلے 10 روپے منافع ہوگا۔\n\nاہم بات: کبھی بھی وہ رقم ٹریڈنگ میں نہ لگائیں جس کے نقصان کو برداشت نہ کر سکیں۔",
+q:"What is trading?",a:["Buying and selling assets","Saving passwords","Sending emails"],correct:0
 },
-en:{
-welcome:"Learn Trading, Move Forward Wisely",
-language:"Choose Your Language",
-course:"Complete Trading Course",
-analysis:"AI Market Analysis",
-analysisText:"Live market data is not connected yet.",
-demo:"Demo Trading Calculator",
-amount:"Enter Amount",
-profit:"Hypothetical Profit Percentage",
-calculate:"Calculate",
-risk:"Risk Management",
-riskText:"Always understand the risk of loss.",
-lessons:["Introduction to Trading","Forex Trading","Crypto Trading","Stock Market","Technical Analysis","Fundamental Analysis","Risk Management","Islamic and Halal Trading","Advanced Trading Strategies","Demo Practice"],
-result:"Your hypothetical profit: "
+{
+en:"Understanding Markets",ur:"مارکیٹ کو سمجھنا",
+enText:"A financial market is a place or system where buyers and sellers exchange assets.\n\nExamples include the stock market, forex market and cryptocurrency market.\n\nEach market has different rules, opening hours, costs and risks. Learn how a market works before participating.",
+urText:"مالی مارکیٹ ایک ایسا نظام ہے جہاں خریدار اور فروخت کرنے والے اثاثوں کا تبادلہ کرتے ہیں۔\n\nمثالوں میں اسٹاک مارکیٹ، فاریکس مارکیٹ اور کرپٹو مارکیٹ شامل ہیں۔\n\nہر مارکیٹ کے اصول، اوقات، اخراجات اور خطرات مختلف ہوتے ہیں۔ حصہ لینے سے پہلے اس مارکیٹ کو سمجھیں۔",
+q:"Which is a financial market?",a:["Stock market","Kitchen","Classroom"],correct:0
 },
-ar:{
-welcome:"تعلم التداول وتقدم بحكمة",
-language:"اختر لغتك",
-course:"دورة التداول الكاملة",
-analysis:"تحليل السوق بالذكاء الاصطناعي",
-analysisText:"بيانات السوق الحية غير متصلة بعد.",
-demo:"حاسبة التداول التجريبي",
-amount:"أدخل المبلغ",
-profit:"نسبة الربح الافتراضية",
-calculate:"احسب",
-risk:"إدارة المخاطر",
-riskText:"افهم دائمًا مخاطر الخسارة.",
-lessons:["مقدمة في التداول","تداول الفوركس","تداول العملات الرقمية","سوق الأسهم","التحليل الفني","التحليل الأساسي","إدارة المخاطر","التداول الإسلامي والحلال","استراتيجيات التداول المتقدمة","التدريب التجريبي"],
-result:"ربحك الافتراضي: "
+{
+en:"Candlestick Charts",ur:"کینڈل اسٹک چارٹ",
+enText:"Candlestick charts show price movement during a selected time period.\n\nA candle shows the opening price, closing price, highest price and lowest price.\n\nA green candle commonly means the closing price was higher than the opening price. A red candle commonly means it was lower. Chart colors can be customized.",
+urText:"کینڈل اسٹک چارٹ ایک مخصوص وقت کے دوران قیمت کی حرکت دکھاتا ہے۔\n\nایک کینڈل میں چار اہم قیمتیں ہوتی ہیں: آغاز، اختتام، سب سے زیادہ اور سب سے کم قیمت۔\n\nعام طور پر سبز کینڈل کا مطلب ہے کہ اختتامی قیمت آغاز سے زیادہ تھی، جبکہ سرخ کینڈل اس کے برعکس ہوتی ہے۔",
+q:"What does a candlestick show?",a:["Price movement","Weather","Phone battery"],correct:0
 },
-es:{
-welcome:"Aprende trading y avanza con prudencia",
-language:"Elige tu idioma",
-course:"Curso completo de trading",
-analysis:"Análisis de mercado con IA",
-analysisText:"Los datos del mercado en vivo aún no están conectados.",
-demo:"Calculadora de trading demo",
-amount:"Introduce la cantidad",
-profit:"Porcentaje de beneficio hipotético",
-calculate:"Calcular",
-risk:"Gestión del riesgo",
-riskText:"Comprende siempre el riesgo de pérdida.",
-lessons:["Introducción al trading","Trading de Forex","Trading de criptomonedas","Mercado de acciones","Análisis técnico","Análisis fundamental","Gestión del riesgo","Trading islámico y halal","Estrategias avanzadas","Práctica demo"],
-result:"Tu beneficio hipotético: "
+{
+en:"Support and Resistance",ur:"سپورٹ اور ریزسٹنس",
+enText:"Support is a price area where buying interest may become stronger.\n\nResistance is a price area where selling interest may become stronger.\n\nThese are zones, not guaranteed barriers. Prices can break through them.",
+urText:"سپورٹ قیمت کا وہ علاقہ ہے جہاں خریداری کا دباؤ بڑھ سکتا ہے۔\n\nریزسٹنس وہ علاقہ ہے جہاں فروخت کا دباؤ بڑھ سکتا ہے۔\n\nیہ یقینی دیواریں نہیں ہیں۔ قیمت ان سطحوں کو توڑ کر آگے بھی جا سکتی ہے۔",
+q:"What is resistance?",a:["A possible selling pressure area","A guaranteed profit","A bank account"],correct:0
 },
-zh:{
-welcome:"学习交易，明智前进",
-language:"选择语言",
-course:"完整交易课程",
-analysis:"AI市场分析",
-analysisText:"实时市场数据尚未连接。",
-demo:"模拟交易计算器",
-amount:"输入金额",
-profit:"假设利润百分比",
-calculate:"计算",
-risk:"风险管理",
-riskText:"始终了解亏损风险。",
-lessons:["交易入门","外汇交易","加密货币交易","股票市场","技术分析","基本面分析","风险管理","伊斯兰与清真交易","高级交易策略","模拟练习"],
-result:"假设利润："
+{
+en:"Trend Analysis",ur:"ٹرینڈ کا تجزیہ",
+enText:"A trend describes the general direction of prices.\n\nAn uptrend has rising highs and rising lows. A downtrend has falling highs and falling lows. A sideways market moves within a range.\n\nTrends can change, so always manage risk.",
+urText:"ٹرینڈ سے مراد قیمتوں کی عمومی سمت ہے۔\n\nاپ ٹرینڈ میں قیمت کے بلند مقامات اور کم مقامات اوپر جاتے ہیں۔ ڈاؤن ٹرینڈ میں یہ نیچے جاتے ہیں۔ سائیڈ وے مارکیٹ ایک حد کے اندر حرکت کرتی ہے۔\n\nٹرینڈ بدل سکتا ہے، اس لیے خطرے کا خیال رکھیں۔",
+q:"What is an uptrend?",a:["Rising highs and lows","Falling prices only","No market movement"],correct:0
 },
-hi:{
-welcome:"ट्रेडिंग सीखें और समझदारी से आगे बढ़ें",
-language:"अपनी भाषा चुनें",
-course:"पूरा ट्रेडिंग कोर्स",
-analysis:"AI बाजार विश्लेषण",
-analysisText:"लाइव बाजार डेटा अभी जुड़ा नहीं है।",
-demo:"डेमो ट्रेडिंग कैलकुलेटर",
-amount:"राशि दर्ज करें",
-profit:"काल्पनिक लाभ प्रतिशत",
-calculate:"गणना करें",
-risk:"जोखिम प्रबंधन",
-riskText:"हमेशा नुकसान के जोखिम को समझें।",
-lessons:["ट्रेडिंग का परिचय","फॉरेक्स ट्रेडिंग","क्रिप्टो ट्रेडिंग","शेयर बाजार","तकनीकी विश्लेषण","मौलिक विश्लेषण","जोखिम प्रबंधन","इस्लामिक और हलाल ट्रेडिंग","उन्नत रणनीतियाँ","डेमो अभ्यास"],
-result:"आपका काल्पनिक लाभ: "
+{
+en:"Technical Analysis",ur:"ٹیکنیکل اینالیسس",
+enText:"Technical analysis studies price charts and trading volume to understand market behavior.\n\nTraders may use trend lines, support, resistance and indicators.\n\nNo indicator predicts the future perfectly. Use more than one source of information and test ideas in a demo account.",
+urText:"ٹیکنیکل اینالیسس میں قیمت کے چارٹ اور ٹریڈنگ والیوم کا مطالعہ کیا جاتا ہے۔\n\nٹریڈر ٹرینڈ لائن، سپورٹ، ریزسٹنس اور انڈیکیٹرز استعمال کر سکتے ہیں۔\n\nکوئی بھی انڈیکیٹر مستقبل کی مکمل پیش گوئی نہیں کرتا۔ ڈیمو اکاؤنٹ میں اپنی حکمت عملی آزمائیں۔",
+q:"Does an indicator guarantee profit?",a:["No","Yes","Always"],correct:0
 },
-fr:{
-welcome:"Apprenez le trading et avancez avec prudence",
-language:"Choisissez votre langue",
-course:"Cours complet de trading",
-analysis:"Analyse du marché par IA",
-analysisText:"Les données du marché en direct ne sont pas encore connectées.",
-demo:"Calculateur de trading démo",
-amount:"Saisissez le montant",
-profit:"Pourcentage de profit hypothétique",
-calculate:"Calculer",
-risk:"Gestion des risques",
-riskText:"Comprenez toujours le risque de perte.",
-lessons:["Introduction au trading","Trading Forex","Trading crypto","Marché boursier","Analyse technique","Analyse fondamentale","Gestion des risques","Trading islamique et halal","Stratégies avancées","Pratique démo"],
-result:"Votre profit hypothétique : "
+{
+en:"Fundamental Analysis",ur:"فَنڈامینٹل اینالیسس",
+enText:"Fundamental analysis studies the factors that may affect an asset's value.\n\nFor companies, these can include revenue, costs, debt and business outlook. For currencies, economic data and central bank decisions can matter.\n\nResearch carefully and remember that unexpected events can change prices.",
+urText:"فَنڈامینٹل اینالیسس میں ان عوامل کا مطالعہ کیا جاتا ہے جو کسی اثاثے کی قدر پر اثر ڈال سکتے ہیں۔\n\nکمپنیوں کے لیے آمدنی، اخراجات، قرض اور کاروباری حالات اہم ہو سکتے ہیں۔ کرنسیوں کے لیے معاشی اعداد و شمار اور مرکزی بینک کے فیصلے اہم ہوتے ہیں۔\n\nتحقیق کریں اور یاد رکھیں کہ اچانک واقعات قیمت بدل سکتے ہیں۔",
+q:"What can affect a company's value?",a:["Revenue and debt","Phone wallpaper","Favorite color"],correct:0
 },
-tr:{
-welcome:"Ticareti öğrenin, bilinçli ilerleyin",
-language:"Dilini seç",
-course:"Eksiksiz Ticaret Kursu",
-analysis:"Yapay Zeka Piyasa Analizi",
-analysisText:"Canlı piyasa verileri henüz bağlı değil.",
-demo:"Demo İşlem Hesaplayıcısı",
-amount:"Tutarı girin",
-profit:"Varsayımsal kâr yüzdesi",
-calculate:"Hesapla",
-risk:"Risk Yönetimi",
-riskText:"Her zaman zarar riskini anlayın.",
-lessons:["Ticarete Giriş","Forex Ticareti","Kripto Para Ticareti","Hisse Senedi Piyasası","Teknik Analiz","Temel Analiz","Risk Yönetimi","İslami ve Helal Ticaret","İleri Ticaret Stratejileri","Demo Alıştırma"],
-result:"Varsayımsal kârınız: "
+{
+en:"Risk Management",ur:"رسک مینجمنٹ",
+enText:"Risk management means planning how much you can afford to lose.\n\nTraders may set a stop-loss and limit the size of each position. Never assume a stop-loss removes every risk; gaps and execution issues can occur.\n\nProtecting your capital matters more than chasing quick profits.",
+urText:"رسک مینجمنٹ کا مطلب پہلے سے طے کرنا ہے کہ آپ کتنا نقصان برداشت کر سکتے ہیں۔\n\nٹریڈر اسٹاپ لاس استعمال کر سکتے ہیں اور ہر ٹریڈ کا حجم محدود رکھ سکتے ہیں۔ اسٹاپ لاس بھی ہر خطرہ ختم نہیں کرتا، کیونکہ قیمت اچانک بدل سکتی ہے۔\n\nجلدی منافع کے پیچھے بھاگنے سے زیادہ اہم سرمایہ محفوظ رکھنا ہے۔",
+q:"What is the purpose of risk management?",a:["Limit possible losses","Guarantee profit","Remove all market risk"],correct:0
+},
+{
+en:"Trading Psychology",ur:"ٹریڈنگ سائیکالوجی",
+enText:"Trading psychology is about emotions and decision-making.\n\nFear can make traders exit too early. Greed can make them take excessive risks. A written trading plan can help maintain discipline.\n\nAvoid revenge trading after a loss. Take a break and review your decisions.",
+urText:"ٹریڈنگ سائیکالوجی میں جذبات اور فیصلوں کا مطالعہ کیا جاتا ہے۔\n\nخوف کی وجہ سے ٹریڈر جلدی باہر نکل سکتا ہے۔ لالچ اسے ضرورت سے زیادہ خطرہ لینے پر مجبور کر سکتا ہے۔ تحریری ٹریڈنگ پلان نظم و ضبط میں مدد دیتا ہے۔\n\nنقصان کے بعد غصے میں فوراً دوبارہ ٹریڈ نہ کریں۔ وقفہ لیں اور اپنے فیصلوں کا جائزہ لیں۔",
+q:"What can help trading discipline?",a:["A written trading plan","Revenge trading","Blind guessing"],correct:0
+},
+{
+en:"Demo Trading and Practice",ur:"ڈیمو ٹریڈنگ اور پریکٹس",
+enText:"A demo account uses simulated money to practice trading.\n\nIt can help beginners learn how orders, charts and strategies work without risking real funds. Demo results do not guarantee the same results in live markets.\n\nKeep a journal of your trades and review both wins and losses.",
+urText:"ڈیمو اکاؤنٹ میں فرضی رقم استعمال ہوتی ہے تاکہ ٹریڈنگ کی مشق کی جا سکے۔\n\nاس سے نئے لوگ آرڈر، چارٹ اور حکمت عملی سیکھ سکتے ہیں، بغیر حقیقی رقم خطرے میں ڈالے۔ ڈیمو کے نتائج حقیقی مارکیٹ کے نتائج کی ضمانت نہیں ہوتے۔\n\nاپنی ٹریڈز کا ریکارڈ رکھیں اور منافع اور نقصان دونوں کا جائزہ لیں۔",
+q:"What does a demo account use?",a:["Simulated money","Your salary","Borrowed money"],correct:0
 }
+];
+
+const translations={
+ur:{welcome:"ٹریڈنگ سیکھیں، سمجھداری سے آگے بڑھیں",language:"زبان منتخب کریں",course:"ابتدائی ٹریڈنگ کورس",info:"ہر سبق کھولیں، پڑھیں اور آخر میں سوال حل کریں۔",demo:"ڈیمو منافع کیلکولیٹر",amount:"رقم درج کریں",percent:"فرضی منافع فیصد",calc:"حساب کریں",risk:"رسک مینجمنٹ",riskInfo:"حقیقی رقم لگانے سے پہلے ڈیمو پریکٹس کریں۔",quiz:"سبق کا کوئز شروع کریں",result:"آپ کا جواب"},
+en:{welcome:"Learn Trading, Move Forward Wisely",language:"Choose Language",course:"Beginner Trading Course",info:"Open each lesson, read and answer the question.",demo:"Demo Profit Calculator",amount:"Enter amount",percent:"Hypothetical profit percentage",calc:"Calculate",risk:"Risk Management",riskInfo:"Practice with a demo before risking real money.",quiz:"Start Lesson Quiz",result:"Your answer"},
+ar:{welcome:"تعلم التداول بحكمة",language:"اختر اللغة",course:"دورة المبتدئين",info:"افتح الدروس واقرأ وأجب عن الأسئلة.",demo:"حاسبة الأرباح التجريبية",amount:"أدخل المبلغ",percent:"نسبة الربح الافتراضية",calc:"احسب",risk:"إدارة المخاطر",riskInfo:"تدرب تجريبياً قبل المخاطرة بأموال حقيقية.",quiz:"ابدأ الاختبار",result:"إجابتك"},
+es:{welcome:"Aprende trading con prudencia",language:"Elige idioma",course:"Curso para principiantes",info:"Abre las lecciones y responde las preguntas.",demo:"Calculadora demo",amount:"Introduce cantidad",percent:"Porcentaje hipotético",calc:"Calcular",risk:"Gestión del riesgo",riskInfo:"Practica antes de arriesgar dinero real.",quiz:"Iniciar cuestionario",result:"Tu respuesta"},
+zh:{welcome:"学习交易，谨慎前进",language:"选择语言",course:"初学者课程",info:"打开课程并回答问题。",demo:"模拟利润计算器",amount:"输入金额",percent:"假设利润百分比",calc:"计算",risk:"风险管理",riskInfo:"使用模拟账户练习。",quiz:"开始测验",result:"你的答案"},
+hi:{welcome:"समझदारी से ट्रेडिंग सीखें",language:"भाषा चुनें",course:"शुरुआती ट्रेडिंग कोर्स",info:"पाठ खोलें और प्रश्नों के उत्तर दें।",demo:"डेमो लाभ कैलकुलेटर",amount:"राशि दर्ज करें",percent:"काल्पनिक लाभ प्रतिशत",calc:"गणना करें",risk:"जोखिम प्रबंधन",riskInfo:"वास्तविक धन लगाने से पहले अभ्यास करें।",quiz:"क्विज शुरू करें",result:"आपका जवाब"},
+fr:{welcome:"Apprenez le trading prudemment",language:"Choisir la langue",course:"Cours débutant",info:"Ouvrez les leçons et répondez aux questions.",demo:"Calculateur démo",amount:"Saisir le montant",percent:"Pourcentage hypothétique",calc:"Calculer",risk:"Gestion des risques",riskInfo:"Entraînez-vous avant de risquer de l'argent.",quiz:"Commencer le quiz",result:"Votre réponse"},
+tr:{welcome:"Bilinçli şekilde ticaret öğrenin",language:"Dil seçin",course:"Başlangıç kursu",info:"Dersleri açın ve soruları cevaplayın.",demo:"Demo kâr hesaplayıcı",amount:"Tutarı girin",percent:"Varsayımsal kâr yüzdesi",calc:"Hesapla",risk:"Risk yönetimi",riskInfo:"Gerçek para kullanmadan önce pratik yapın.",quiz:"Teste başla",result:"Cevabınız"}
 };
 
-function changeLanguage(){
+let current=0;
+let selectedQuestion=false;
+function render(){
 const lang=document.getElementById("language").value;
-const d=data[lang];
+const t=translations[lang];
 document.documentElement.lang=lang;
 document.documentElement.dir=lang==="ur"||lang==="ar"?"rtl":"ltr";
-document.getElementById("welcome").textContent=d.welcome;
-document.getElementById("languageTitle").textContent=d.language;
-document.getElementById("courseTitle").textContent=d.course;
-document.getElementById("analysisTitle").textContent=d.analysis;
-document.getElementById("analysisText").textContent=d.analysisText;
-document.getElementById("demoTitle").textContent=d.demo;
-document.getElementById("amount").placeholder=d.amount;
-document.getElementById("profit").placeholder=d.profit;
-document.getElementById("calculateButton").textContent=d.calculate;
-document.getElementById("riskTitle").textContent=d.risk;
-document.getElementById("riskText").textContent=d.riskText;
-document.getElementById("lessons").innerHTML=d.lessons.map((x,i)=>"<p>"+(i+1)+". "+x+"</p>").join("");
+document.getElementById("welcome").textContent=t.welcome;
+document.getElementById("languageHeading").textContent=t.language;
+document.getElementById("courseHeading").textContent=t.course;
+document.getElementById("courseInfo").textContent=t.info;
+document.getElementById("demoHeading").textContent=t.demo;
+document.getElementById("amount").placeholder=t.amount;
+document.getElementById("percent").placeholder=t.percent;
+document.getElementById("calcButton").textContent=t.calc;
+document.getElementById("riskHeading").textContent=t.risk;
+document.getElementById("riskInfo").textContent=t.riskInfo;
+document.getElementById("quizButton").textContent=t.quiz;
+document.getElementById("lessonList").innerHTML=lessons.map((l,i)=>`<div class="lesson"><b>${i+1}. ${l[lang]||l.en}</b><button onclick="openLesson(${i})">${lang==="ur"?"سبق کھولیں":lang==="en"?"Open Lesson":"فتح الدرس / Open"}</button></div>`).join("");
 }
-function calculate(){
-const a=Number(document.getElementById("amount").value);
-const p=Number(document.getElementById("profit").value);
-if(a<=0||p<0){document.getElementById("result").textContent="درست رقم درج کریں";return;}
+function openLesson(i){
+current=i;
 const lang=document.getElementById("language").value;
-document.getElementById("result").textContent=data[lang].result+(a*p/100).toFixed(2);
+const l=lessons[i];
+document.getElementById("lessonCard").hidden=false;
+document.getElementById("lessonTitle").textContent=(i+1)+". "+(l[lang]||l.en);
+document.getElementById("lecture").textContent=lang==="ur"?l.urText:l.enText;
+document.getElementById("quizArea").innerHTML="";
+document.getElementById("lessonCard").scrollIntoView({behavior:"smooth"});
 }
-changeLanguage();
+function showQuiz(){
+const lang=document.getElementById("language").value;
+const l=lessons[current];
+document.getElementById("quizArea").innerHTML="<h3>"+(lang==="ur"?"سوال: ": "Question: ")+l.q+"</h3>"+l.a.map((a,i)=>`<button onclick="answer(${i})">${a}</button>`).join("");
+}
+function answer(i){
+const l=lessons[current];
+const correct=i===l.correct;
+document.getElementById("quizArea").innerHTML=correct?"<h3 style='color:#00e6a0'>"+(document.getElementById("language").value==="ur"?"شاباش! درست جواب":"Correct! Well done")+"</h3>":"<h3 style='color:#ff9d9d'>"+(document.getElementById("language").value==="ur"?"دوبارہ کوشش کریں":"Try again")+"</h3>";
+}
+function calc(){
+const a=Number(document.getElementById("amount").value);
+const p=Number(document.getElementById("percent").value);
+if(a<=0||p<0){document.getElementById("result").textContent="درست رقم درج کریں";return;}
+document.getElementById("result").textContent="فرضی منافع: "+(a*p/100).toFixed(2)+" | کل رقم: "+(a+a*p/100).toFixed(2);
+}
+render();
 </script>
 </body>
 </html>
