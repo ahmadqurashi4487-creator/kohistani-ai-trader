@@ -199,6 +199,23 @@ scrolling="no">
 
 <h3 id="watchlistResult">آپ کی فہرست یہاں دکھائی دے گی۔</h3>
  </section>
+ <section>
+<h2>💹 Demo Trading System</h2>
+<p>یہ صرف فرضی ٹریڈنگ ہے، حقیقی پیسے استعمال نہیں ہوں گے۔</p>
+
+<select id="tradeCoin">
+<option value="Bitcoin">Bitcoin</option>
+<option value="Ethereum">Ethereum</option>
+<option value="Solana">Solana</option>
+</select>
+
+<input id="tradeAmount" type="number" placeholder="فرضی رقم (USD)">
+
+<button onclick="demoTrade('BUY')">BUY</button>
+<button onclick="demoTrade('SELL')">SELL</button>
+
+<h3 id="tradeResult">آپ کی Demo Trade یہاں دکھائی دے گی۔</h3>
+ </section>
 <h2 id="riskTitle"></h2>
 <p id="riskDesc"></p>
 </section>
@@ -527,7 +544,22 @@ function setPriceAlert(){
  }
 
  result.textContent="آپ کی Watchlist: "+coins.join(", ");
- }                              }
+ }  function demoTrade(action){
+ const coin=document.getElementById("tradeCoin").value;
+ const amount=Number(document.getElementById("tradeAmount").value);
+ const result=document.getElementById("tradeResult");
+
+ if(!Number.isFinite(amount) || amount<=0){
+  result.textContent="درست فرضی رقم درج کریں۔";
+  return;
+ }
+
+ result.textContent=
+ "Demo Order: "+action+
+ " | Coin: "+coin+
+ " | Amount: $"+amount.toFixed(2)+
+ " | یہ حقیقی ٹریڈ نہیں ہے۔";
+  }}
 render();
 </script>
 </main>
