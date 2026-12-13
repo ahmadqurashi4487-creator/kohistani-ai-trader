@@ -186,6 +186,19 @@ scrolling="no">
 
 <h3 id="portfolioResult">آپ کا منافع یا نقصان یہاں آئے گا۔</h3>
  </section>
+ <section>
+<h2>⭐ My Crypto Watchlist</h2>
+<p>اپنے پسندیدہ کوائن منتخب کریں۔</p>
+
+<label><input type="checkbox" value="Bitcoin"> Bitcoin</label><br>
+<label><input type="checkbox" value="Ethereum"> Ethereum</label><br>
+<label><input type="checkbox" value="Solana"> Solana</label><br>
+<label><input type="checkbox" value="Binance Coin"> Binance Coin</label><br>
+
+<button onclick="saveWatchlist()">Save Watchlist</button>
+
+<h3 id="watchlistResult">آپ کی فہرست یہاں دکھائی دے گی۔</h3>
+ </section>
 <h2 id="riskTitle"></h2>
 <p id="riskDesc"></p>
 </section>
@@ -500,7 +513,21 @@ function setPriceAlert(){
  "<br>Current Value: $"+value.toFixed(2)+
  "<br>Profit/Loss: $"+profit.toFixed(2)+
  "<br>Change: "+percent.toFixed(2)+"%";
-                                }
+  function saveWatchlist(){
+ const selected=document.querySelectorAll(
+  'input[type="checkbox"]:checked'
+ );
+
+ const coins=Array.from(selected).map(item=>item.value);
+ const result=document.getElementById("watchlistResult");
+
+ if(coins.length===0){
+  result.textContent="براہ کرم کم از کم ایک کوائن منتخب کریں۔";
+  return;
+ }
+
+ result.textContent="آپ کی Watchlist: "+coins.join(", ");
+ }                              }
 render();
 </script>
 </main>
