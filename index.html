@@ -157,70 +157,6 @@ tr: [
 };
 
 let currentLesson = 0;
-
-function render(){
- const lang = document.getElementById("language").value;
- const lessons = courses[lang] || courses.ur;
- const box = document.getElementById("lessons");
- box.innerHTML = "";
- lessons.forEach((lesson,index)=>{
-  const button = document.createElement("button");
-  button.textContent = (index+1)+". "+lesson[0];
-  button.onclick = ()=>openLesson(index);
-  box.appendChild(button);
- });
- document.getElementById("study").style.display="none";
- document.getElementById("courseTitle").textContent =
- lang==="en"?"Beginner Trading Course":
- lang==="ar"?"دورة التداول للمبتدئين":"ابتدائی ٹریڈنگ کورس";
-}
-
-function openLesson(index){
- currentLesson=index;
- const lang=document.getElementById("language").value;
- const lesson=courses[lang][index];
- document.getElementById("study").style.display="block";
- document.getElementById("lessonTitle").textContent=lesson[0];
- document.getElementById("content").textContent=lesson[1];
- document.getElementById("quiz").innerHTML="";
- document.getElementById("quizButton").style.display="inline-block";
- document.getElementById("study").scrollIntoView({behavior:"smooth"});
-}
-
-function showQuiz(){
- const lang=document.getElementById("language").value;
- const lesson=courses[lang][currentLesson];
- const quiz=document.getElementById("quiz");
- quiz.innerHTML="";
- const question=document.createElement("h3");
- question.textContent=lesson[2];
- quiz.appendChild(question);
- const answer=document.createElement("button");
- answer.textContent=lesson[3];
- answer.onclick=()=>{quiz.innerHTML="<p>درست جواب! شاباش۔</p>";};
- quiz.appendChild(answer);
-}
-
-function calculate(){
- const investment=Number(document.getElementById("investment").value);
- const change=Number(document.getElementById("change").value);
- const result=document.getElementById("result");
- if(investment<=0 || !Number.isFinite(change)){
-  result.textContent="درست رقم درج کریں۔";
-  return;
- }
- const profit=investment*change/100;
- result.textContent="فرضی نتیجہ: "+(investment+profit).toFixed(2);
-}
-
-function analyzeMarket(){
- const trend=document.getElementById("trend").value;
- const price=Number(document.getElementById("price").value);
- const result=document.getElementById("analysisResult");
- if(price<=0){
-  result.textContent="براہ کرم درست قیمت درج کریں۔";
-  return;
- }
  let message=trend==="up"?"قیمت اوپر جانے کا رجحان دکھا رہی ہے۔":
  trend==="down"?"قیمت نیچے جانے کا رجحان دکھا رہی ہے۔":
  "قیمت ایک حد میں حرکت کر رہی ہے۔";
@@ -237,3 +173,6 @@ render();
 </footer>
 </body>
 </html>
+
+
+
