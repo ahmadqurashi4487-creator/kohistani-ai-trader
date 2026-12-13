@@ -151,6 +151,21 @@ scrolling="no">
 
 <p id="alertStatus">No alert set</p>
  </section>
+ <section>
+<h2>🤖 AI Trading Signals (Demo)</h2>
+<p>یہ تعلیمی ڈیمو سگنلز ہیں، حقیقی AI پیش گوئی نہیں۔</p>
+
+<select id="signalCoin">
+<option value="bitcoin">Bitcoin</option>
+<option value="ethereum">Ethereum</option>
+<option value="solana">Solana</option>
+</select>
+
+<button onclick="generateSignal()">Generate Signal</button>
+
+<h3 id="signalResult">Signal: Waiting...</h3>
+<p id="signalPrice"></p>
+ </section>
 <h2 id="riskTitle"></h2>
 <p id="riskDesc"></p>
 </section>
@@ -409,6 +424,38 @@ function setPriceAlert(){
  checkPrice();
  priceAlertTimer=setInterval(checkPrice,60000);
    }
+ async function generateSignal(){
+ const coin=document.getElementById("signalCoin").value;
+ const result=document.getElementById("signalResult");
+ const priceBox=document.getElementById("signalPrice");
+
+ result.textContent="مارکیٹ ڈیٹا چیک ہو رہا ہے...";
+ priceBox.textContent="";
+
+ try{
+  const url="https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids="+coin+"&price_change_percentage=24h";
+
+  const response=await fetch(url);
+  if(!response.ok) throw new Error("API error");
+
+  const data=await response.json();
+  const market=data[0];
+  const change=market.price_change_percentage_24h;
+
+  let signal="🟡 HOLD";
+
+  if(change>2) signal="🟢 BUY (Demo)";
+  else if(change< -2) signal="🔴 SELL (Demo)";
+
+  result.textContent=signal;
+  priceBox.textContent=
+   "موجودہ قیمت: $"+market.current_price+
+   " | 24 گھنٹے کی تبدیلی: "+change.toFixed(2)+"%";
+
+ }catch(error){
+  result.textContent="ڈیٹا دستیاب نہیں۔ دوبارہ کوشش کریں۔";
+ }
+          }
 render();
 </script>
 </main>
