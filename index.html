@@ -166,6 +166,26 @@ scrolling="no">
 <h3 id="signalResult">Signal: Waiting...</h3>
 <p id="signalPrice"></p>
  </section>
+ <section>
+<h2>💼 My Crypto Portfolio</h2>
+<p>اپنی فرضی سرمایہ کاری کا حساب رکھیں۔</p>
+
+<select id="portfolioCoin">
+<option value="Bitcoin">Bitcoin</option>
+<option value="Ethereum">Ethereum</option>
+<option value="Solana">Solana</option>
+</select>
+
+<input id="buyPrice" type="number" placeholder="خریداری کی قیمت (USD)">
+
+<input id="currentPrice" type="number" placeholder="موجودہ قیمت (USD)">
+
+<input id="coinAmount" type="number" placeholder="کوائن کی مقدار">
+
+<button onclick="calculatePortfolio()">Calculate Portfolio</button>
+
+<h3 id="portfolioResult">آپ کا منافع یا نقصان یہاں آئے گا۔</h3>
+ </section>
 <h2 id="riskTitle"></h2>
 <p id="riskDesc"></p>
 </section>
@@ -456,6 +476,31 @@ function setPriceAlert(){
   result.textContent="ڈیٹا دستیاب نہیں۔ دوبارہ کوشش کریں۔";
  }
           }
+ function calculatePortfolio(){
+ const buy=Number(document.getElementById("buyPrice").value);
+ const current=Number(document.getElementById("currentPrice").value);
+ const amount=Number(document.getElementById("coinAmount").value);
+ const coin=document.getElementById("portfolioCoin").value;
+ const result=document.getElementById("portfolioResult");
+
+ if(buy<=0 || current<=0 || amount<=0 ||
+ !Number.isFinite(buy+current+amount)){
+  result.textContent="براہ کرم درست قیمت اور مقدار درج کریں۔";
+  return;
+ }
+
+ const investment=buy*amount;
+ const value=current*amount;
+ const profit=value-investment;
+ const percent=(profit/investment)*100;
+
+ result.innerHTML=
+ "Coin: "+coin+
+ "<br>Investment: $"+investment.toFixed(2)+
+ "<br>Current Value: $"+value.toFixed(2)+
+ "<br>Profit/Loss: $"+profit.toFixed(2)+
+ "<br>Change: "+percent.toFixed(2)+"%";
+                                }
 render();
 </script>
 </main>
