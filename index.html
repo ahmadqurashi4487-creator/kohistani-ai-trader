@@ -322,7 +322,38 @@ function analyzeMarket(){
  const message=trend==="up"?t[10]:trend==="down"?t[11]:t[12];
  result.textContent=message+" | "+price+" | "+t[9];
 }
+async function loadCryptoPrices(){
+ const box=document.getElementById("cryptoPrices");
+ box.innerHTML="قیمتیں لوڈ ہو رہی ہیں...";
 
+ try{
+  const response=await fetch(
+   "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,binancecoin,ripple,dogecoin&vs_currencies=usd"
+  );
+
+  if(!response.ok) throw new Error("API error");
+
+  const data=await response.json();
+
+  const coins=[
+   ["Bitcoin","bitcoin"],
+   ["Ethereum","ethereum"],
+   ["Solana","solana"],
+   ["BNB","binancecoin"],
+   ["XRP","ripple"],
+   ["Dogecoin","dogecoin"]
+  ];
+
+  box.innerHTML=coins.map(([name,id])=>
+   `<p><b>${name}:</b> $${data[id].usd.toLocaleString()}</p>`
+  ).join("");
+
+ }catch(error){
+  box.textContent="قیمتیں ابھی دستیاب نہیں۔ دوبارہ کوشش کریں۔";
+ }
+}
+
+loadCryptoPrices();
 render();
 </script>
 </main>
