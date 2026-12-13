@@ -599,23 +599,6 @@ function demoTrade(action){
  updateProfitLossDashboard();
 }
 function updateProfitLossDashboard(){
- const history=JSON.parse(
-  localStorage.getItem("kohistaniTradeHistory") || "[]"
- );
-
- let buy=0;
- let sell=0;
-
- history.forEach(t=>{
-  if(t.action==="BUY") buy+=Number(t.amount);
-  if(t.action==="SELL") sell+=Number(t.amount);
- });
-
- document.getElementById("profitLossDashboard").innerHTML=
-  "Total BUY: $"+buy.toFixed(2)+
-  "<br>Total SELL: $"+sell.toFixed(2)+
-  "<br>BUY/SELL Difference: $"+(sell-buy).toFixed(2);
-}
 
 function loadTradeHistory(){
  const history=JSON.parse(
@@ -634,6 +617,24 @@ function loadTradeHistory(){
  }
  updateProfitLossDashboard();
  }
+ function updateProfitLossDashboard(){
+ const history=JSON.parse(
+  localStorage.getItem("kohistaniTradeHistory") || "[]"
+ );
+
+ let buy=0;
+ let sell=0;
+
+ history.forEach(t=>{
+  if(t.action==="BUY") buy+=Number(t.amount);
+  if(t.action==="SELL") sell+=Number(t.amount);
+ });
+
+ document.getElementById("profitLossDashboard").innerHTML=
+  "Total BUY: $"+buy.toFixed(2)+
+  "<br>Total SELL: $"+sell.toFixed(2)+
+  "<br>BUY/SELL Difference: $"+(sell-buy).toFixed(2);
+}
  loadTradeHistory();
 render();
 </script>
