@@ -333,6 +333,8 @@ tr:["Başlangıç Ticaret Kursu","Kolay derslerle ticareti öğrenin.","Sınavı
 
 function render(){
  const lang=document.getElementById("language").value;
+ quizScore=0;
+answeredLessons=[];
  const t=translations[lang];
  const lessons=courses[lang];
  document.getElementById("courseTitle").textContent=t[0];
@@ -379,8 +381,6 @@ function openLesson(index){
 
 function calculate(){
  const lang=document.getElementById("language").value;
- quizScore=0;
-answeredLessons=[];
  const t=translations[lang];
  const investment=Number(document.getElementById("investment").value);
  const change=Number(document.getElementById("change").value);
@@ -436,10 +436,14 @@ button.onclick=()=>{
  const score=document.createElement("h3");
  score.textContent="آپ کا اسکور: "+quizScore+" / 8";
 
- quiz.appendChild(feedback);
+  quiz.appendChild(feedback);
  quiz.appendChild(score);
-};
+ };
+
+ quiz.appendChild(button);
+ });
 }
+
 function analyzeMarket(){
  const lang=document.getElementById("language").value;
  const t=translations[lang];
