@@ -135,6 +135,22 @@ scrolling="no">
 🔄 Refresh Prices
 </button>
  </section>
+ <section>
+<h2>🔔 Crypto Price Alert</h2>
+<p>اپنی مطلوبہ قیمت مقرر کریں۔</p>
+
+<select id="alertCoin">
+<option value="bitcoin">Bitcoin</option>
+<option value="ethereum">Ethereum</option>
+<option value="solana">Solana</option>
+</select>
+
+<input id="alertPrice" type="number" placeholder="Target Price (USD)">
+
+<button onclick="setPriceAlert()">Set Alert</button>
+
+<p id="alertStatus">No alert set</p>
+ </section>
 <h2 id="riskTitle"></h2>
 <p id="riskDesc"></p>
 </section>
@@ -354,6 +370,45 @@ async function loadCryptoPrices(){
 }
 
 loadCryptoPrices();
+ let priceAlertTimer;
+
+function setPriceAlert(){
+ const coin=document.getElementById("alertCoin").value;
+ const target=Number(document.getElementById("alertPrice").value);
+ const status=document.getElementById("alertStatus");
+
+ if(!Number.isFinite(target) || target<=0){
+  status.textContent="درست قیمت درج کریں۔";
+  return;
+ }
+
+ clearInterval(priceAlertTimer);
+ status.textContent="الرٹ فعال ہے۔ قیمت چیک ہو رہی ہے...";
+
+ async function checkPrice(){
+  try{
+   const url="https://api.coingecko.com/api/v3/simple/price?ids="+coin+"&vs_currencies=usd";
+   const response=await fetch(url);
+   if(!response.ok) throw new Error("API error");
+
+   const data=await response.json();
+   const price=data[coin].usd;
+
+   status.textContent="موجودہ قیمت: $"+price;
+
+   if(price>=target){
+    clearInterval(priceAlertTimer);
+    status.textContent="🔔 ہدف کی قیمت پہنچ گئی!";
+    alert(coin+" کی قیمت $"+price+" ہو گئی ہے!");
+   }
+  }catch(error){
+   status.textContent="قیمت چیک نہیں ہو سکی۔ دوبارہ کوشش ہوگی۔";
+  }
+ }
+
+ checkPrice();
+ priceAlertTimer=setInterval(checkPrice,60000);
+   }
 render();
 </script>
 </main>
