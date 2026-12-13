@@ -274,4 +274,98 @@ document.getElementById("result").textContent="Demo result: "+result.toFixed(2);
 render();
 </script>
 </body>
+  
+<section>
+<h2>🤖 AI Market Analysis</h2>
+<p>اپنی مارکیٹ منتخب کریں:</p>
+<select id="market">
+<option>Crypto</option>
+<option>Forex</option>
+<option>Stocks</option>
+<option>Gold</option>
+</select>
+<p>موجودہ قیمت درج کریں:</p>
+<input id="price" type="number" placeholder="مثلاً 100">
+<p>اپنی مارکیٹ کی صورتحال درج کریں:</p>
+<select id="trend">
+<option value="up">قیمت بڑھ رہی ہے</option>
+<option value="down">قیمت گر رہی ہے</option>
+<option value="side">قیمت ایک جگہ ہے</option>
+</select>
+<button onclick="analyzeMarket()">Analyze Market</button>
+<h3 id="analysisResult"></h3>
+<p id="analysisNote"></p>
+</section>
+<script>
+function analyzeMarket(){
+const market=document.getElementById("market").value;
+const price=Number(document.getElementById("price").value);
+const trend=document.getElementById("trend").value;
+const result=document.getElementById("analysisResult");
+const note=document.getElementById("analysisNote");
+if(!price || price<=0){
+result.textContent="درست قیمت درج کریں۔";
+note.textContent="";
+return;
+}
+if(trend==="up"){
+result.textContent="📈 قیمت بڑھنے کی صورتحال درج کی گئی ہے۔";
+}else if(trend==="down"){
+result.textContent="📉 قیمت گرنے کی صورتحال درج کی گئی ہے۔";
+}else{
+result.textContent="↔️ قیمت ایک حد میں ہے۔";
+}
+note.textContent="مارکیٹ: "+market+" | درج کردہ قیمت: "+price+
+"۔ یہ صرف تعلیمی تجزیہ ہے، حقیقی AI سگنل یا خرید و فروخت کی سفارش نہیں۔";
+}
+</script>
+
+<section>
+<h2>🤖 AI Market Analysis</h2>
+<p>اپنی مارکیٹ منتخب کریں:</p>
+<select id="market">
+<option>Crypto</option>
+<option>Forex</option>
+<option>Stocks</option>
+<option>Gold</option>
+</select>
+<p>موجودہ قیمت درج کریں:</p>
+<input id="price" type="number" placeholder="مثلاً 100">
+<p>اپنی مارکیٹ کی صورتحال درج کریں:</p>
+<select id="trend">
+<option value="up">قیمت بڑھ رہی ہے</option>
+<option value="down">قیمت گر رہی ہے</option>
+<option value="side">قیمت ایک جگہ ہے</option>
+</select>
+<button onclick="analyzeMarket()">Analyze Market</button>
+<h3 id="analysisResult"></h3>
+<p id="analysisNote"></p>
+</section>
+<script>
+function analyzeMarket(){
+const market=document.getElementById("market").value;
+const price=Number(document.getElementById("price").value);
+const trend=document.getElementById("trend").value;
+const result=document.getElementById("analysisResult");
+const note=document.getElementById("analysisNote");
+if(!price || price<=0){
+result.textContent="درست قیمت درج کریں۔";
+note.textContent="";
+return;
+}
+if(trend==="up"){
+result.textContent="📈 قیمت بڑھنے کی صورتحال درج کی گئی ہے۔";
+}else if(trend==="down"){
+result.textContent="📉 قیمت گرنے کی صورتحال درج کی گئی ہے۔";
+}else{
+result.textContent="↔️ قیمت ایک حد میں ہے۔";
+}
+note.textContent="مارکیٹ: "+market+" | درج کردہ قیمت: "+price+
+"۔ یہ صرف تعلیمی تجزیہ ہے، حقیقی AI سگنل یا خرید و فروخت کی سفارش نہیں۔";
+}
+</script>
+</html>
+
+</html>
+
 </html>
