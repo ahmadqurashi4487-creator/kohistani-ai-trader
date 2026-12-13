@@ -616,6 +616,25 @@ function updateProfitLossDashboard(){
   "<br>Total SELL: $"+sell.toFixed(2)+
   "<br>BUY/SELL Difference: $"+(sell-buy).toFixed(2);
 }
+
+function loadTradeHistory(){
+ const history=JSON.parse(
+  localStorage.getItem("kohistaniTradeHistory") || "[]"
+ );
+
+ const box=document.getElementById("tradeHistory");
+
+ if(history.length===0){
+  box.textContent="ابھی کوئی Trade موجود نہیں۔";
+ }else{
+  box.innerHTML=history.map(t=>
+   "<p>"+t.date+" — "+t.action+" — "+t.coin+
+   " — $"+Number(t.amount).toFixed(2)+"</p>"
+  ).join("");
+ }
+ updateProfitLossDashboard();
+ }
+ loadTradeHistory();
 render();
 </script>
 </main>
