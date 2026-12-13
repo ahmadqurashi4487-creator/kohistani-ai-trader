@@ -560,7 +560,6 @@ function saveWatchlist(){
 
  result.textContent="آپ کی Watchlist: "+coins.join(", ");
 }
-
 function demoTrade(action){
  const coin=document.getElementById("tradeCoin").value;
  const amount=Number(document.getElementById("tradeAmount").value);
@@ -584,6 +583,7 @@ function demoTrade(action){
  );
 
  history.unshift(trade);
+
  localStorage.setItem(
   "kohistaniTradeHistory",
   JSON.stringify(history)
@@ -592,10 +592,12 @@ function demoTrade(action){
  result.textContent="Demo Order: "+action+" | "+coin+" | $"+amount.toFixed(2);
 
  historyBox.innerHTML=history.map(t=>
-  updateProfitLossDashboard();
   "<p>"+t.date+" — "+t.action+" — "+t.coin+
   " — $"+t.amount.toFixed(2)+"</p>"
  ).join("");
+
+ updateProfitLossDashboard();
+}
 }function updateProfitLossDashboard(){
  const history=JSON.parse(
   localStorage.getItem("kohistaniTradeHistory") || "[]"
