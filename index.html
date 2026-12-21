@@ -467,6 +467,49 @@ async function updateDashboardPrices(){
 updateDashboardPrices();
 setInterval(updateDashboardPrices, 60000);
 
+let dashboardBalance = 10000;
+let dashboardHoldings = {};
+
+function dashboardTrade(action) {
+  const coin = document.getElementById("dashboardCoin").value;
+  const amount = Number(
+    document.getElementById("dashboardAmount").value
+  );
+
+  const result = document.getElementById("dashboardTradeResult");
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    result.textContent = "Enter a valid amount.";
+    return;
+  }
+
+  if (action === "BUY") {
+    if (amount > dashboardBalance) {
+      result.textContent = "Insufficient demo balance.";
+      return;
+    }
+
+    dashboardBalance -= amount;
+    dashboardHoldings[coin] =
+      (dashboardHoldings[coin] || 0) + amount;
+
+  } else {
+    if ((dashboardHoldings[coin] || 0) < amount) {
+      result.textContent = "Not enough demo holdings.";
+      return;
+    }
+
+    dashboardBalance += amount;
+    dashboardHoldings[coin] -= amount;
+  }
+
+  document.getElementById("demoBalance").textContent =
+    "$" + dashboardBalance.toFixed(2);
+
+  result.textContent =
+    action + " successful: " + coin + " ($" + amount.toFixed(2) + ")";
+}
+
 function render(){
  const lang=document.getElementById("language").value;
  quizScore=0;
