@@ -417,6 +417,34 @@ fr:["Cours de trading pour débutants","Apprenez le trading avec des leçons sim
 tr:["Başlangıç Ticaret Kursu","Kolay derslerle ticareti öğrenin.","Sınavı Başlat","Demo İşlem Hesaplayıcısı","Bu varsayımsal bir hesaplamadır, gerçek işlem değildir.","Sanal sermaye","Kâr veya zarar yüzdesi","Hesapla","AI Piyasa Analizi (Demo)","Bu gerçek AI veya canlı piyasa verisi değildir.","Fiyat yükseliyor","Fiyat düşüyor","Fiyat yatay hareket ediyor","Analiz et","Risk Yönetimi","Tüm paranızı tek bir işleme yatırmayın.","Doğru cevap! Aferin.","Geçerli bir tutar girin."]
 };
 
+async function updateDashboardPrices(){
+  try {
+    const response = await fetch(
+      "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd"
+    );
+
+    if(!response.ok) throw new Error("API error");
+
+    const data = await response.json();
+
+    document.getElementById("btcPrice").textContent =
+      "$" + data.bitcoin.usd.toLocaleString();
+
+    document.getElementById("ethPrice").textContent =
+      "$" + data.ethereum.usd.toLocaleString();
+
+  } catch(error) {
+    document.getElementById("btcPrice").textContent =
+      "Price unavailable";
+
+    document.getElementById("ethPrice").textContent =
+      "Price unavailable";
+  }
+}
+
+updateDashboardPrices();
+setInterval(updateDashboardPrices, 60000);
+
 function render(){
  const lang=document.getElementById("language").value;
  quizScore=0;
