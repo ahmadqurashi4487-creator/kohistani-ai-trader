@@ -467,8 +467,28 @@ async function updateDashboardPrices(){
 updateDashboardPrices();
 setInterval(updateDashboardPrices, 60000);
 
-let dashboardBalance = 10000;
-let dashboardHoldings = {};
+let dashboardBalance = Number(
+  localStorage.getItem("kohistaniDashboardBalance") || 10000
+);
+
+let dashboardHoldings = JSON.parse(
+  localStorage.getItem("kohistaniDashboardHoldings") || "{}"
+);
+
+function updateDashboardAccount() {
+  document.getElementById("demoBalance").textContent =
+    "$" + dashboardBalance.toFixed(2);
+
+  localStorage.setItem(
+    "kohistaniDashboardBalance",
+    dashboardBalance
+  );
+
+  localStorage.setItem(
+    "kohistaniDashboardHoldings",
+    JSON.stringify(dashboardHoldings)
+  );
+}
 
 function dashboardTrade(action) {
   const coin = document.getElementById("dashboardCoin").value;
@@ -503,12 +523,14 @@ function dashboardTrade(action) {
     dashboardHoldings[coin] -= amount;
   }
 
-  document.getElementById("demoBalance").textContent =
-    "$" + dashboardBalance.toFixed(2);
+  updateDashboardAccount();
 
   result.textContent =
-    action + " successful: " + coin + " ($" + amount.toFixed(2) + ")";
+    action + " successful: " + coin +
+    " ($" + amount.toFixed(2) + " virtual allocation)";
 }
+
+updateDashboardAccount();
 
 function render(){
  const lang=document.getElementById("language").value;
