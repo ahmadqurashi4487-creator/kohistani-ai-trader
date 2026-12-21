@@ -74,6 +74,28 @@ footer{text-align:center;padding:20px;color:#9bb0c5}
 <div class="market-card">
 <h3>💼 Demo Account</h3>
 <h2 id="demoBalance">$10,000.00</h2>
+ 
+<div>
+  <h3>Demo Trading</h3>
+  <select id="dashboardCoin">
+    <option value="Bitcoin">Bitcoin</option>
+    <option value="Ethereum">Ethereum</option>
+  </select>
+
+  <input
+    id="dashboardAmount"
+    type="number"
+    placeholder="Enter amount in USD"
+  >
+
+  <button onclick="dashboardTrade('BUY')">BUY</button>
+  <button onclick="dashboardTrade('SELL')">SELL</button>
+
+  <p id="dashboardTradeResult">
+    Ready for demo trading
+  </p>
+</div>
+
 <p>Virtual Balance</p>
 </div>
 
