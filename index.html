@@ -794,7 +794,9 @@ function saveWatchlist(){
  const selected=document.querySelectorAll(
   'input[type="checkbox"]:checked'
  );
+
  const coins=Array.from(selected).map(item=>item.value);
+
  const result=document.getElementById("watchlistResult");
 
  if(coins.length===0){
@@ -802,8 +804,32 @@ function saveWatchlist(){
   return;
  }
 
+ localStorage.setItem(
+  "kohistaniWatchlist",
+  JSON.stringify(coins)
+ );
+
  result.textContent="آپ کی Watchlist: "+coins.join(", ");
 }
+
+function loadWatchlist(){
+ const saved=JSON.parse(
+  localStorage.getItem("kohistaniWatchlist") || "[]"
+ );
+
+ document.querySelectorAll(
+  'input[type="checkbox"]'
+ ).forEach(item=>{
+  item.checked=saved.includes(item.value);
+ });
+
+ if(saved.length>0){
+  document.getElementById("watchlistResult").textContent=
+   "آپ کی Watchlist: "+saved.join(", ");
+ }
+}
+
+loadWatchlist();
 function demoTrade(action){
 function demoTrade(action){
  const coin=document.getElementById("tradeCoin").value;
