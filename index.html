@@ -16,6 +16,8 @@
   transition: 0.2s;
 }
 <style>
+ .tab-page { display: none; }
+.tab-page.active { display: block; }
  body {
   padding-bottom: 85px;
 }
@@ -89,7 +91,7 @@ button{background:#16c784;color:#07111f;border:0;padding:12px 16px;margin:6px 3p
 <h1>⚡ KOHISTANI AI TRADER</h1>
 <p>Learn Trading • Practice Safely • Manage Risk</p>
 </header>
- 
+ <div id="tab-home" class="tab-page active">
 <section id="dashboard">
 <h2>📊 Market Overview</h2>
 
@@ -138,7 +140,7 @@ button{background:#16c784;color:#07111f;border:0;padding:12px 16px;margin:6px 3p
 
 <p>Practice safely with virtual money.</p>
 </section>
-
+ </div>
 <main>
 <section>
 <h2 id="languageTitle">زبان منتخب کریں</h2>
@@ -153,6 +155,7 @@ button{background:#16c784;color:#07111f;border:0;padding:12px 16px;margin:6px 3p
 <option value="tr">Türkçe</option>
 </select>
 </section>
+ <div id="tab-learn" class="tab-page">
 <section id="learn">
 <h2 id="courseTitle"></h2>
 <p id="courseDesc"></p>
@@ -164,7 +167,8 @@ button{background:#16c784;color:#07111f;border:0;padding:12px 16px;margin:6px 3p
 <button onclick="showQuiz()" id="quizButton"></button>
 <div id="quiz"></div>
 </section>
-
+ </div>
+ <div id="tab-markets" class="tab-page">
 <section>
 <h2 id="calcTitle"></h2>
 <p id="calcDesc"></p>
@@ -309,6 +313,8 @@ allowtransparency="true" scrolling="no"></iframe>
 <h3 id="signalResult">Signal: Waiting...</h3>
 <p id="signalPrice"></p>
  </section>
+ </div>
+ <div id="tab-portfolio" class="tab-page">
  <section id="portfolio">
 <h2>💼 My Crypto Portfolio</h2>
 <p>اپنی فرضی سرمایہ کاری کا حساب رکھیں۔</p>
@@ -342,6 +348,8 @@ allowtransparency="true" scrolling="no"></iframe>
 
 <h3 id="watchlistResult">آپ کی فہرست یہاں دکھائی دے گی۔</h3>
  </section>
+ </div>
+ <div id="tab-demo" class="tab-page">
  <section id="demo">
 <h2>💹 Demo Trading System</h2>
 <p>یہ صرف فرضی ٹریڈنگ ہے، حقیقی پیسے استعمال نہیں ہوں گے۔</p>
@@ -373,7 +381,8 @@ allowtransparency="true" scrolling="no"></iframe>
 ابھی کوئی Trade موجود نہیں۔
 </div>
 </section>
-
+ </div>
+ 
 <section>
 <h2 id="riskTitle"></h2>
 <p id="riskDesc"></p>
@@ -1044,7 +1053,7 @@ render();
   <button onclick="showTab('markets')">📈 Markets</button>
   <button onclick="showTab('demo')">💹 Demo</button>
   <button onclick="showTab('portfolio')">💼 Portfolio</button>
-</nav>
+ </nav>
 <footer>
 <p>Kohistani AI Trader</p>
 <small>Educational Demo Only • No real trading • No guaranteed profits</small>
