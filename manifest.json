@@ -1,0 +1,11 @@
+{
+  "name": "Kohistani AI Trader",
+  "short_name": "Kohistani Trader",
+  "description": "Learn trading, practice safely and manage risk with our educational demo app.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07111f",
+  "theme_color": "#10243b",
+  "lang": "en"
+}
