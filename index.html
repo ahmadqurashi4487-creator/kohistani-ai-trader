@@ -1048,15 +1048,28 @@ render();
   <button onclick="showTab('markets')" data-tab="markets">📈 Markets</button>
   <button onclick="showTab('demo')" data-tab="demo">💹 Demo</button>
   <button onclick="showTab('portfolio')" data-tab="portfolio">💼 Portfolio</button>
+ <button onclick="showTab('account')">👤 Account</button>
 </nav>
+ <section id="tab-account" class="tab-page">
+  <h2>👤 My Account</h2>
+  <input type="email" id="userEmail" placeholder="Enter your email">
+  <input type="password" id="userPassword" placeholder="Enter password">
+  <button onclick="registerUser()">Create Account</button>
+  <button onclick="loginUser()">Login</button>
+  <button onclick="logoutUser()">Logout</button>
+</section>
 <footer>
 <p>Kohistani AI Trader</p>
 <small>Educational Demo Only • No real trading • No guaranteed profits</small>
 </footer>
- <script>
   <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getAuth } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -1071,9 +1084,42 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+window.registerUser = async function () {
+  const email = document.getElementById("userEmail").value.trim();
+  const password = document.getElementById("userPassword").value;
 
+  try {
+    await createUserWithEmailAndPassword(auth, email, password);
+    alert("Account created successfully!");
+  } catch (error) {
+    alert(error.message);
+  }
+};
+
+window.loginUser = async function () {
+  const email = document.getElementById("userEmail").value.trim();
+  const password = document.getElementById("userPassword").value;
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    alert("Login successful!");
+  } catch (error) {
+    alert(error.message);
+  }
+};
+
+window.logoutUser = async function () {
+  try {
+    await signOut(auth);
+    alert("Logged out successfully!");
+  } catch (error) {
+    alert(error.message);
+  }
+};
 console.log("Firebase connected");
 </script>
+
+ <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
     navigator.serviceWorker.register("./pwabuilder-sw.js")
