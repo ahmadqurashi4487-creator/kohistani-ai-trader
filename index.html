@@ -805,6 +805,7 @@ function saveWatchlist(){
  result.textContent="آپ کی Watchlist: "+coins.join(", ");
 }
 function demoTrade(action){
+function demoTrade(action){
  const coin=document.getElementById("tradeCoin").value;
  const amount=Number(document.getElementById("tradeAmount").value);
  const result=document.getElementById("tradeResult");
@@ -816,10 +817,6 @@ function demoTrade(action){
 
  let holdings=JSON.parse(
   localStorage.getItem("kohistaniDemoHoldings") || "{}"
- );
-
- let history=JSON.parse(
-  localStorage.getItem("kohistaniTradeHistory") || "[]"
  );
 
  if(action==="BUY"){
@@ -839,23 +836,6 @@ function demoTrade(action){
   date:new Date().toLocaleString()
  };
 
- history.unshift(trade);
-
- localStorage.setItem("kohistaniDemoHoldings",JSON.stringify(holdings));
- localStorage.setItem("kohistaniTradeHistory",JSON.stringify(history));
-
- result.textContent="Demo "+action+" successful: "+coin+" $"+amount.toFixed(2);
-
- loadTradeHistory();
-}
-
- const trade={
-  action:action,
-  coin:coin,
-  amount:amount,
-  date:new Date().toLocaleString()
- };
-
  let history=JSON.parse(
   localStorage.getItem("kohistaniTradeHistory") || "[]"
  );
@@ -863,17 +843,19 @@ function demoTrade(action){
  history.unshift(trade);
 
  localStorage.setItem(
+  "kohistaniDemoHoldings",
+  JSON.stringify(holdings)
+ );
+
+ localStorage.setItem(
   "kohistaniTradeHistory",
   JSON.stringify(history)
  );
 
- result.textContent="Demo Order: "+action+" | "+coin+" | $"+amount.toFixed(2);
+ result.textContent="Demo "+action+" successful: "+coin+" $"+amount.toFixed(2);
 
- historyBox.innerHTML=history.map(t=>
-  "<p>"+t.date+" — "+t.action+" — "+t.coin+
-  " — $"+t.amount.toFixed(2)+"</p>"
- ).join("");
-
+ loadTradeHistory();
+}
  updateProfitLossDashboard();
 }
 function updateProfitLossDashboard(){
