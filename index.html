@@ -808,12 +808,46 @@ function demoTrade(action){
  const coin=document.getElementById("tradeCoin").value;
  const amount=Number(document.getElementById("tradeAmount").value);
  const result=document.getElementById("tradeResult");
- const historyBox=document.getElementById("tradeHistory");
 
  if(!Number.isFinite(amount) || amount<=0){
-  result.textContent="درست فرضی رقم درج کریں۔";
+  result.textContent="درست رقم درج کریں۔";
   return;
  }
+
+ let holdings=JSON.parse(
+  localStorage.getItem("kohistaniDemoHoldings") || "{}"
+ );
+
+ let history=JSON.parse(
+  localStorage.getItem("kohistaniTradeHistory") || "[]"
+ );
+
+ if(action==="BUY"){
+  holdings[coin]=(holdings[coin] || 0)+amount;
+ }else{
+  if((holdings[coin] || 0)<amount){
+   result.textContent="آپ کے پاس اتنی Demo Holding موجود نہیں۔";
+   return;
+  }
+  holdings[coin]-=amount;
+ }
+
+ const trade={
+  action:action,
+  coin:coin,
+  amount:amount,
+  date:new Date().toLocaleString()
+ };
+
+ history.unshift(trade);
+
+ localStorage.setItem("kohistaniDemoHoldings",JSON.stringify(holdings));
+ localStorage.setItem("kohistaniTradeHistory",JSON.stringify(history));
+
+ result.textContent="Demo "+action+" successful: "+coin+" $"+amount.toFixed(2);
+
+ loadTradeHistory();
+}
 
  const trade={
   action:action,
