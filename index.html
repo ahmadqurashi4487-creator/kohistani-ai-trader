@@ -7,6 +7,29 @@
 <meta name="theme-color" content="#10243b">
 <title>Kohistani AI Trader</title>
 <style>
+ body {
+  padding-bottom: 85px;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  background: #10243b;
+  border-top: 2px solid #16c784;
+  padding: 8px 2px;
+  z-index: 9999;
+}
+
+.bottom-nav button {
+  flex: 1;
+  padding: 10px 2px;
+  margin: 2px;
+  font-size: 12px;
+}
 *{box-sizing:border-box}
 body{margin:0;background:#07111f;color:#eef5ff;font-family:Arial,sans-serif}
 header{background:#10243b;padding:20px;text-align:center;border-bottom:2px solid #16c784}
@@ -121,7 +144,7 @@ button{background:#16c784;color:#07111f;border:0;padding:12px 16px;margin:6px 3p
 <option value="tr">Türkçe</option>
 </select>
 </section>
-<section>
+<section id="learn">
 <h2 id="courseTitle"></h2>
 <p id="courseDesc"></p>
 <div id="lessons"></div>
@@ -203,7 +226,7 @@ scrolling="no">
 </iframe>
 </div>
  </section>
- <section>
+ <section id="markets">
 <h2>💰 Live Crypto Prices Dashboard</h2>
   <section>
 <h2>🌍 All Markets Demo Trading</h2>
@@ -277,7 +300,7 @@ allowtransparency="true" scrolling="no"></iframe>
 <h3 id="signalResult">Signal: Waiting...</h3>
 <p id="signalPrice"></p>
  </section>
- <section>
+ <section id="portfolio">
 <h2>💼 My Crypto Portfolio</h2>
 <p>اپنی فرضی سرمایہ کاری کا حساب رکھیں۔</p>
 
@@ -310,7 +333,7 @@ allowtransparency="true" scrolling="no"></iframe>
 
 <h3 id="watchlistResult">آپ کی فہرست یہاں دکھائی دے گی۔</h3>
  </section>
- <section>
+ <section id="demo">
 <h2>💹 Demo Trading System</h2>
 <p>یہ صرف فرضی ٹریڈنگ ہے، حقیقی پیسے استعمال نہیں ہوں گے۔</p>
 
@@ -883,8 +906,6 @@ function demoTrade(action){
 
  loadTradeHistory();
 }
- updateProfitLossDashboard();
-}
 function updateProfitLossDashboard(){
  const history=JSON.parse(
   localStorage.getItem("kohistaniTradeHistory") || "[]"
@@ -924,6 +945,15 @@ function loadTradeHistory(){
 }
 
 loadTradeHistory();
+ function showTab(id) {
+  const target = document.getElementById(id);
+  if (target) {
+    target.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
+}
 render();
 </script>
   <section id="privacy-policy">
@@ -986,6 +1016,13 @@ render();
   </a>
 </section>
 </main>
+ <nav class="bottom-nav">
+  <button onclick="showTab('dashboard')">🏠 Home</button>
+  <button onclick="showTab('learn')">📚 Learn</button>
+  <button onclick="showTab('markets')">📈 Markets</button>
+  <button onclick="showTab('demo')">💹 Demo</button>
+  <button onclick="showTab('portfolio')">💼 Portfolio</button>
+</nav>
 <footer>
 <p>Kohistani AI Trader</p>
 <small>Educational Demo Only • No real trading • No guaranteed profits</small>
