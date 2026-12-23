@@ -1068,7 +1068,8 @@ import {
   getAuth,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
-  signOut
+  signOut,
+  onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
@@ -1116,6 +1117,21 @@ window.logoutUser = async function () {
     alert(error.message);
   }
 };
+ onAuthStateChanged(auth, function(user) {
+  const account = document.getElementById("tab-account");
+
+  if (user) {
+    console.log("Logged in:", user.email);
+    if (account) {
+      account.querySelector("h2").textContent = "Welcome " + user.email;
+    }
+  } else {
+    console.log("No user logged in");
+    if (account) {
+      account.querySelector("h2").textContent = "👤 My Account";
+    }
+  }
+});  
 console.log("Firebase connected");
 </script>
 
