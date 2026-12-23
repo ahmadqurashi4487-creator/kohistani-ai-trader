@@ -991,6 +991,19 @@ render();
 <p>Kohistani AI Trader</p>
 <small>Educational Demo Only • No real trading • No guaranteed profits</small>
 </footer>
+ <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./pwabuilder-sw.js")
+      .then(function () {
+        console.log("Service Worker registered");
+      })
+      .catch(function (error) {
+        console.log("Service Worker error:", error);
+      });
+  });
+}
+</script>
 </body>
 </html> 
   
