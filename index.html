@@ -6,6 +6,15 @@
  <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#10243b">
 <title>Kohistani AI Trader</title>
+ .bottom-nav button.active {
+  background: #16c784;
+  color: #07111f;
+  transform: scale(1.05);
+}
+
+.bottom-nav button {
+  transition: 0.2s;
+}
 <style>
  body {
   padding-bottom: 85px;
@@ -947,11 +956,24 @@ function loadTradeHistory(){
 loadTradeHistory();
  function showTab(id) {
   const target = document.getElementById(id);
+
   if (target) {
     target.scrollIntoView({
       behavior: "smooth",
       block: "start"
     });
+  }
+
+  document.querySelectorAll(".bottom-nav button").forEach(button => {
+    button.classList.remove("active");
+  });
+
+  const activeButton = document.querySelector(
+    '.bottom-nav button[onclick="showTab(\'' + id + '\')"]'
+  );
+
+  if (activeButton) {
+    activeButton.classList.add("active");
   }
 }
 render();
