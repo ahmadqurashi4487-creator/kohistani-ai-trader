@@ -1,1162 +1,334 @@
 <!DOCTYPE html>
-<html lang="ur">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
- <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#10243b">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071321">
+<link rel="manifest" href="manifest.json">
 <title>Kohistani AI Trader</title>
 <style>
- .bottom-nav button.active {
-  background: #16c784;
-  color: #07111f;
-  transform: scale(1.05);
-}
-
-.bottom-nav button {
-  transition: 0.2s;
-}
- .tab-page { display: none; }
-.tab-page.active { display: block; }
- body {
-  padding-bottom: 85px;
-}
-
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  display: flex;
-  justify-content: space-around;
-  background: #10243b;
-  border-top: 2px solid #16c784;
-  padding: 8px 2px;
-  z-index: 9999;
-}
-
-.bottom-nav button {
-  flex: 1;
-  padding: 10px 2px;
-  margin: 2px;
-  font-size: 12px;
-}
+:root{--bg:#071321;--panel:#101f32;--panel2:#172b42;--line:#243b54;--green:#18c58b;--text:#eef5ff;--muted:#91a5bb;--red:#ff657a;--gold:#f5c76b}
 *{box-sizing:border-box}
-body{margin:0;background:#07111f;color:#eef5ff;font-family:Arial,sans-serif}
-header{background:#10243b;padding:20px;text-align:center;border-bottom:2px solid #16c784}
-h1{color:#16c784}
-main{max-width:850px;margin:auto;padding:15px}
-section{background:#11243a;padding:17px;margin:14px 0;border-radius:13px}
-select,input{width:100%;padding:13px;margin:8px 0;border-radius:8px;border:1px solid #456;background:#07111f;color:white;font-size:16px}
-button{background:#16c784;color:#07111f;border:0;padding:12px 16px;margin:6px 3px;border-radius:8px;font-weight:bold;font-size:15px}
-#lessons button{width:100%;text-align:left;background:#193957;color:white}
-#content{line-height:1.9;white-space:pre-line}
-
-
-
- footer{text-align:center;padding:20px;color:#9bb0c5}
- 
-#dashboard {
-  background: linear-gradient(135deg,#102b45,#07111f);
-  border: 1px solid #16c784;
-}
-
-.market-card {
-  background: #193957;
-  padding: 15px;
-  margin: 12px 0;
-  border-radius: 12px;
-  border-left: 4px solid #16c784;
-}
-
-.market-card h3 {
-  margin: 0 0 8px;
-  color: #16c784;
-}
-
-.market-card p {
-  font-size: 19px;
-  font-weight: bold;
-}
-
-#demoBalance {
-  color: #16c784;
-  font-size: 27px;
-}
-
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;padding-bottom:94px}
+button,input,select{font:inherit}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(7,19,33,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#18c58b,#087b68);display:grid;place-items:center;color:#04251d;font-size:21px}
+.brand small{display:block;color:var(--muted);font-weight:500;font-size:11px;letter-spacing:0;margin-top:2px}
+.top-actions{display:flex;gap:8px}
+.icon-btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:9px 11px}
+main{max-width:980px;margin:auto;padding:16px}
+.tab-page{display:none;animation:fade .18s ease}
+.tab-page.active{display:block}
+@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+.hero{padding:20px;border-radius:20px;background:linear-gradient(135deg,#123b43,#10243b 60%,#15253a);border:1px solid #245b57;margin-bottom:16px}
+.eyebrow{color:var(--green);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px}
+h1{font-size:24px;margin:7px 0}
+h2{font-size:19px;margin:0 0 14px}
+h3{font-size:15px;margin:0 0 8px}
+p{color:var(--muted);line-height:1.55}
+.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:12px;min-width:0}
+.stat-label{color:var(--muted);font-size:12px}
+.stat-value{font-size:23px;font-weight:800;margin-top:7px}
+.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}
+.market-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
+.market-row:last-child{border:0}
+.coin-name{font-weight:700}.coin-symbol{font-size:11px;color:var(--muted);margin-top:3px}
+.price{font-weight:800;text-align:right}.change{font-size:12px;text-align:right;margin-top:4px}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
+input,select{width:100%;padding:13px;border-radius:11px;border:1px solid var(--line);background:#091727;color:var(--text);outline:none}
+input:focus,select:focus{border-color:var(--green)}
+.btn{border:0;border-radius:11px;padding:12px 15px;background:var(--green);color:#04251d;font-weight:800;cursor:pointer}
+.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.btn.danger{background:#542735;color:#ffdce2}
+.btn.full{width:100%;margin-top:12px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn-row .btn{flex:1}
+.balance-card{background:linear-gradient(135deg,#0c634e,#123a48);border:1px solid #21876c}
+.balance-card .stat-value{font-size:31px}
+.nav{position:fixed;z-index:30;bottom:0;left:0;right:0;padding:8px 7px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;background:rgba(8,20,34,.97);border-top:1px solid var(--line);backdrop-filter:blur(14px)}
+.nav button{min-width:0;border:0;background:transparent;color:var(--muted);border-radius:12px;padding:8px 2px 7px;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px}
+.nav button .ico{font-size:18px;line-height:1.1}
+.nav button.active{background:#123c37;color:var(--green)}
+.lesson{width:100%;text-align:left;background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:14px;border-radius:12px;margin:5px 0}
+.lesson small{display:block;color:var(--muted);margin-top:5px}
+.result{padding:12px;border-radius:11px;background:#0a1929;margin-top:10px;line-height:1.5}
+iframe{width:100%;height:330px;border:0;border-radius:12px;background:#0a1929}
+.footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 10px}
+.hidden{display:none!important}
+.badge{font-size:10px;padding:4px 7px;border-radius:20px;background:#24364a;color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+@media(min-width:700px){main{padding:24px}.hero{padding:28px}.nav{left:50%;right:auto;transform:translateX(-50%);width:min(680px,100%);border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}iframe{height:430px}}
+@media(max-width:360px){.nav button{font-size:9px}.nav button .ico{font-size:16px}.stat-value{font-size:20px}}
 </style>
 </head>
 <body>
-<header>
-<h1>⚡ KOHISTANI AI TRADER</h1>
-<p>Learn Trading • Practice Safely • Manage Risk</p>
+<header class="topbar">
+  <div class="brand"><div class="logo">⚡</div><div>KOHISTANI AI TRADER<small>Learn • Practice • Manage Risk</small></div></div>
+  <div class="top-actions"><button class="icon-btn" onclick="showTab('account')" aria-label="Account">👤</button></div>
 </header>
- <div id="tab-dashboard" class="tab-page active">
-<section id="dashboard">
-<h2>📊 Market Overview</h2>
 
-<div class="market-card">
-<h3>₿ Bitcoin</h3>
-<p id="btcPrice">Loading...</p>
-</div>
-
-<div class="market-card">
-<h3>Ξ Ethereum</h3>
-<p id="ethPrice">Loading...</p>
-</div>
-
-<div class="market-card">
-<h3>🥇 Gold</h3>
-<p>Live data coming soon</p>
-</div>
-
-<div class="market-card">
-<h3>💼 Demo Account</h3>
-<h2 id="demoBalance">$10,000.00</h2>
- 
-<div>
-  <h3>Demo Trading</h3>
-  <select id="dashboardCoin">
-    <option value="Bitcoin">Bitcoin</option>
-    <option value="Ethereum">Ethereum</option>
-  </select>
-
-  <input
-    id="dashboardAmount"
-    type="number"
-    placeholder="Enter amount in USD"
-  >
-
-  <button onclick="dashboardTrade('BUY')">BUY</button>
-  <button onclick="dashboardTrade('SELL')">SELL</button>
-
-  <p id="dashboardTradeResult">
-    Ready for demo trading
-  </p>
-</div>
-
-<p>Virtual Balance</p>
-</div>
-
-<p>Practice safely with virtual money.</p>
-</section>
- </div>
 <main>
-<section>
-<h2 id="languageTitle">زبان منتخب کریں</h2>
-<select id="language" onchange="render()">
-<option value="ur">اردو</option>
-<option value="en">English</option>
-<option value="ar">العربية</option>
-<option value="hi">हिन्दी</option>
-<option value="zh">中文</option>
-<option value="es">Español</option>
-<option value="fr">Français</option>
-<option value="tr">Türkçe</option>
-</select>
-</section>
- <div id="tab-learn" class="tab-page">
-<section id="learn">
-<h2 id="courseTitle"></h2>
-<p id="courseDesc"></p>
-<div id="lessons"></div>
-</section>
-<section id="study" style="display:none">
-<h2 id="lessonTitle"></h2>
-<div id="content"></div>
-<button onclick="showQuiz()" id="quizButton"></button>
-<div id="quiz"></div>
-</section>
- </div>
- <div id="tab-markets" class="tab-page">
-<section>
-<h2 id="calcTitle"></h2>
-<p id="calcDesc"></p>
-<label id="investmentLabel"></label>
-<input id="investment" type="number" placeholder="100">
-<label id="changeLabel"></label>
-<input id="change" type="number" placeholder="5">
-<button onclick="calculate()" id="calcButton"></button>
-<h3 id="result"></h3>
+<section id="tab-dashboard" class="tab-page active">
+  <div class="hero"><div class="eyebrow">Your trading workspace</div><h1>Welcome to Kohistani AI Trader</h1><p>Practice with virtual money, learn market basics and track your demo performance. No real orders are placed.</p></div>
+  <div class="grid">
+    <div class="card balance-card"><div class="stat-label">DEMO CASH BALANCE</div><div class="stat-value" id="cashBalance">$10,000.00</div><div class="muted">Virtual funds only</div></div>
+    <div class="card"><div class="stat-label">PORTFOLIO VALUE</div><div class="stat-value" id="portfolioValue">$10,000.00</div><div class="muted">Cash + holdings</div></div>
+    <div class="card"><div class="stat-label">TOTAL P/L</div><div class="stat-value" id="totalPL">$0.00</div><div class="muted">Unrealized + realized demo P/L</div></div>
+    <div class="card"><div class="stat-label">TOTAL TRADES</div><div class="stat-value" id="totalTrades">0</div><div class="muted">Saved on this device</div></div>
+  </div>
+  <div class="card"><h2>📊 Market overview <span class="badge">Live data when available</span></h2><div id="dashboardMarkets"><p>Loading market prices…</p></div><button class="btn secondary full" onclick="loadPrices()">↻ Refresh prices</button></div>
+  <div class="card"><h2>⚡ Quick demo trade</h2><p class="muted">A buy uses virtual cash. A sell closes an existing demo holding.</p>
+    <label>Asset</label><select id="quickCoin"><option value="bitcoin">Bitcoin (BTC)</option><option value="ethereum">Ethereum (ETH)</option><option value="solana">Solana (SOL)</option></select>
+    <label>Amount in USD</label><input id="quickAmount" type="number" min="1" step="0.01" placeholder="e.g. 100">
+    <div class="btn-row"><button class="btn" onclick="trade('BUY','quickCoin','quickAmount','quickResult')">BUY</button><button class="btn danger" onclick="trade('SELL','quickCoin','quickAmount','quickResult')">SELL</button></div>
+    <div id="quickResult" class="result muted">Ready for demo trading.</div>
+  </div>
 </section>
 
-<section>
-<h2 id="aiTitle"></h2>
-<p id="aiDesc"></p>
-<select id="trend">
-<option value="up" id="upOption"></option>
-<option value="down" id="downOption"></option>
-<option value="side" id="sideOption"></option>
-</select>
-<input id="price" type="number" placeholder="100">
-<button onclick="analyzeMarket()" id="analyzeButton"></button>
-<p id="analysisResult"></p>
+<section id="tab-learn" class="tab-page">
+  <div class="hero"><div class="eyebrow">Education centre</div><h1>📚 Learn Trading</h1><p>Beginner lessons. Choose a lesson to read and test your understanding.</p></div>
+  <div class="card"><label>Course language</label><select id="courseLanguage" onchange="renderLessons()"><option value="ur">اردو</option><option value="en">English</option></select><div id="lessonList"></div></div>
+  <div id="lessonStudy" class="card hidden"><h2 id="lessonHeading"></h2><p id="lessonBody"></p><hr><h3 id="quizQuestion"></h3><div id="quizOptions"></div><div id="quizFeedback" class="result hidden"></div></div>
 </section>
-<section>
-<p>Bitcoin Live (BTC/USD) کا لائیو چارٹ</p>
-<div style="height:450px;width:100%">
-<iframe
-src="https://s.tradingview.com/widgetembed/?symbol=BITSTAMP%3ABTCUSD&interval=60&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=07111f&theme=dark&style=1&timezone=Asia%2FKarachi"
-style="width:100%;height:100%;border:0"
-allowtransparency="true"
-scrolling="no">
-</iframe>
-</div>
+
+<section id="tab-markets" class="tab-page">
+  <div class="hero"><div class="eyebrow">Market watch</div><h1>📈 Markets</h1><p>Indicative cryptocurrency prices from CoinGecko. Prices may be delayed or unavailable.</p></div>
+  <div class="card"><h2>Crypto prices</h2><div id="allMarkets"><p>Loading prices…</p></div><button class="btn secondary full" onclick="loadPrices()">↻ Refresh prices</button></div>
+  <div class="card"><h2>Bitcoin chart</h2><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=BITSTAMP%3ABTCUSD&interval=60&theme=dark&style=1&timezone=Asia%2FKarachi"></iframe></div>
+  <div class="card"><h2>Ethereum chart</h2><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=BITSTAMP%3AETHUSD&interval=60&theme=dark&style=1&timezone=Asia%2FKarachi"></iframe></div>
+  <div class="card"><h2>Forex chart: EUR/USD</h2><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=FX%3AEURUSD&interval=60&theme=dark&style=1&timezone=Asia%2FKarachi"></iframe></div>
+  <div class="card"><h2>Stocks chart: Apple</h2><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=NASDAQ%3AAAPL&interval=60&theme=dark&style=1&timezone=Asia%2FKarachi"></iframe><p class="muted">Charts are supplied by TradingView; this app does not execute stock trades.</p></div>
+  <div class="card"><h2>🔔 Price alert</h2><label>Coin</label><select id="alertCoin"><option value="bitcoin">Bitcoin</option><option value="ethereum">Ethereum</option><option value="solana">Solana</option></select><label>Alert when price reaches (USD)</label><input id="alertTarget" type="number" min="0.01" placeholder="Target price"><button class="btn full" onclick="setAlert()">Set alert</button><div id="alertMessage" class="result muted">No active alert.</div></div>
+  <div class="card"><h2>🤖 Demo market indicator</h2><p class="muted">A simple rule based on 24-hour change, not AI and not a prediction.</p><button class="btn full" onclick="makeSignal()">Generate demo indicator</button><div id="signalOutput" class="result muted">No indicator generated.</div></div>
 </section>
- <section>
-<h2>📈 Ethereum Live Chart (ETH/USD)</h2>
-<p>Ethereum کا لائیو چارٹ</p>
-<div style="height:450px;width:100%">
-<iframe
-src="https://s.tradingview.com/widgetembed/?symbol=BITSTAMP%3AETHUSD&interval=60&theme=dark&style=1&timezone=Asia%2FKarachi"
-style="width:100%;height:100%;border:0"
-allowtransparency="true"
-scrolling="no">
-</iframe>
-</div>
- </section>
-<section>
-<h2>🔶 Binance Live Chart (BTC/USDT)</h2>
-<p>Binance کا لائیو Bitcoin چارٹ</p>
-<div style="height:450px;width:100%">
-<iframe
-src="https://s.tradingview.com/widgetembed/?symbol=BINANCE%3ABTCUSDT&interval=60&theme=dark&style=1&timezone=Asia%2FKarachi"
-style="width:100%;height:100%;border:0"
-allowtransparency="true"
-scrolling="no">
-</iframe>
-</div>
- </section>
- <section>
-<h2>☀️ Solana Live Chart (SOL/USDT)</h2>
-<p>Solana کا لائیو چارٹ</p>
-<div style="height:450px;width:100%">
-<iframe
-src="https://s.tradingview.com/widgetembed/?symbol=BINANCE%3ASOLUSDT&interval=60&theme=dark&style=1&timezone=Asia%2FKarachi"
-style="width:100%;height:100%;border:0"
-allowtransparency="true"
-scrolling="no">
-</iframe>
-</div>
- </section>
- <section id="markets">
-<h2>💰 Live Crypto Prices Dashboard</h2>
-  <section>
-<h2>🌍 All Markets Demo Trading</h2>
 
-<h3>₿ Crypto Market</h3>
-<p>Bitcoin, Ethereum, Solana</p>
-<button onclick="alert('Crypto Demo Coming Soon')">Open Crypto Demo</button>
-
-<h3>💱 Forex Market</h3>
-<p>EUR/USD, GBP/USD, USD/JPY</p>
-<button onclick="alert('Forex Demo Coming Soon')">Open Forex Demo</button>
-
-<h3>📈 Stocks Market</h3>
-<p>Apple, Microsoft, Tesla</p>
-<button onclick="alert('Stocks Demo Coming Soon')">Open Stocks Demo</button>
+<section id="tab-demo" class="tab-page">
+  <div class="hero"><div class="eyebrow">Practice mode</div><h1>💹 Demo Trading</h1><p>Use virtual USD to practise. No real money or broker connection is involved.</p></div>
+  <div class="card"><h2>Place a demo trade</h2><label>Asset</label><select id="demoCoin"><option value="bitcoin">Bitcoin (BTC)</option><option value="ethereum">Ethereum (ETH)</option><option value="solana">Solana (SOL)</option></select><label>Amount (USD)</label><input id="demoAmount" type="number" min="1" step="0.01" placeholder="e.g. 250"><div class="btn-row"><button class="btn" onclick="trade('BUY','demoCoin','demoAmount','demoResult')">BUY</button><button class="btn danger" onclick="trade('SELL','demoCoin','demoAmount','demoResult')">SELL</button></div><div id="demoResult" class="result muted">Ready.</div></div>
+  <div class="card"><h2>Open holdings</h2><div id="holdingsList">No holdings yet.</div></div>
+  <div class="card"><h2>Trade history</h2><div id="historyList">No trades yet.</div></div>
 </section>
-<p>کرپٹو کرنسی کی تازہ قیمتیں</p>
 
-<div id="cryptoPrices">
-<p>قیمتیں لوڈ ہو رہی ہیں...</p>
-</div>
-
-<button onclick="loadCryptoPrices()">
-🔄 Refresh Prices
-</button>
- <section>
-<h2>💱 Forex Live Chart (EUR/USD)</h2>
-<div style="height:450px;width:100%">
-<iframe src="https://s.tradingview.com/widgetembed/?symbol=FX%3AEURUSD&interval=60&theme=dark&style=1&timezone=Asia%2FKarachi"
-style="width:100%;height:100%;border:0"
-allowtransparency="true" scrolling="no"></iframe>
-</div>
-</section> 
- </section>
- <section>
-<h2>📈 Stocks Live Chart (Apple)</h2>
-<div style="height:450px;width:100%">
-<iframe src="https://s.tradingview.com/widgetembed/?symbol=NASDAQ%3AAAPL&interval=60&theme=dark&style=1&timezone=Asia%2FKarachi"
-style="width:100%;height:100%;border:0"
-allowtransparency="true" scrolling="no"></iframe>
-</div>
- </section>
- <section>
-<h2>🔔 Crypto Price Alert</h2>
-<p>اپنی مطلوبہ قیمت مقرر کریں۔</p>
-
-<select id="alertCoin">
-<option value="bitcoin">Bitcoin</option>
-<option value="ethereum">Ethereum</option>
-<option value="solana">Solana</option>
-</select>
-
-<input id="alertPrice" type="number" placeholder="Target Price (USD)">
-
-<button onclick="setPriceAlert()">Set Alert</button>
-
-<p id="alertStatus">No alert set</p>
- </section>
- <section>
-<h2>🤖 AI Trading Signals (Demo)</h2>
-<p>یہ تعلیمی ڈیمو سگنلز ہیں، حقیقی AI پیش گوئی نہیں۔</p>
-
-<select id="signalCoin">
-<option value="bitcoin">Bitcoin</option>
-<option value="ethereum">Ethereum</option>
-<option value="solana">Solana</option>
-</select>
-
-<button onclick="generateSignal()">Generate Signal</button>
-
-<h3 id="signalResult">Signal: Waiting...</h3>
-<p id="signalPrice"></p>
- </section>
- </div>
- <div id="tab-portfolio" class="tab-page">
- <section id="portfolio">
-<h2>💼 My Crypto Portfolio</h2>
-<p>اپنی فرضی سرمایہ کاری کا حساب رکھیں۔</p>
-
-<select id="portfolioCoin">
-<option value="Bitcoin">Bitcoin</option>
-<option value="Ethereum">Ethereum</option>
-<option value="Solana">Solana</option>
-</select>
-
-<input id="buyPrice" type="number" placeholder="خریداری کی قیمت (USD)">
-
-<input id="currentPrice" type="number" placeholder="موجودہ قیمت (USD)">
-
-<input id="coinAmount" type="number" placeholder="کوائن کی مقدار">
-
-<button onclick="calculatePortfolio()">Calculate Portfolio</button>
-
-<h3 id="portfolioResult">آپ کا منافع یا نقصان یہاں آئے گا۔</h3>
- </section>
- <section>
-<h2>⭐ My Crypto Watchlist</h2>
-<p>اپنے پسندیدہ کوائن منتخب کریں۔</p>
-
-<label><input type="checkbox" value="Bitcoin"> Bitcoin</label><br>
-<label><input type="checkbox" value="Ethereum"> Ethereum</label><br>
-<label><input type="checkbox" value="Solana"> Solana</label><br>
-<label><input type="checkbox" value="Binance Coin"> Binance Coin</label><br>
-
-<button onclick="saveWatchlist()">Save Watchlist</button>
-
-<h3 id="watchlistResult">آپ کی فہرست یہاں دکھائی دے گی۔</h3>
- </section>
- </div>
- <div id="tab-demo" class="tab-page">
- <section id="demo">
-<h2>💹 Demo Trading System</h2>
-<p>یہ صرف فرضی ٹریڈنگ ہے، حقیقی پیسے استعمال نہیں ہوں گے۔</p>
-
-<select id="tradeCoin">
-<option value="Bitcoin">Bitcoin</option>
-<option value="Ethereum">Ethereum</option>
-<option value="Solana">Solana</option>
-</select>
-
-<input id="tradeAmount" type="number" placeholder="فرضی رقم (USD)">
-
-<button onclick="demoTrade('BUY')">BUY</button>
-<button onclick="demoTrade('SELL')">SELL</button>
-
-<h3 id="tradeResult">آپ کی Demo Trade یہاں دکھائی دے گی۔</h3>
- </section>
- <section>
-<h2>📜 Trade History</h2>
-<p>آپ کی Demo Trades کا ریکارڈ:</p>
-<div id="tradeHistory">
-ابھی کوئی Trade موجود نہیں۔
-</div>
- </section>
- <section>
-<h2>📊 Profit/Loss Dashboard</h2>
-<p>آپ کے Demo Trading کا مجموعی حساب:</p>
-<div id="profitLossDashboard">
-ابھی کوئی Trade موجود نہیں۔
-</div>
+<section id="tab-portfolio" class="tab-page">
+  <div class="hero"><div class="eyebrow">Your demo account</div><h1>💼 Portfolio</h1><p>Track holdings and estimated profit/loss using the latest available price.</p></div>
+  <div class="grid"><div class="card"><div class="stat-label">CASH</div><div class="stat-value" id="portfolioCash">$10,000.00</div></div><div class="card"><div class="stat-label">HOLDINGS VALUE</div><div class="stat-value" id="holdingsValue">$0.00</div></div></div>
+  <div class="card"><h2>Portfolio breakdown</h2><div id="portfolioBreakdown">No holdings yet.</div></div>
+  <div class="card"><h2>⭐ Watchlist</h2><p class="muted">Choose assets to keep visible in your watchlist.</p><label><input type="checkbox" class="watch" value="bitcoin" style="width:auto"> Bitcoin</label><label><input type="checkbox" class="watch" value="ethereum" style="width:auto"> Ethereum</label><label><input type="checkbox" class="watch" value="solana" style="width:auto"> Solana</label><button class="btn full" onclick="saveWatchlist()">Save watchlist</button><div id="watchlistOutput" class="result muted"></div></div>
+  <div class="card"><h2>Reset demo account</h2><p class="muted">This permanently clears the virtual balance, holdings and demo trade history on this device.</p><button class="btn danger full" onclick="resetDemo()">Reset demo data</button></div>
 </section>
- </div>
- 
-<section>
-<h2 id="riskTitle"></h2>
-<p id="riskDesc"></p>
+
+<section id="tab-account" class="tab-page">
+  <div class="hero"><div class="eyebrow">Profile & access</div><h1>👤 My Account</h1><p>Create an account or sign in. Firebase authentication is used for login only; demo trading data remains on this device.</p></div>
+  <div class="card"><div id="authStatus" class="result muted">Checking sign-in status…</div><label>Full name (for new account)</label><input id="userName" autocomplete="name" placeholder="Your full name"><label>Email</label><input id="userEmail" type="email" autocomplete="email" placeholder="name@example.com"><label>Password</label><input id="userPassword" type="password" autocomplete="current-password" placeholder="At least 6 characters"><div class="btn-row"><button class="btn" onclick="registerUser()">Create account</button><button class="btn secondary" onclick="loginUser()">Login</button></div><button class="btn danger full" onclick="logoutUser()">Logout</button></div>
+  <div class="card"><h2>Privacy & terms</h2><p class="muted">This is an educational demo. It does not connect to a broker or place real orders. Demo balance, holdings and trade history are stored in this browser. Authentication is handled by Firebase. CoinGecko and TradingView provide third-party market information and charts.</p><p class="muted">Never enter your broker password, banking password or API secret into this demo app.</p><p class="muted">Support: ahmadqurashi4487@gmail.com</p></div>
 </section>
+<div class="footer">Kohistani AI Trader · Educational Demo Only · No real trading · No guaranteed profits</div>
+</main>
+
+<nav class="nav" aria-label="Main navigation">
+  <button class="active" data-tab="dashboard" onclick="showTab('dashboard')"><span class="ico">⌂</span>Home</button>
+  <button data-tab="learn" onclick="showTab('learn')"><span class="ico">▤</span>Learn</button>
+  <button data-tab="markets" onclick="showTab('markets')"><span class="ico">▥</span>Markets</button>
+  <button data-tab="demo" onclick="showTab('demo')"><span class="ico">⇄</span>Demo</button>
+  <button data-tab="portfolio" onclick="showTab('portfolio')"><span class="ico">▣</span>Portfolio</button>
+  <button data-tab="account" onclick="showTab('account')"><span class="ico">♙</span>Account</button>
+</nav>
 
 <script>
-const courses = {
-ur: [
-["ٹریڈنگ کا تعارف","ٹریڈنگ میں مالی اثاثے خریدے اور بیچے جاتے ہیں۔ منافع یقینی نہیں اور نقصان بھی ہو سکتا ہے۔","ٹریڈنگ کیا ہے؟","اثاثے خریدنا اور بیچنا"],
-["مارکیٹس کی اقسام","اسٹاک، فاریکس، کرپٹو اور کموڈیٹیز مختلف مارکیٹس ہیں۔","فاریکس میں کیا ٹریڈ ہوتا ہے؟","کرنسی کے جوڑے"],
-["کینڈل اسٹک","کینڈل کا جسم اوپن اور کلوز قیمت دکھاتا ہے۔","کینڈل کا جسم کیا دکھاتا ہے؟","اوپن اور کلوز قیمت"],
-["ٹرینڈ کی پہچان","اپ ٹرینڈ میں قیمت اوپر اور ڈاؤن ٹرینڈ میں نیچے جاتی ہے۔","اپ ٹرینڈ کیا ہے؟","قیمت کا اوپر جانا"],
-["سپورٹ اور ریزسٹنس","سپورٹ خریداری اور ریزسٹنس فروخت کا اہم علاقہ ہے۔","سپورٹ کیا ہے؟","خریداری بڑھنے کا علاقہ"],
-["رسک مینجمنٹ","ہر ٹریڈ سے پہلے نقصان کی حد طے کریں۔","اسٹاپ لاس کا مقصد؟","نقصان محدود کرنا"],
-["ڈیمو ٹریڈنگ","ڈیمو اکاؤنٹ میں فرضی رقم سے مشق ہوتی ہے۔","ڈیمو میں کون سی رقم ہوتی ہے؟","فرضی رقم"],
-["ٹریڈنگ نفسیات","لالچ اور خوف غلط فیصلے کروا سکتے ہیں۔","جلد بازی کیا کر سکتی ہے؟","غلط فیصلے"]
+const STORAGE='kohistaniDemoV2';
+const COINS={bitcoin:{name:'Bitcoin',symbol:'BTC'},ethereum:{name:'Ethereum',symbol:'ETH'},solana:{name:'Solana',symbol:'SOL'}};
+const lessons={
+ur:[
+['ٹریڈنگ کیا ہے؟','ٹریڈنگ میں مالی اثاثے خریدے اور بیچے جاتے ہیں۔ قیمت بدلنے سے منافع یا نقصان ہو سکتا ہے۔','ٹریڈنگ کا مطلب کیا ہے؟',['صرف بچت کرنا','اثاثے خریدنا اور بیچنا','بینک اکاؤنٹ کھولنا'],1],
+['مارکیٹس کی اقسام','اسٹاک، فاریکس، کرپٹو اور کموڈیٹیز مختلف مارکیٹس ہیں۔ ہر مارکیٹ کے اصول اور خطرات مختلف ہوتے ہیں۔','فاریکس میں کیا ٹریڈ ہوتا ہے؟',['کرنسی کے جوڑے','صرف سونا','صرف کمپنی کے حصص'],0],
+['کینڈل اسٹک','کینڈل کا جسم اوپن اور کلوز قیمت دکھاتا ہے، جبکہ وِکس اس مدت کی بلند اور کم قیمت دکھاتی ہیں۔','کینڈل کا جسم کیا دکھاتا ہے؟',['صرف والیوم','اوپن اور کلوز قیمت','صرف تاریخ'],1],
+['ٹرینڈ','اپ ٹرینڈ میں قیمت عمومی طور پر بلند ہوتی جاتی ہے۔ ڈاؤن ٹرینڈ میں قیمت عمومی طور پر کم ہوتی جاتی ہے۔','اپ ٹرینڈ کیا ہے؟',['قیمت کا اوپر جانا','قیمت کا نیچے جانا','قیمت کا رک جانا'],0],
+['سپورٹ اور ریزسٹنس','سپورٹ وہ علاقہ ہے جہاں خریداری بڑھ سکتی ہے۔ ریزسٹنس وہ علاقہ ہے جہاں فروخت کا دباؤ بڑھ سکتا ہے۔','سپورٹ کیا ہے؟',['ایک یقینی منافع','خریداری بڑھنے کا ممکنہ علاقہ','اکاؤنٹ کی قسم'],1],
+['رسک مینجمنٹ','ہر ٹریڈ سے پہلے ممکنہ نقصان طے کریں۔ ایک ٹریڈ میں سارا سرمایہ لگانا خطرناک ہے۔','اسٹاپ لاس کا مقصد کیا ہے؟',['نقصان محدود کرنا','منافع یقینی بنانا','فیس ختم کرنا'],0],
+['ڈیمو ٹریڈنگ','ڈیمو اکاؤنٹ میں فرضی رقم سے مشق ہوتی ہے۔ یہ سیکھنے کے لیے ہے، حقیقی منافع کا ثبوت نہیں۔','ڈیمو میں کون سی رقم ہوتی ہے؟',['قرض کی رقم','حقیقی رقم','فرضی رقم'],2],
+['ٹریڈنگ نفسیات','لالچ، خوف اور جلد بازی فیصلوں کو متاثر کر سکتے ہیں۔ منصوبہ بندی اور نظم و ضبط ضروری ہیں۔','جلد بازی کیا کر سکتی ہے؟',['رسک ختم','غلط فیصلے','منافع کی ضمانت'],1]
 ],
-en: [
-["Introduction to Trading","Trading means buying and selling financial assets. Losses are possible.","What is trading?","Buying and selling assets"],
-["Types of Markets","Stocks, forex, crypto and commodities are different markets.","What is traded in forex?","Currency pairs"],
-["Candlesticks","The candle body shows open and close prices.","What does the body show?","Open and close prices"],
-["Trends","An uptrend moves higher. A downtrend moves lower.","What is an uptrend?","Price moving upward"],
-["Support and Resistance","Support is an area where buying may increase.","What is support?","An area where buying may increase"],
-["Risk Management","Set a loss limit before trading.","What is a stop-loss for?","Limiting possible loss"],
-["Demo Trading","A demo account uses virtual money for practice.","What does a demo use?","Virtual money"],
-["Trading Psychology","Fear and greed can cause poor decisions.","What can rushing cause?","Poor decisions"]
-],
-ar: [
-["مقدمة في التداول","التداول هو شراء الأصول المالية وبيعها. الخسارة ممكنة.","ما هو التداول؟","شراء الأصول وبيعها"],
-["أنواع الأسواق","تشمل الأسواق الأسهم والفوركس والعملات الرقمية والسلع.","ماذا يُتداول في الفوركس؟","أزواج العملات"],
-["الشموع","يمثل جسم الشمعة سعري الافتتاح والإغلاق.","ماذا يمثل جسم الشمعة؟","الافتتاح والإغلاق"],
-["الاتجاهات","الاتجاه الصاعد يتحرك للأعلى والهابط للأسفل.","ما هو الاتجاه الصاعد؟","حركة السعر للأعلى"],
-["الدعم والمقاومة","الدعم منطقة قد يزداد فيها الشراء.","ما هو الدعم؟","منطقة زيادة الشراء"],
-["إدارة المخاطر","حدد حد الخسارة قبل التداول.","ما هدف وقف الخسارة؟","تقليل الخسائر"],
-["التداول التجريبي","يستخدم الحساب التجريبي أموالاً افتراضية.","ما نوع المال؟","أموال افتراضية"],
-["نفسية التداول","قد يسبب الخوف والطمع قرارات سيئة.","ماذا يسبب التسرع؟","قرارات سيئة"]
-],
-hi: [
-["ट्रेडिंग का परिचय","ट्रेडिंग में संपत्ति खरीदी और बेची जाती है। नुकसान भी हो सकता है।","ट्रेडिंग क्या है?","संपत्ति खरीदना और बेचना"],
-["बाजार के प्रकार","स्टॉक, फॉरेक्स और क्रिप्टो अलग-अलग बाजार हैं।","फॉरेक्स में क्या ट्रेड होता है?","मुद्राएं"],
-["कैंडलस्टिक","कैंडलस्टिक कीमत के बदलाव को दिखाती है।","कैंडल क्या दिखाती है?","कीमत का बदलाव"],
-["ट्रेंड","बाजार ऊपर या नीचे जा सकता है।","ऊपर जाने वाले ट्रेंड को क्या कहते हैं?","अपट्रेंड"],
-["सपोर्ट और रेजिस्टेंस","सपोर्ट नीचे और रेजिस्टेंस ऊपर होता है।","रेजिस्टेंस कहाँ होता है?","ऊपर"],
-["रिस्क मैनेजमेंट","हर ट्रेड में जोखिम सीमित रखना जरूरी है।","स्टॉप लॉस क्यों लगाते हैं?","नुकसान सीमित करने के लिए"],
-["डेमो ट्रेडिंग","डेमो में नकली पैसे से अभ्यास होता है।","डेमो में असली पैसा लगता है?","नहीं"],
-["ट्रेडिंग मनोविज्ञान","डर और लालच गलत फैसले करा सकते हैं।","जल्दबाजी से क्या होता है?","गलत फैसले"]
-],
-zh: [
-["交易入门","交易是买卖金融资产，也可能亏损。","什么是交易？","买卖资产"],
-["市场类型","股票、外汇和加密货币是不同的市场。","外汇交易什么？","货币"],
-["K线图","K线图显示价格变化。","K线图显示什么？","价格变化"],
-["趋势","市场可以上涨或下跌。","上涨趋势叫什么？","上升趋势"],
-["支撑与阻力","支撑位在下方，阻力位在上方。","阻力位在哪里？","上方"],
-["风险管理","每次交易都要控制风险。","止损的目的是什么？","限制亏损"],
-["模拟交易","模拟交易使用虚拟资金练习。","模拟交易使用真钱吗？","不使用"],
-["交易心理","恐惧和贪婪会导致错误决定。","急于交易会怎样？","做出错误决定"]
-],
-es: [
-["Introducción al trading","El trading consiste en comprar y vender activos. Puede haber pérdidas.","¿Qué es el trading?","Comprar y vender activos"],
-["Tipos de mercados","Existen mercados de acciones, divisas y criptomonedas.","¿Qué se negocia en Forex?","Divisas"],
-["Velas japonesas","Las velas muestran los cambios de precio.","¿Qué muestran las velas?","Cambios de precio"],
-["Tendencias","El mercado puede subir o bajar.","¿Cómo se llama una tendencia al alza?","Tendencia alcista"],
-["Soporte y resistencia","El soporte está abajo y la resistencia arriba.","¿Dónde se encuentra la resistencia?","Arriba"],
-["Gestión del riesgo","Es importante limitar el riesgo.","¿Para qué sirve el stop loss?","Limitar pérdidas"],
-["Trading demo","La cuenta demo usa dinero virtual.","¿Se usa dinero real en demo?","No"],
-["Psicología del trading","El miedo y la codicia pueden causar malas decisiones.","¿Qué causa la prisa?","Malas decisiones"]
-],
-fr: [
-["Introduction au trading","Le trading consiste à acheter et vendre des actifs. Des pertes sont possibles.","Qu'est-ce que le trading ?","Acheter et vendre des actifs"],
-["Types de marchés","Il existe les marchés des actions, du Forex et des cryptomonnaies.","Que négocie-t-on sur le Forex ?","Des devises"],
-["Chandeliers","Les chandeliers montrent les variations des prix.","Que montrent les chandeliers ?","Les variations des prix"],
-["Tendances","Le marché peut monter ou baisser.","Comment appelle-t-on une tendance à la hausse ?","Tendance haussière"],
-["Support et résistance","Le support est en bas et la résistance en haut.","Où se trouve la résistance ?","En haut"],
-["Gestion du risque","Il est important de limiter le risque.","À quoi sert le stop loss ?","À limiter les pertes"],
-["Trading démo","Le compte démo utilise de l'argent virtuel.","Utilise-t-on de l'argent réel en démo ?","Non"],
-["Psychologie du trading","La peur et la cupidité peuvent provoquer de mauvaises décisions.","Que provoque la précipitation ?","De mauvaises décisions"]
-],
-tr: [
-["Ticarete Giriş","Ticaret, finansal varlıkları alıp satmaktır. Zarar da olabilir.","Ticaret nedir?","Varlık alıp satmak"],
-["Piyasa Türleri","Hisse senedi, Forex ve kripto farklı piyasalardır.","Forex'te ne işlem görür?","Döviz"],
-["Mum Grafikleri","Mum grafikleri fiyat değişimlerini gösterir.","Mum grafikleri neyi gösterir?","Fiyat değişimlerini"],
-["Trendler","Piyasa yükselebilir veya düşebilir.","Yükselen trende ne denir?","Yükseliş trendi"],
-["Destek ve Direnç","Destek aşağıda, direnç yukarıda bulunur.","Direnç nerede bulunur?","Yukarıda"],
-["Risk Yönetimi","Her işlemde riski sınırlamak önemlidir.","Zarar durdurma ne işe yarar?","Zararı sınırlamak"],
-["Demo İşlem","Demo hesap sanal parayla pratik yapmayı sağlar.","Gerçek para kullanılır mı?","Hayır"],
-["İşlem Psikolojisi","Korku ve açgözlülük yanlış kararlara yol açabilir.","Acele etmek neye yol açar?","Yanlış kararlara"]
-]
-};
- let currentLesson = 0;
-let quizScore = 0;
- let answeredLessons = [];
-const translations = {
-ur:["ابتدائی ٹریڈنگ کورس","آسان اسباق کے ذریعے ٹریڈنگ سیکھیں۔","کوئز شروع کریں","ڈیمو ٹریڈنگ کیلکولیٹر","یہ فرضی حساب ہے، حقیقی تجارت نہیں۔","فرضی سرمایہ","منافع یا نقصان فیصد","حساب کریں","AI مارکیٹ تجزیہ (ڈیمو)","یہ حقیقی AI یا لائیو ڈیٹا نہیں۔","قیمت اوپر جا رہی ہے","قیمت نیچے جا رہی ہے","قیمت ایک حد میں ہے","تجزیہ کریں","رسک مینجمنٹ","اپنا سارا سرمایہ ایک ٹریڈ میں نہ لگائیں۔","درست جواب! شاباش۔","درست رقم درج کریں۔"],
-en:["Beginner Trading Course","Learn trading through simple lessons.","Start Quiz","Demo Trading Calculator","This is a hypothetical calculation, not real trading.","Virtual Investment","Profit or Loss Percentage","Calculate","AI Market Analysis (Demo)","This is not real AI or live market data.","Price is going up","Price is going down","Price is moving sideways","Analyze","Risk Management","Do not invest all your money in one trade.","Correct answer! Well done.","Enter a valid amount."],
-ar:["دورة التداول للمبتدئين","تعلم التداول من خلال دروس سهلة.","ابدأ الاختبار","حاسبة التداول التجريبي","هذا حساب افتراضي وليس تداولاً حقيقياً.","رأس المال الافتراضي","نسبة الربح أو الخسارة","احسب","تحليل السوق بالذكاء الاصطناعي (تجريبي)","هذا ليس ذكاءً اصطناعياً حقيقياً أو بيانات مباشرة.","السعر يرتفع","السعر ينخفض","السعر يتحرك بشكل جانبي","حلل","إدارة المخاطر","لا تستثمر كل أموالك في صفقة واحدة.","إجابة صحيحة! أحسنت.","أدخل مبلغاً صحيحاً."],
-hi:["शुरुआती ट्रेडिंग कोर्स","आसान पाठों से ट्रेडिंग सीखें।","क्विज़ शुरू करें","डेमो ट्रेडिंग कैलकुलेटर","यह काल्पनिक गणना है, वास्तविक ट्रेडिंग नहीं।","काल्पनिक पूंजी","लाभ या हानि प्रतिशत","गणना करें","AI बाजार विश्लेषण (डेमो)","यह वास्तविक AI या लाइव डेटा नहीं है।","कीमत ऊपर जा रही है","कीमत नीचे जा रही है","कीमत एक सीमा में है","विश्लेषण करें","जोखिम प्रबंधन","अपना सारा पैसा एक ट्रेड में न लगाएं।","सही जवाब! शाबाश।","सही राशि दर्ज करें।"],
-zh:["初级交易课程","通过简单课程学习交易。","开始测验","模拟交易计算器","这是模拟计算，不是真实交易。","虚拟资金","盈利或亏损百分比","计算","AI市场分析（演示）","这不是真正的AI或实时市场数据。","价格正在上涨","价格正在下跌","价格横盘波动","分析","风险管理","不要把所有资金投入一笔交易。","回答正确！做得好。","请输入有效金额。"],
-es:["Curso básico de trading","Aprende trading con lecciones sencillas.","Iniciar cuestionario","Calculadora de trading demo","Este cálculo es hipotético, no es trading real.","Capital virtual","Porcentaje de ganancia o pérdida","Calcular","Análisis de mercado IA (Demo)","No es IA real ni datos en directo.","El precio está subiendo","El precio está bajando","El precio está lateral","Analizar","Gestión del riesgo","No inviertas todo tu dinero en una operación.","¡Respuesta correcta! Muy bien.","Introduce una cantidad válida."],
-fr:["Cours de trading pour débutants","Apprenez le trading avec des leçons simples.","Commencer le quiz","Calculateur de trading démo","Ce calcul est fictif, ce n'est pas du trading réel.","Capital virtuel","Pourcentage de gain ou de perte","Calculer","Analyse du marché IA (Démo)","Ce n'est pas une vraie IA ni des données en direct.","Le prix monte","Le prix baisse","Le prix évolue latéralement","Analyser","Gestion des risques","N'investissez pas tout votre argent dans une seule opération.","Bonne réponse ! Bravo.","Entrez un montant valide."],
-tr:["Başlangıç Ticaret Kursu","Kolay derslerle ticareti öğrenin.","Sınavı Başlat","Demo İşlem Hesaplayıcısı","Bu varsayımsal bir hesaplamadır, gerçek işlem değildir.","Sanal sermaye","Kâr veya zarar yüzdesi","Hesapla","AI Piyasa Analizi (Demo)","Bu gerçek AI veya canlı piyasa verisi değildir.","Fiyat yükseliyor","Fiyat düşüyor","Fiyat yatay hareket ediyor","Analiz et","Risk Yönetimi","Tüm paranızı tek bir işleme yatırmayın.","Doğru cevap! Aferin.","Geçerli bir tutar girin."]
-};
-
-async function updateDashboardPrices(){
-  try {
-    const response = await fetch(
-      "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd"
-    );
-
-    if(!response.ok) throw new Error("API error");
-
-    const data = await response.json();
-
-    document.getElementById("btcPrice").textContent =
-      "$" + data.bitcoin.usd.toLocaleString();
-
-    document.getElementById("ethPrice").textContent =
-      "$" + data.ethereum.usd.toLocaleString();
-
-  } catch(error) {
-    document.getElementById("btcPrice").textContent =
-      "Price unavailable";
-
-    document.getElementById("ethPrice").textContent =
-      "Price unavailable";
-  }
+en:[
+['Introduction to trading','Trading means buying and selling financial assets. Price changes can lead to gains or losses.','What is trading?',['Only saving money','Buying and selling assets','Opening a bank account'],1],
+['Types of markets','Stocks, forex, crypto and commodities are different markets with different risks.','What is traded in forex?',['Currency pairs','Only gold','Company shares only'],0],
+['Candlesticks','A candle body shows open and close prices. Wicks show the high and low for that period.','What does the candle body show?',['Volume only','Open and close prices','Date only'],1],
+['Trends','An uptrend generally makes higher prices. A downtrend generally makes lower prices.','What is an uptrend?',['Price moving upward','Price moving downward','Price stopping'],0],
+['Support and resistance','Support is an area where buying may increase. Resistance is an area where selling pressure may increase.','What is support?',['Guaranteed profit','An area where buying may increase','An account type'],1],
+['Risk management','Decide how much you can afford to lose before a trade. Putting all funds into one trade is risky.','What is a stop-loss for?',['Limiting possible loss','Guaranteeing profit','Removing fees'],0],
+['Demo trading','A demo account uses virtual money for practice. It does not prove that real profits are possible.','What does a demo account use?',['Borrowed money','Real money','Virtual money'],2],
+['Trading psychology','Fear, greed and rushing can affect decisions. Planning and discipline matter.','What can rushing cause?',['No risk','Poor decisions','Guaranteed profit'],1]
+]};
+let state=loadState();
+let prices={};
+let alertTimer=null;
+function loadState(){try{return JSON.parse(localStorage.getItem(STORAGE))||{cash:10000,holdings:{},history:[],realized:0}}catch(e){return{cash:10000,holdings:{},history:[],realized:0}}}
+function saveState(){localStorage.setItem(STORAGE,JSON.stringify(state));renderAccount()}
+function money(n){return '$'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function priceOf(id){return Number(prices[id]?.usd||0)}
+function holdingsValue(){return Object.entries(state.holdings).reduce((sum,[id,h])=>sum+h.qty*priceOf(id),0)}
+function totalCost(){return Object.values(state.holdings).reduce((sum,h)=>sum+h.cost,0)}
+function renderAccount(){
+ const hv=holdingsValue(), pv=state.cash+hv, pl=state.realized+hv-totalCost();
+ ['cashBalance','portfolioCash'].forEach(id=>document.getElementById(id).textContent=money(state.cash));
+ document.getElementById('portfolioValue').textContent=money(pv);
+ document.getElementById('totalPL').textContent=money(pl);
+ document.getElementById('totalPL').className='stat-value '+(pl>=0?'green':'red');
+ document.getElementById('totalTrades').textContent=state.history.length;
+ document.getElementById('holdingsValue').textContent=money(hv);
+ renderHoldings();
+ renderHistory();
+ renderBreakdown();
 }
-
-updateDashboardPrices();
-setInterval(updateDashboardPrices, 60000);
-
-let dashboardBalance = Number(
-  localStorage.getItem("kohistaniDashboardBalance") || 10000
-);
-
-let dashboardHoldings = JSON.parse(
-  localStorage.getItem("kohistaniDashboardHoldings") || "{}"
-);
-
-function updateDashboardAccount() {
-  document.getElementById("demoBalance").textContent =
-    "$" + dashboardBalance.toFixed(2);
-
-  localStorage.setItem(
-    "kohistaniDashboardBalance",
-    dashboardBalance
-  );
-
-  localStorage.setItem(
-    "kohistaniDashboardHoldings",
-    JSON.stringify(dashboardHoldings)
-  );
+function renderHoldings(){
+ const entries=Object.entries(state.holdings).filter(([id,h])=>h.qty>0);
+ const html=entries.length?entries.map(([id,h])=>`<div class="market-row"><div><b>${COINS[id].name}</b><div class="muted">${h.qty.toFixed(8)} ${COINS[id].symbol}</div></div><div class="price">${money(h.qty*priceOf(id))}<div class="muted">Cost ${money(h.cost)}</div></div></div>`).join(''):'<p class="muted">No holdings yet. Make a demo BUY to start.</p>';
+ document.getElementById('holdingsList').innerHTML=html;
 }
-
-function dashboardTrade(action) {
-  const coin = document.getElementById("dashboardCoin").value;
-  const amount = Number(
-    document.getElementById("dashboardAmount").value
-  );
-
-  const result = document.getElementById("dashboardTradeResult");
-
-  if (!Number.isFinite(amount) || amount <= 0) {
-    result.textContent = "Enter a valid amount.";
-    return;
-  }
-
-  if (action === "BUY") {
-    if (amount > dashboardBalance) {
-      result.textContent = "Insufficient demo balance.";
-      return;
-    }
-
-    dashboardBalance -= amount;
-    dashboardHoldings[coin] =
-      (dashboardHoldings[coin] || 0) + amount;
-
-  } else {
-    if ((dashboardHoldings[coin] || 0) < amount) {
-      result.textContent = "Not enough demo holdings.";
-      return;
-    }
-
-    dashboardBalance += amount;
-    dashboardHoldings[coin] -= amount;
-  }
-
-  updateDashboardAccount();
-
-  result.textContent =
-    action + " successful: " + coin +
-    " ($" + amount.toFixed(2) + " virtual allocation)";
+function renderHistory(){
+ const box=document.getElementById('historyList');
+ box.innerHTML=state.history.length?state.history.slice(0,30).map(t=>`<div class="market-row"><div><b class="${t.side==='BUY'?'green':'red'}">${t.side}</b><div class="muted">${COINS[t.coin].name} · ${new Date(t.time).toLocaleString()}</div></div><div class="price">${money(t.usd)}<div class="muted">${t.qty.toFixed(8)} units</div></div></div>`).join(''):'<p class="muted">No demo trades yet.</p>';
 }
-
-updateDashboardAccount();
-
-function render(){
- const lang=document.getElementById("language").value;
- quizScore=0;
-answeredLessons=[];
- const t=translations[lang];
- const lessons=courses[lang];
- document.getElementById("courseTitle").textContent=t[0];
- document.getElementById("courseDesc").textContent=t[1];
- document.getElementById("quizButton").textContent=t[2];
- document.getElementById("calcTitle").textContent=t[3];
- document.getElementById("calcDesc").textContent=t[4];
- document.getElementById("investmentLabel").textContent=t[5];
- document.getElementById("changeLabel").textContent=t[6];
- document.getElementById("calcButton").textContent=t[7];
- document.getElementById("aiTitle").textContent=t[8];
- document.getElementById("aiDesc").textContent=t[9];
- document.getElementById("upOption").textContent=t[10];
- document.getElementById("downOption").textContent=t[11];
- document.getElementById("sideOption").textContent=t[12];
- document.getElementById("analyzeButton").textContent=t[13];
- document.getElementById("riskTitle").textContent=t[14];
- document.getElementById("riskDesc").textContent=t[15];
-
- const box=document.getElementById("lessons");
- box.innerHTML="";
- lessons.forEach((lesson,index)=>{
-  const button=document.createElement("button");
-  button.textContent=(index+1)+". "+lesson[0];
-  button.onclick=()=>openLesson(index);
-  box.appendChild(button);
- });
- document.getElementById("study").style.display="none";
+function renderBreakdown(){
+ const entries=Object.entries(state.holdings).filter(([id,h])=>h.qty>0);
+ document.getElementById('portfolioBreakdown').innerHTML=entries.length?entries.map(([id,h])=>{const val=h.qty*priceOf(id),pl=val-h.cost;return `<div class="market-row"><div><b>${COINS[id].name}</b><div class="muted">Average cost ${money(h.cost/h.qty)}</div></div><div class="price">${money(val)}<div class="change ${pl>=0?'green':'red'}">${pl>=0?'+':''}${money(pl)}</div></div></div>`}).join(''):'<p class="muted">No holdings yet.</p>';
 }
-
-function openLesson(index){
- currentLesson=index;
- const lang=document.getElementById("language").value;
- const lesson=courses[lang][index];
- document.getElementById("study").style.display="block";
- document.getElementById("lessonTitle").textContent=lesson[0];
- document.getElementById("content").textContent=lesson[1];
- document.getElementById("quiz").innerHTML="";
- document.getElementById("quizButton").style.display="inline-block";
- document.getElementById("study").scrollIntoView({behavior:"smooth"});
+function renderMarkets(){
+ const ids=['bitcoin','ethereum','solana'];
+ const html=ids.map(id=>{const p=prices[id];return `<div class="market-row"><div><div class="coin-name">${COINS[id].name}</div><div class="coin-symbol">${COINS[id].symbol}</div></div><div><div class="price">${p?money(p.usd):'Unavailable'}</div><div class="change ${(p?.usd_24h_change||0)>=0?'green':'red'}">${p?((p.usd_24h_change>=0?'+':'')+p.usd_24h_change.toFixed(2)+'%'):'—'}</div></div></div>`}).join('');
+ document.getElementById('dashboardMarkets').innerHTML=html;
+ document.getElementById('allMarkets').innerHTML=html;
 }
-
-
-
-function calculate(){
- const lang=document.getElementById("language").value;
- const t=translations[lang];
- const investment=Number(document.getElementById("investment").value);
- const change=Number(document.getElementById("change").value);
- const result=document.getElementById("result");
- if(investment<=0 || !Number.isFinite(change)){
-  result.textContent=t[17];
-  return;
- }
- const total=investment+(investment*change/100);
- result.textContent=total.toFixed(2);
+async function loadPrices(){
+ try{
+  const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd&include_24hr_change=true');
+  if(!r.ok)throw Error('Market data unavailable');
+  prices=await r.json();renderMarkets();renderAccount();
+ }catch(e){document.getElementById('dashboardMarkets').innerHTML='<p class="muted">Live prices unavailable. Check your connection or try again later.</p>';document.getElementById('allMarkets').innerHTML='<p class="muted">Live prices unavailable. Try again later.</p>'}
 }
-function showQuiz(){
- const lang=document.getElementById("language").value;
- const lesson=courses[lang][currentLesson];
- const quiz=document.getElementById("quiz");
-
- quiz.innerHTML="";
-
- const question=document.createElement("h3");
- question.textContent=lesson[2];
- quiz.appendChild(question);
-
- const wrongAnswers=[...new Set(
-  courses[lang]
-   .map(item=>item[3])
-   .filter(answer=>answer!==lesson[3])
- )].slice(0,3);
-
- const options=[lesson[3],...wrongAnswers];
-
- options.sort(()=>Math.random()-0.5);
-
- options.forEach(option=>{
-  const button=document.createElement("button");
-  button.textContent=option;
-  button.style.display="block";
-  button.style.width="100%";
-button.onclick=()=>{
- quiz.querySelectorAll("button").forEach(b=>b.disabled=true);
-
- const feedback=document.createElement("p");
-
- if(option===lesson[3]){
-  if(!answeredLessons.includes(currentLesson)){
-   quizScore++;
-   answeredLessons.push(currentLesson);
-  }
-  feedback.textContent=translations[lang][16];
+function trade(side,coinInput,amountInput,resultId){
+ const coin=document.getElementById(coinInput).value;
+ const usd=Number(document.getElementById(amountInput).value);
+ const box=document.getElementById(resultId);
+ const price=priceOf(coin);
+ if(!Number.isFinite(usd)||usd<=0){box.textContent='Enter a valid amount greater than zero.';return}
+ if(!price){box.textContent='Current price is unavailable. Refresh market prices and try again.';return}
+ const qty=usd/price;
+ const h=state.holdings[coin]||{qty:0,cost:0};
+ if(side==='BUY'){
+  if(usd>state.cash){box.textContent='Insufficient virtual cash balance.';return}
+  state.cash-=usd;h.qty+=qty;h.cost+=usd;
  }else{
-  feedback.textContent="غلط جواب۔ درست جواب: "+lesson[3];
+  if(qty>h.qty+1e-12){box.textContent='Not enough units in your demo holding to sell this amount.';return}
+  const avg=h.cost/h.qty;
+  const costSold=avg*qty;
+  state.cash+=usd;state.realized+=usd-costSold;h.qty-=qty;h.cost-=costSold;
+  if(h.qty<1e-10){h.qty=0;h.cost=0}
  }
-
- const score=document.createElement("h3");
- score.textContent="آپ کا اسکور: "+quizScore+" / 8";
-
-  quiz.appendChild(feedback);
- quiz.appendChild(score);
- };
-
- quiz.appendChild(button);
- });
+ state.holdings[coin]=h;
+ state.history.unshift({side,coin,usd,qty,time:Date.now(),price});
+ saveState();box.textContent=`Demo ${side} successful: ${qty.toFixed(8)} ${COINS[coin].symbol} at ${money(price)}. Virtual funds only.`;
+ document.getElementById(amountInput).value='';
 }
-
-function analyzeMarket(){
- const lang=document.getElementById("language").value;
- const t=translations[lang];
- const trend=document.getElementById("trend").value;
- const price=Number(document.getElementById("price").value);
- const result=document.getElementById("analysisResult");
- if(price<=0){
-  result.textContent=t[17];
-  return;
- }
- const message=trend==="up"?t[10]:trend==="down"?t[11]:t[12];
- result.textContent=message+" | "+price+" | "+t[9];
+function renderLessons(){
+ const lang=document.getElementById('courseLanguage').value;
+ document.getElementById('lessonList').innerHTML=lessons[lang].map((l,i)=>`<button class="lesson" onclick="openLesson(${i})">${i+1}. ${l[0]}<small>${lang==='ur'?'سبق پڑھنے کے لیے دبائیں':'Tap to study this lesson'}</small></button>`).join('');
+ document.getElementById('lessonStudy').classList.add('hidden');
 }
-async function loadCryptoPrices(){
- const box=document.getElementById("cryptoPrices");
- box.innerHTML="قیمتیں لوڈ ہو رہی ہیں...";
-
- try{
-  const response=await fetch(
-   "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,binancecoin,ripple,dogecoin&vs_currencies=usd"
-  );
-
-  if(!response.ok) throw new Error("API error");
-
-  const data=await response.json();
-
-  const coins=[
-   ["Bitcoin","bitcoin"],
-   ["Ethereum","ethereum"],
-   ["Solana","solana"],
-   ["BNB","binancecoin"],
-   ["XRP","ripple"],
-   ["Dogecoin","dogecoin"]
-  ];
-
-  box.innerHTML=coins.map(([name,id])=>
-   `<p><b>${name}:</b> $${data[id].usd.toLocaleString()}</p>`
-  ).join("");
-
- }catch(error){
-  box.textContent="قیمتیں ابھی دستیاب نہیں۔ دوبارہ کوشش کریں۔";
- }
+function openLesson(i){
+ const lang=document.getElementById('courseLanguage').value,l=lessons[lang][i];
+ document.getElementById('lessonStudy').classList.remove('hidden');
+ document.getElementById('lessonHeading').textContent=l[0];
+ document.getElementById('lessonBody').textContent=l[1];
+ document.getElementById('quizQuestion').textContent=l[2];
+ document.getElementById('quizFeedback').classList.add('hidden');
+ document.getElementById('quizOptions').innerHTML=l[3].map((o,j)=>`<button class="lesson" onclick="answerQuiz(${i},${j})">${o}</button>`).join('');
+ document.getElementById('lessonStudy').scrollIntoView({behavior:'smooth',block:'start'});
 }
-
-loadCryptoPrices();
- let priceAlertTimer;
-
-function setPriceAlert(){
- const coin=document.getElementById("alertCoin").value;
- const target=Number(document.getElementById("alertPrice").value);
- const status=document.getElementById("alertStatus");
-
- if(!Number.isFinite(target) || target<=0){
-  status.textContent="درست قیمت درج کریں۔";
-  return;
- }
-
- clearInterval(priceAlertTimer);
- status.textContent="الرٹ فعال ہے۔ قیمت چیک ہو رہی ہے...";
-
- async function checkPrice(){
-  try{
-   const url="https://api.coingecko.com/api/v3/simple/price?ids="+coin+"&vs_currencies=usd";
-   const response=await fetch(url);
-   if(!response.ok) throw new Error("API error");
-
-   const data=await response.json();
-   const price=data[coin].usd;
-
-   status.textContent="موجودہ قیمت: $"+price;
-
-   if(price>=target){
-    clearInterval(priceAlertTimer);
-    status.textContent="🔔 ہدف کی قیمت پہنچ گئی!";
-    alert(coin+" کی قیمت $"+price+" ہو گئی ہے!");
-   }
-  }catch(error){
-   status.textContent="قیمت چیک نہیں ہو سکی۔ دوبارہ کوشش ہوگی۔";
-  }
- }
-
- checkPrice();
- priceAlertTimer=setInterval(checkPrice,60000);
-   }
- async function generateSignal(){
- const coin=document.getElementById("signalCoin").value;
- const result=document.getElementById("signalResult");
- const priceBox=document.getElementById("signalPrice");
-
- result.textContent="مارکیٹ ڈیٹا چیک ہو رہا ہے...";
- priceBox.textContent="";
-
- try{
-  const url="https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids="+coin+"&price_change_percentage=24h";
-
-  const response=await fetch(url);
-  if(!response.ok) throw new Error("API error");
-
-  const data=await response.json();
-  const market=data[0];
-  const change=market.price_change_percentage_24h;
-
-  let signal="🟡 HOLD";
-
-  if(change>2) signal="🟢 BUY (Demo)";
-  else if(change< -2) signal="🔴 SELL (Demo)";
-
-  result.textContent=signal;
-  priceBox.textContent=
-   "موجودہ قیمت: $"+market.current_price+
-   " | 24 گھنٹے کی تبدیلی: "+change.toFixed(2)+"%";
-
- }catch(error){
-  result.textContent="ڈیٹا دستیاب نہیں۔ دوبارہ کوشش کریں۔";
- }
-          }
- function calculatePortfolio(){
- const buy=Number(document.getElementById("buyPrice").value);
- const current=Number(document.getElementById("currentPrice").value);
- const amount=Number(document.getElementById("coinAmount").value);
- const coin=document.getElementById("portfolioCoin").value;
- const result=document.getElementById("portfolioResult");
-
- if(buy<=0 || current<=0 || amount<=0 ||
- !Number.isFinite(buy+current+amount)){
-  result.textContent="براہ کرم درست قیمت اور مقدار درج کریں۔";
-  return;
- }
-
- const investment=buy*amount;
- const value=current*amount;
- const profit=value-investment;
- const percent=(profit/investment)*100;
-
- result.innerHTML=
- "Coin: "+coin+
- "<br>Investment: $"+investment.toFixed(2)+
- "<br>Current Value: $"+value.toFixed(2)+
- "<br>Profit/Loss: $"+profit.toFixed(2)+
- "<br>Change: "+percent.toFixed(2)+"%";
+function answerQuiz(i,j){
+ const lang=document.getElementById('courseLanguage').value,l=lessons[lang][i],box=document.getElementById('quizFeedback');
+ box.classList.remove('hidden');box.textContent=j===l[4]?(lang==='ur'?'درست جواب!':'Correct answer!'):(lang==='ur'?'غلط جواب۔ درست جواب: ':'Incorrect. Correct answer: ')+l[3][l[4]];
+ document.querySelectorAll('#quizOptions button').forEach(b=>b.disabled=true);
 }
-
+function setAlert(){
+ const coin=document.getElementById('alertCoin').value,target=Number(document.getElementById('alertTarget').value),box=document.getElementById('alertMessage');
+ if(!Number.isFinite(target)||target<=0){box.textContent='Enter a valid target price.';return}
+ if(alertTimer)clearInterval(alertTimer);
+ box.textContent='Alert active. This page must remain open to check prices.';
+ async function check(){await loadPrices();const p=priceOf(coin);if(p&&p>=target){clearInterval(alertTimer);box.textContent=`🔔 ${COINS[coin].name} reached ${money(p)}.`;alert(`${COINS[coin].name} reached ${money(p)}`)}else{box.textContent=`Current price: ${p?money(p):'unavailable'} · Target: ${money(target)}`}}
+ check();alertTimer=setInterval(check,60000);
+}
+function makeSignal(){
+ const box=document.getElementById('signalOutput');
+ if(!Object.keys(prices).length){box.textContent='Load market prices first.';return}
+ const lines=Object.entries(prices).map(([id,p])=>{const c=p.usd_24h_change;let s=c>2?'Positive momentum (demo)':c< -2?'Negative momentum (demo)':'Mixed/sideways (demo)';return `${COINS[id].name}: ${s} · 24h ${c.toFixed(2)}%`});
+ box.textContent=lines.join(' | ')+' . This is a simple indicator, not AI or investment advice.';
+}
 function saveWatchlist(){
- const selected=document.querySelectorAll(
-  'input[type="checkbox"]:checked'
- );
-
- const coins=Array.from(selected).map(item=>item.value);
-
- const result=document.getElementById("watchlistResult");
-
- if(coins.length===0){
-  result.textContent="براہ کرم کم از کم ایک کوائن منتخب کریں۔";
-  return;
- }
-
- localStorage.setItem(
-  "kohistaniWatchlist",
-  JSON.stringify(coins)
- );
-
- result.textContent="آپ کی Watchlist: "+coins.join(", ");
+ const selected=[...document.querySelectorAll('.watch:checked')].map(x=>x.value);
+ localStorage.setItem('kohistaniWatchlist',JSON.stringify(selected));
+ document.getElementById('watchlistOutput').textContent=selected.length?selected.map(x=>COINS[x].name).join(', '):'No assets selected.';
 }
-
 function loadWatchlist(){
- const saved=JSON.parse(
-  localStorage.getItem("kohistaniWatchlist") || "[]"
- );
-
- document.querySelectorAll(
-  'input[type="checkbox"]'
- ).forEach(item=>{
-  item.checked=saved.includes(item.value);
- });
-
- if(saved.length>0){
-  document.getElementById("watchlistResult").textContent=
-   "آپ کی Watchlist: "+saved.join(", ");
- }
+ let saved=[];try{saved=JSON.parse(localStorage.getItem('kohistaniWatchlist')||'[]')}catch(e){}
+ document.querySelectorAll('.watch').forEach(x=>x.checked=saved.includes(x.value));
+ document.getElementById('watchlistOutput').textContent=saved.length?saved.map(x=>COINS[x].name).join(', '):'No saved watchlist.';
 }
-
-loadWatchlist();
-function demoTrade(action){
- const coin=document.getElementById("tradeCoin").value;
- const amount=Number(document.getElementById("tradeAmount").value);
- const result=document.getElementById("tradeResult");
-
- if(!Number.isFinite(amount) || amount<=0){
-  result.textContent="درست رقم درج کریں۔";
-  return;
- }
-
- let holdings=JSON.parse(
-  localStorage.getItem("kohistaniDemoHoldings") || "{}"
- );
-
- if(action==="BUY"){
-  holdings[coin]=(holdings[coin] || 0)+amount;
- }else{
-  if((holdings[coin] || 0)<amount){
-   result.textContent="آپ کے پاس اتنی Demo Holding موجود نہیں۔";
-   return;
-  }
-  holdings[coin]-=amount;
- }
-
- const trade={
-  action:action,
-  coin:coin,
-  amount:amount,
-  date:new Date().toLocaleString()
- };
-
- let history=JSON.parse(
-  localStorage.getItem("kohistaniTradeHistory") || "[]"
- );
-
- history.unshift(trade);
-
- localStorage.setItem(
-  "kohistaniDemoHoldings",
-  JSON.stringify(holdings)
- );
-
- localStorage.setItem(
-  "kohistaniTradeHistory",
-  JSON.stringify(history)
- );
-
- result.textContent="Demo "+action+" successful: "+coin+" $"+amount.toFixed(2);
-
- loadTradeHistory();
+function resetDemo(){
+ if(!confirm('Reset all demo balance, holdings and trade history on this device?'))return;
+ state={cash:10000,holdings:{},history:[],realized:0};saveState();alert('Demo account reset.');
 }
-function updateProfitLossDashboard(){
- const history=JSON.parse(
-  localStorage.getItem("kohistaniTradeHistory") || "[]"
- );
-
- let buy=0;
- let sell=0;
-
- history.forEach(t=>{
-  if(t.action==="BUY") buy+=Number(t.amount);
-  if(t.action==="SELL") sell+=Number(t.amount);
- });
-
- document.getElementById("profitLossDashboard").innerHTML=
-  "Total BUY: $"+buy.toFixed(2)+
-  "<br>Total SELL: $"+sell.toFixed(2)+
-  "<br>BUY/SELL Difference: $"+(sell-buy).toFixed(2);
+function showTab(id){
+ document.querySelectorAll('.tab-page').forEach(p=>p.classList.remove('active'));
+ const page=document.getElementById('tab-'+id);if(page)page.classList.add('active');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(id==='portfolio')renderAccount();
 }
-
-function loadTradeHistory(){
- const history=JSON.parse(
-  localStorage.getItem("kohistaniTradeHistory") || "[]"
- );
-
- const box=document.getElementById("tradeHistory");
-
- if(history.length===0){
-  box.textContent="ابھی کوئی Trade موجود نہیں۔";
- }else{
-  box.innerHTML=history.map(t=>
-   "<p>"+t.date+" — "+t.action+" — "+t.coin+
-   " — $"+Number(t.amount).toFixed(2)+"</p>"
-  ).join("");
- }
-
- updateProfitLossDashboard();
-}
-
-loadTradeHistory();
- function showTab(id) {
-  document.querySelectorAll(".tab-page").forEach(page => {
-    page.classList.remove("active");
-  });
-
-  const target = document.getElementById("tab-" + id);
-
-  if (target) {
-    target.classList.add("active");
-  }
-
-  document.querySelectorAll(".bottom-nav button").forEach(button => {
-    button.classList.toggle("active", button.dataset.tab === id);
-  });
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-render();
-</script>
-  <section id="privacy-policy">
-  <h2>🔒 Privacy Policy</h2>
-  <p>
-    Kohistani AI Trader respects your privacy.
-    This educational demo may store demo trading
-    balances, holdings and trade history in your
-    browser using localStorage.
-  </p>
-  <p>
-    Live cryptocurrency prices are provided by
-    CoinGecko. Charts are provided by TradingView.
-    These third-party services may process data
-    according to their own privacy policies.
-  </p>
-  <p>
-    We do not currently ask users to register
-    with a name, phone number or email address.
-  </p>
-  <p>
-    You can clear locally stored demo data through
-    your browser settings.
-  </p>
-</section>
-
-<section id="terms">
-  <h2>📜 Terms & Conditions</h2>
-  <p>
-    Kohistani AI Trader is an educational demo only.
-    All demo trades use virtual money.
-  </p>
-  <p>
-    This app does not execute real trades, provide
-    guaranteed profits or offer personalized
-    investment advice.
-  </p>
-  <p>
-    Market prices and charts may be delayed,
-    unavailable or inaccurate. Users are responsible
-    for their own financial decisions.
-  </p>
-  <p>
-    By using this app, you agree to these terms.
-  </p>
-</section>
- <section id="contact">
-  <h2>📞 Contact Us</h2>
-  <p>For help and support, contact us:</p>
-
-  <a href="https://wa.me/923428188457"
-     target="_blank"
-     style="display:block;background:#16c784;color:#07111f;padding:13px;text-align:center;border-radius:8px;text-decoration:none;font-weight:bold;margin:10px 0;">
-     WhatsApp Support
-  </a>
-
-  <a href="mailto:ahmadqurashi4487@gmail.com"
-     style="display:block;background:#193957;color:white;padding:13px;text-align:center;border-radius:8px;text-decoration:none;font-weight:bold;margin:10px 0;">
-     Email Support
-  </a>
-</section>
-</main>
-<nav class="bottom-nav">
-  <button onclick="showTab('dashboard')" data-tab="dashboard">🏠 Home</button>
-  <button onclick="showTab('learn')" data-tab="learn">📚 Learn</button>
-  <button onclick="showTab('markets')" data-tab="markets">📈 Markets</button>
-  <button onclick="showTab('demo')" data-tab="demo">💹 Demo</button>
-  <button onclick="showTab('portfolio')" data-tab="portfolio">💼 Portfolio</button>
- <button onclick="showTab('account')">👤 Account</button>
-</nav>
- <section id="tab-account" class="tab-page">
-  <h2>👤 My Account</h2>
-  <input
-  type="text"
-  id="userName"
-  placeholder="Enter your full name">
-  <input type="email" id="userEmail" placeholder="Enter your email">
-  <input type="password" id="userPassword" placeholder="Enter password">
-  <button onclick="registerUser()">Create Account</button>
-  <button onclick="loginUser()">Login</button>
-  <button onclick="logoutUser()">Logout</button>
-</section>
-<footer>
-<p>Kohistani AI Trader</p>
-<small>Educational Demo Only • No real trading • No guaranteed profits</small>
-</footer>
-  <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged,
-   updateProfile
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyAFO-wWoEaiAGD3kCWkp9Og-W7eP6NfWmA",
-  authDomain: "kohistani-ai-trader.firebaseapp.com",
-  projectId: "kohistani-ai-trader",
-  storageBucket: "kohistani-ai-trader.firebasestorage.app",
-  messagingSenderId: "699686141858",
-  appId: "1:699686141858:web:7f6f88ccf5034fda8dbcfb"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-   let currentUser = null;
-const db = getFirestore(app);
-window.registerUser = async function () {
-  const email = document.getElementById("userEmail").value.trim();
-  const password = document.getElementById("userPassword").value;
-
-  try {
-    await createUserWithEmailAndPassword(auth, email, password);
-    alert("Account created successfully!");
-  } catch (error) {
-    alert(error.message);
-  }
-};
-
-window.loginUser = async function () {
-  const email = document.getElementById("userEmail").value.trim();
-  const password = document.getElementById("userPassword").value;
-
-  try {
-    await signInWithEmailAndPassword(auth, email, password);
-    alert("Login successful!");
-  } catch (error) {
-    alert(error.message);
-  }
-};
-
-window.logoutUser = async function () {
-  try {
-    await signOut(auth);
-    alert("Logged out successfully!");
-  } catch (error) {
-    alert(error.message);
-  }
-};
- onAuthStateChanged(auth, function(user) {
-    currentUser = user;
-  const account = document.getElementById("tab-account");
-
-  if (user) {
-    console.log("Logged in:", user.email);
-    if (account) {
-     account.querySelector("h2").textContent =
-  "Welcome " + (user.displayName || user.email);
-    }
-  } else {
-    console.log("No user logged in");
-    if (account) {
-      account.querySelector("h2").textContent = "👤 My Account";
-    }
-  }
-});  
-console.log("Firebase connected");
+renderLessons();loadWatchlist();renderAccount();loadPrices();
+setInterval(loadPrices,60000);
 </script>
 
- <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function () {
-    navigator.serviceWorker.register("./pwabuilder-sw.js")
-      .then(function () {
-        console.log("Service Worker registered");
-      })
-      .catch(function (error) {
-        console.log("Service Worker error:", error);
-      });
-  });
-}
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,updateProfile} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+const firebaseConfig={
+ apiKey:"AIzaSyAFO-wWoEaiAGD3kCWkp9Og-W7eP6NfWmA",
+ authDomain:"kohistani-ai-trader.firebaseapp.com",
+ projectId:"kohistani-ai-trader",
+ storageBucket:"kohistani-ai-trader.firebasestorage.app",
+ messagingSenderId:"699686141858",
+ appId:"1:699686141858:web:7f6f88ccf5034fda8dbcfb"
+};
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const status=document.getElementById('authStatus');
+window.registerUser=async()=>{
+ const name=document.getElementById('userName').value.trim();
+ const email=document.getElementById('userEmail').value.trim();
+ const password=document.getElementById('userPassword').value;
+ if(!name||!email||password.length<6){status.textContent='Enter your name, a valid email and a password of at least 6 characters.';return}
+ try{const credential=await createUserWithEmailAndPassword(auth,email,password);await updateProfile(credential.user,{displayName:name});status.textContent='Account created and signed in as '+email;}
+ catch(e){status.textContent=e.message}
+};
+window.loginUser=async()=>{
+ const email=document.getElementById('userEmail').value.trim(),password=document.getElementById('userPassword').value;
+ try{await signInWithEmailAndPassword(auth,email,password);status.textContent='Login successful.'}
+ catch(e){status.textContent=e.message}
+};
+window.logoutUser=async()=>{
+ try{await signOut(auth);status.textContent='Logged out.'}
+ catch(e){status.textContent=e.message}
+};
+onAuthStateChanged(auth,user=>{
+ status.textContent=user?'Signed in as '+(user.displayName||user.email):'Not signed in. Create an account or log in.';
+});
 </script>
-
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./pwabuilder-sw.js').catch(e=>console.log('Service worker:',e)))}
+</script>
 </body>
-</html> 
-  
+</html>
