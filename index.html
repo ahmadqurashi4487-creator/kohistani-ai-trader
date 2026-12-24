@@ -1130,7 +1130,8 @@ window.logoutUser = async function () {
   if (user) {
     console.log("Logged in:", user.email);
     if (account) {
-      account.querySelector("h2").textContent = "Welcome " + user.email;
+     account.querySelector("h2").textContent =
+  "Welcome " + (user.displayName || user.email);
     }
   } else {
     console.log("No user logged in");
