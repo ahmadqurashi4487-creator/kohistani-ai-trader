@@ -324,7 +324,11 @@ window.logoutUser=async()=>{
  catch(e){status.textContent=e.message}
 };
 onAuthStateChanged(auth,user=>{
- status.textContent=user?'Signed in as '+(user.displayName||user.email):'Not signed in. Create an account or log in.';
+ window.currentFirebaseUser = user;
+
+ status.textContent = user
+ ? 'Signed in as '+(user.displayName||user.email)
+ : 'Not signed in. Create an account or log in.';
 });
 </script>
 <script>
