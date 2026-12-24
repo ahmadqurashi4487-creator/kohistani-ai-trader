@@ -324,6 +324,19 @@ window.logoutUser=async()=>{
  catch(e){status.textContent=e.message}
 };
 onAuthStateChanged(auth,user=>{
+  if (user) {
+  user.getIdToken().then(token => {
+    fetch("https://yellow-paper-9cbc.ahmadqurashi4487.workers.dev/account", {
+      headers: {
+        Authorization: "Bearer " + token
+      }
+    })
+    .then(response => response.json())
+    .then(data => {
+      console.log("Paper account:", data);
+    });
+  });
+}
  window.currentFirebaseUser = user;
 
  status.textContent = user
