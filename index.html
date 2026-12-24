@@ -1052,6 +1052,10 @@ render();
 </nav>
  <section id="tab-account" class="tab-page">
   <h2>👤 My Account</h2>
+  <input
+  type="text"
+  id="userName"
+  placeholder="Enter your full name">
   <input type="email" id="userEmail" placeholder="Enter your email">
   <input type="password" id="userPassword" placeholder="Enter password">
   <button onclick="registerUser()">Create Account</button>
@@ -1069,7 +1073,8 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signOut,
-  onAuthStateChanged
+  onAuthStateChanged,
+   updateProfile
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
@@ -1084,6 +1089,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+   let currentUser = null;
 const db = getFirestore(app);
 window.registerUser = async function () {
   const email = document.getElementById("userEmail").value.trim();
@@ -1118,6 +1124,7 @@ window.logoutUser = async function () {
   }
 };
  onAuthStateChanged(auth, function(user) {
+    currentUser = user;
   const account = document.getElementById("tab-account");
 
   if (user) {
