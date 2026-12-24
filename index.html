@@ -122,18 +122,35 @@ input,select{width:100%;padding:12px;margin:7px 0 12px;border-radius:8px;border:
 <button class="secondary" onclick="resetDemo()">Reset Demo Account</button>
 </section>
 
+
 <section id="account" class="page">
-<h3>Account</h3>
+<h3>👤 Kohistani Account</h3>
+
 <div class="card">
-<h3>Kohistani Account</h3>
-<p class="muted">Firebase account integration will be connected in a separate secure step.</p>
-<p id="accountStatus" class="green">Account service not connected in this version.</p>
+<h3>Create Account / Login</h3>
+
+<label>Full Name</label>
+<input id="fullName" type="text" placeholder="Your full name">
+
+<label>Email Address</label>
+<input id="email" type="email" placeholder="Enter email">
+
+<label>Password</label>
+<input id="password" type="password" placeholder="Minimum 6 characters">
+
+<button onclick="registerUser()">Create Account</button>
+<button class="secondary" onclick="loginUser()">Login</button>
+<button class="secondary" onclick="logoutUser()">Logout</button>
+
+<p id="accountStatus" class="muted">Not signed in.</p>
 </div>
+
 <div class="card">
 <h3>Security</h3>
-<p class="muted">Never share your password, API keys or secret credentials.</p>
+<p class="muted">Never share your password or API keys.</p>
 </div>
 </section>
+
 
 </main>
 
