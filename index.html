@@ -333,7 +333,7 @@ onAuthStateChanged(auth,user=>{
     })
     .then(response => response.json())
     .then(data => {
-      console.log("Paper account:", data);
+      status.textContent = "Paper account: " + JSON.stringify(data);
     });
   });
 }
