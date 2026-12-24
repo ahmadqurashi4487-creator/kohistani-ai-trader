@@ -339,9 +339,11 @@ onAuthStateChanged(auth,user=>{
 }
  window.currentFirebaseUser = user;
 
- status.textContent = user
- ? 'Signed in as '+(user.displayName||user.email)
- : 'Not signed in. Create an account or log in.';
+ if (!user) {
+  status.textContent = 'Not signed in. Create an account or log in.';
+} else {
+  status.textContent = 'Signed in as ' + (user.displayName || user.email);
+}
 });
 </script>
 <script>
