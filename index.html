@@ -5,23 +5,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#071321">
+<meta name="description" content="Kohistani AI Trader - Learn trading, practice safely and manage risk.">
 <link rel="manifest" href="manifest.json">
 <title>Kohistani AI Trader</title>
 
 <style>
 :root{
-  --bg:#071321;--panel:#102238;--panel2:#172d45;
-  --green:#16c784;--red:#ff5b68;--text:#f1f5f9;
-  --muted:#9aacc0;--border:#263c53;
+ --bg:#071321;--panel:#102238;--panel2:#172d45;
+ --green:#16c784;--red:#ff5b68;--text:#f1f5f9;
+ --muted:#9aacc0;--border:#263c53;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Arial,sans-serif;padding-bottom:85px
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;
+ padding-bottom:85px;
 }
 header{
-  background:#10243b;padding:17px 14px;
-  position:sticky;top:0;z-index:5;border-bottom:1px solid var(--border)
+ background:#10243b;padding:17px 14px;
+ position:sticky;top:0;z-index:5;
+ border-bottom:1px solid var(--border)
 }
 header h2{margin:0;color:var(--green);font-size:19px}
 header p{margin:5px 0 0;color:var(--muted);font-size:12px}
@@ -30,57 +34,73 @@ main{padding:14px;max-width:800px;margin:auto}
 .page.active{display:block}
 h3{margin:8px 0 14px}
 .card{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:13px;padding:15px;margin-bottom:12px
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:13px;padding:15px;margin-bottom:12px;
+ min-width:0;
 }
 .card h3{margin-top:0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{font-size:21px;font-weight:bold;margin-top:7px}
+.stat{font-size:21px;font-weight:bold;margin-top:7px;overflow-wrap:anywhere}
 .muted{color:var(--muted);font-size:12px}
 .green{color:var(--green)}
 .red{color:var(--red)}
 button{
-  background:var(--green);color:#061321;border:0;
-  border-radius:9px;padding:11px 14px;font-weight:bold;
-  cursor:pointer;margin:4px 3px 4px 0
+ background:var(--green);color:#061321;border:0;
+ border-radius:9px;padding:11px 14px;font-weight:bold;
+ cursor:pointer;margin:4px 3px 4px 0;
 }
+button:disabled{opacity:.5;cursor:not-allowed}
 button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
 button.danger{background:var(--red);color:white}
 input,select{
-  width:100%;padding:12px;margin:6px 0 12px;
-  background:#081827;color:white;border:1px solid var(--border);
-  border-radius:8px;font-size:14px
+ width:100%;padding:12px;margin:6px 0 12px;
+ background:#081827;color:white;border:1px solid var(--border);
+ border-radius:8px;font-size:14px;
 }
 label{font-size:13px;color:var(--muted)}
 .item{
-  border-bottom:1px solid var(--border);
-  padding:11px 0;font-size:13px
+ border-bottom:1px solid var(--border);
+ padding:11px 0;font-size:13px;
+ overflow-wrap:anywhere;
 }
+.item:last-child{border-bottom:0}
 .bottom-nav{
-  position:fixed;bottom:0;left:0;right:0;
-  background:#10243b;border-top:1px solid var(--border);
-  display:grid;grid-template-columns:repeat(4,1fr);
-  z-index:10;padding:7px 3px calc(7px + env(safe-area-inset-bottom))
+ position:fixed;bottom:0;left:0;right:0;
+ background:#10243b;border-top:1px solid var(--border);
+ display:flex;overflow-x:auto;overflow-y:hidden;
+ z-index:10;padding:7px 5px calc(7px + env(safe-area-inset-bottom));
+ gap:3px;
+ scrollbar-width:none;
+ -webkit-overflow-scrolling:touch;
 }
+.bottom-nav::-webkit-scrollbar{display:none}
 .bottom-nav button{
-  background:transparent;color:var(--muted);
-  padding:8px 2px;margin:0;font-size:11px;
-  border-radius:7px
+ flex:0 0 76px;min-width:76px;
+ background:transparent;color:var(--muted);
+ padding:8px 3px;margin:0;font-size:11px;
+ border-radius:7px;
 }
 .bottom-nav button.active{color:var(--green);background:#19334b}
 .bottom-nav span{display:block;font-size:17px;margin-bottom:3px}
 .notice{
-  background:#192d40;border-left:3px solid var(--green);
-  padding:11px;border-radius:7px;font-size:12px;
-  color:var(--muted);margin-bottom:12px
+ background:#192d40;border-left:3px solid var(--green);
+ padding:11px;border-radius:7px;font-size:12px;
+ color:var(--muted);margin-bottom:12px;
+ line-height:1.6;
+}
+@media(max-width:380px){
+ main{padding:10px}
+ .card{padding:12px}
+ .stat{font-size:18px}
 }
 </style>
 </head>
 
 <body>
+
 <header>
-  <h2>⚡ KOHISTANI AI TRADER</h2>
-  <p>Learn Trading • Practice Safely • Manage Risk</p>
+ <h2>⚡ KOHISTANI AI TRADER</h2>
+ <p>Learn Trading • Practice Safely • Manage Risk</p>
 </header>
 
 <main>
@@ -88,17 +108,17 @@ label{font-size:13px;color:var(--muted)}
 <section id="tab-home" class="page active">
 <h3>Dashboard</h3>
 <div class="grid">
-  <div class="card"><div class="muted">Demo Cash</div><div class="stat" id="homeCash">$10,000</div></div>
-  <div class="card"><div class="muted">Portfolio Value</div><div class="stat" id="homeValue">$10,000</div></div>
-  <div class="card"><div class="muted">Total P/L</div><div class="stat" id="homePL">$0</div></div>
-  <div class="card"><div class="muted">Trades</div><div class="stat" id="homeTrades">0</div></div>
+ <div class="card"><div class="muted">Demo Cash</div><div class="stat" id="homeCash">$10,000</div></div>
+ <div class="card"><div class="muted">Portfolio Value</div><div class="stat" id="homeValue">$10,000</div></div>
+ <div class="card"><div class="muted">Total P/L</div><div class="stat" id="homePL">$0</div></div>
+ <div class="card"><div class="muted">Trades</div><div class="stat" id="homeTrades">0</div></div>
 </div>
 <div class="card">
-<h3>Welcome to Kohistani AI Trader</h3>
-<p class="muted">Learn, practise and understand financial markets without risking real money.</p>
-<button onclick="showTab('ai')">AI Center</button>
-<button onclick="showTab('demo')">Start Demo Trading</button>
-<button onclick="showTab('learn')">Trading Academy</button>
+ <h3>Welcome to Kohistani AI Trader</h3>
+ <p class="muted">Learn, practise and understand financial markets without risking real money.</p>
+ <button onclick="showTab('ai')">AI Center</button>
+ <button onclick="showTab('demo')">Start Demo Trading</button>
+ <button onclick="showTab('learn')">Trading Academy</button>
 </div>
 <div class="notice">Educational demo only. No real trading or guaranteed profits.</div>
 </section>
@@ -113,22 +133,22 @@ label{font-size:13px;color:var(--muted)}
 
 <section id="tab-ai" class="page">
 <h3>AI Center</h3>
-<div class="notice">AI backend is not connected. These are planned modules, not active AI services.</div>
+<div class="notice">AI backend is not connected. Modules below are planned features, not active AI services.</div>
 <div id="aiModules"></div>
 </section>
 
 <section id="tab-robot" class="page">
 <h3>AI Trading Robot</h3>
 <div class="card">
-<h3>Robot Dashboard</h3>
-<p class="green">Interface ready</p>
-<p class="muted">MT5 connection: Not connected</p>
-<p class="muted">Signal engine: Preview only</p>
+ <h3>Robot Dashboard</h3>
+ <p class="green">Interface ready</p>
+ <p class="muted">MT5 connection: Not connected</p>
+ <p class="muted">Signal engine: Preview only</p>
 </div>
 <div class="card">
-<h3>Signal Preview</h3>
-<div id="robotSignals"></div>
-<p class="muted">No verified trading signals available.</p>
+ <h3>Signal Preview</h3>
+ <div id="robotSignals"></div>
+ <p class="muted">No verified trading signals available.</p>
 </div>
 </section>
 
@@ -140,67 +160,71 @@ label{font-size:13px;color:var(--muted)}
 <section id="tab-demo" class="page">
 <h3>Demo Trading</h3>
 <div class="card">
-<div class="muted">Virtual Balance</div>
-<div class="stat" id="demoCash">$10,000</div>
-<p class="muted">Practice with virtual money only.</p>
+ <div class="muted">Virtual Balance</div>
+ <div class="stat" id="demoCash">$10,000</div>
+ <p class="muted">Practice with virtual money only.</p>
 </div>
 <div class="card">
-<label>Asset</label>
-<select id="asset">
-<option>BTCUSD</option><option>ETHUSD</option>
-<option>XAUUSD</option><option>EURUSD</option>
-<option>PSX</option>
-</select>
-<label>Demo Price (USD)</label>
-<input id="price" type="number" min="0.000001" step="any" value="50000">
-<label>Amount (USD)</label>
-<input id="amount" type="number" min="0.01" step="any" value="100">
-<button onclick="placeTrade('BUY')">BUY</button>
-<button class="danger" onclick="placeTrade('SELL')">SELL</button>
-<p class="muted">Prices are manually entered demo values, not live quotes.</p>
+ <label for="asset">Asset</label>
+ <select id="asset">
+  <option>BTCUSD</option>
+  <option>ETHUSD</option>
+  <option>XAUUSD</option>
+  <option>EURUSD</option>
+  <option>PSX</option>
+ </select>
+ <label for="price">Demo Price (USD)</label>
+ <input id="price" type="number" min="0.000001" step="any" value="50000">
+ <label for="amount">Amount (USD)</label>
+ <input id="amount" type="number" min="0.01" step="any" value="100">
+ <button onclick="placeTrade('BUY')">BUY</button>
+ <button class="danger" onclick="placeTrade('SELL')">SELL</button>
+ <p class="muted">Prices are manually entered demo values, not live quotes.</p>
 </div>
 <div class="card">
-<h3>Trade History</h3>
-<div id="tradeHistory"></div>
+ <h3>Trade History</h3>
+ <div id="tradeHistory"></div>
 </div>
 </section>
 
 <section id="tab-portfolio" class="page">
 <h3>Portfolio</h3>
 <div class="grid">
-<div class="card"><div class="muted">Demo Cash</div><div class="stat" id="portfolioCash">$10,000</div></div>
-<div class="card"><div class="muted">Total Value</div><div class="stat" id="portfolioValue">$10,000</div></div>
+ <div class="card"><div class="muted">Demo Cash</div><div class="stat" id="portfolioCash">$10,000</div></div>
+ <div class="card"><div class="muted">Total Value</div><div class="stat" id="portfolioValue">$10,000</div></div>
 </div>
 <div class="card">
-<h3>Holdings</h3>
-<div id="holdings"></div>
+ <h3>Holdings</h3>
+ <div id="holdings"></div>
 </div>
 <div class="card">
-<h3>Demo Account</h3>
-<button class="danger" onclick="resetDemo()">Reset Demo Account</button>
-<p class="muted">Reset permanently clears this browser's demo history and balance.</p>
+ <h3>Demo Account</h3>
+ <button class="danger" onclick="resetDemo()">Reset Demo Account</button>
+ <p class="muted">Reset clears this browser's demo history and balance.</p>
 </div>
 </section>
 
 <section id="tab-account" class="page">
 <h3>Account</h3>
 <div class="card">
-<p id="authStatus" class="muted">Checking account...</p>
-<label>Email</label>
-<input id="email" type="email" placeholder="Enter email">
-<label>Password</label>
-<input id="password" type="password" placeholder="Enter password">
-<button onclick="registerUser()">Create Account</button>
-<button class="secondary" onclick="loginUser()">Login</button>
-<button class="danger" onclick="logoutUser()">Logout</button>
-<p id="authMessage" class="muted"></p>
+ <p id="authStatus" class="muted">Connecting to Firebase...</p>
+ <label for="email">Email</label>
+ <input id="email" type="email" autocomplete="email" placeholder="Enter email">
+ <label for="password">Password</label>
+ <input id="password" type="password" autocomplete="current-password" placeholder="Enter password">
+ <button id="registerButton" onclick="registerUser()">Create Account</button>
+ <button class="secondary" id="loginButton" onclick="loginUser()">Login</button>
+ <button class="danger" id="logoutButton" onclick="logoutUser()">Logout</button>
+ <p id="authMessage" class="muted" aria-live="polite"></p>
 </div>
-<div class="notice">Your demo trades are stored in this browser. They are not synced to Firebase.</div>
+<div class="notice">
+ Your demo trades are stored in this browser. They are not synced to Firebase.
+</div>
 </section>
 
 </main>
 
-<nav class="bottom-nav">
+<nav class="bottom-nav" aria-label="Main navigation">
 <button class="active" data-tab="home" onclick="showTab('home')"><span>⌂</span>Home</button>
 <button data-tab="markets" onclick="showTab('markets')"><span>📈</span>Markets</button>
 <button data-tab="ai" onclick="showTab('ai')"><span>🤖</span>AI</button>
@@ -214,239 +238,511 @@ label{font-size:13px;color:var(--muted)}
 <script>
 "use strict";
 
+/* NAVIGATION */
+
 function showTab(id){
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.remove("active"));
-  const page=document.getElementById("tab-"+id);
-  const button=document.querySelector('[data-tab="'+id+'"]');
-  if(page)page.classList.add("active");
-  if(button)button.classList.add("active");
-  window.scrollTo(0,0);
+ const page=document.getElementById("tab-"+id);
+ const button=document.querySelector('[data-tab="'+id+'"]');
+
+ if(!page||!button)return;
+
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.remove("active"));
+
+ page.classList.add("active");
+ button.classList.add("active");
+
+ button.scrollIntoView({
+  behavior:"smooth",
+  block:"nearest",
+  inline:"center"
+ });
+
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
-const initialState={cash:10000,holdings:{},history:[],prices:{}};
+/* DEMO ACCOUNT */
+
+function freshState(){
+ return {cash:10000,holdings:{},history:[],prices:{}};
+}
+
 let state;
 
-function validNumber(n){return Number.isFinite(n)&&n>=0}
+function validNumber(n){
+ return Number.isFinite(n)&&n>=0;
+}
+
 function loadState(){
-  try{
-    const saved=JSON.parse(localStorage.getItem("kohistaniDemo"));
-    if(!saved||typeof saved!=="object")return structuredClone(initialState);
-    const next={
-      cash:validNumber(Number(saved.cash))?Number(saved.cash):10000,
-      holdings:{},history:Array.isArray(saved.history)?saved.history.slice(0,500):[],
-      prices:{}
-    };
-    if(saved.holdings&&typeof saved.holdings==="object"){
-      Object.entries(saved.holdings).forEach(([k,v])=>{
-        if(/^[A-Z0-9._-]{1,20}$/.test(k)&&validNumber(Number(v)))
-          next.holdings[k]=Number(v);
-      });
+ try{
+  const saved=JSON.parse(localStorage.getItem("kohistaniDemo"));
+
+  if(!saved||typeof saved!=="object")return freshState();
+
+  const next={
+   cash:validNumber(Number(saved.cash))?Number(saved.cash):10000,
+   holdings:{},
+   history:Array.isArray(saved.history)?saved.history.slice(0,500):[],
+   prices:{}
+  };
+
+  if(saved.holdings&&typeof saved.holdings==="object"){
+   Object.entries(saved.holdings).forEach(([k,v])=>{
+    if(/^[A-Z0-9._-]{1,20}$/.test(k)&&validNumber(Number(v))){
+     next.holdings[k]=Number(v);
     }
-    if(saved.prices&&typeof saved.prices==="object"){
-      Object.entries(saved.prices).forEach(([k,v])=>{
-        if(/^[A-Z0-9._-]{1,20}$/.test(k)&&Number(v)>0&&Number.isFinite(Number(v)))
-          next.prices[k]=Number(v);
-      });
+   });
+  }
+
+  if(saved.prices&&typeof saved.prices==="object"){
+   Object.entries(saved.prices).forEach(([k,v])=>{
+    if(/^[A-Z0-9._-]{1,20}$/.test(k)&&Number(v)>0&&Number.isFinite(Number(v))){
+     next.prices[k]=Number(v);
     }
-    next.history=next.history.filter(t=>
-      t&&["BUY","SELL"].includes(t.type)&&
-      typeof t.asset==="string"&&/^[A-Z0-9._-]{1,20}$/.test(t.asset)&&
-      Number(t.price)>0&&Number(t.amount)>0
-    );
-    return next;
-  }catch(e){return structuredClone(initialState)}
+   });
+  }
+
+  next.history=next.history.filter(t=>
+   t&&["BUY","SELL"].includes(t.type)&&
+   typeof t.asset==="string"&&
+   /^[A-Z0-9._-]{1,20}$/.test(t.asset)&&
+   Number.isFinite(Number(t.price))&&Number(t.price)>0&&
+   Number.isFinite(Number(t.amount))&&Number(t.amount)>0
+  );
+
+  return next;
+
+ }catch(e){
+  console.error("Demo storage loading error:",e);
+  return freshState();
+ }
 }
 
 state=loadState();
-function saveState(){localStorage.setItem("kohistaniDemo",JSON.stringify(state))}
-function money(n){return "$"+Number(n||0).toFixed(2)}
-function safe(s){
-  return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function saveState(){
+ try{
+  localStorage.setItem("kohistaniDemo",JSON.stringify(state));
+  return true;
+ }catch(e){
+  console.error("Storage saving error:",e);
+  alert("Could not save demo data. Check browser storage.");
+  return false;
+ }
 }
+
+function money(n){
+ return "$"+Number(n||0).toFixed(2);
+}
+
+function safe(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+/* TRADING */
 
 function placeTrade(type){
-  const asset=document.getElementById("asset").value;
-  const price=Number(document.getElementById("price").value);
-  const amount=Number(document.getElementById("amount").value);
-  if(!Number.isFinite(price)||price<=0||!Number.isFinite(amount)||amount<=0){
-    alert("Enter a valid price and amount.");return;
+
+ const asset=document.getElementById("asset").value;
+ const price=Number(document.getElementById("price").value);
+ const amount=Number(document.getElementById("amount").value);
+
+ if(!Number.isFinite(price)||price<=0||
+    !Number.isFinite(amount)||amount<=0){
+  alert("Enter a valid price and amount.");
+  return;
+ }
+
+ const qty=amount/price;
+ const held=Number(state.holdings[asset]||0);
+
+ if(!Number.isFinite(qty)||qty<=0){
+  alert("Invalid trade quantity.");
+  return;
+ }
+
+ if(type==="BUY"){
+
+  if(amount>state.cash){
+   alert("Insufficient demo cash.");
+   return;
   }
-  const qty=amount/price;
-  const held=Number(state.holdings[asset]||0);
-  if(type==="BUY"){
-    if(amount>state.cash){alert("Insufficient demo cash.");return}
-    state.cash-=amount;
-    state.holdings[asset]=held+qty;
-  }else{
-    if(qty>held+1e-10){alert("Not enough demo holdings to sell.");return}
-    state.cash+=amount;
-    state.holdings[asset]=Math.max(0,held-qty);
+
+  state.cash-=amount;
+  state.holdings[asset]=held+qty;
+
+ }else{
+
+  if(qty>held+1e-10){
+   alert("Not enough demo holdings to sell.");
+   return;
   }
-  state.prices[asset]=price;
-  state.history.unshift({type,asset,price,amount,qty,date:new Date().toISOString()});
-  saveState();render();
-  alert(type+" demo order recorded.");
+
+  state.cash+=amount;
+  state.holdings[asset]=Math.max(0,held-qty);
+ }
+
+ state.prices[asset]=price;
+
+ state.history.unshift({
+  type,asset,price,amount,qty,
+  date:new Date().toISOString()
+ });
+
+ if(!saveState())return;
+
+ render();
+
+ alert(type+" demo order recorded.");
 }
+
+/* AVERAGE COST */
 
 function getAverageCosts(){
-  const book={};
-  state.history.slice().reverse().forEach(t=>{
-    if(!book[t.asset])book[t.asset]={qty:0,cost:0};
-    const b=book[t.asset],q=Number(t.qty)||Number(t.amount)/Number(t.price);
-    if(t.type==="BUY"){
-      b.cost+=q*Number(t.price);b.qty+=q;
-    }else if(t.type==="SELL"&&b.qty>0){
-      const sold=Math.min(q,b.qty);
-      b.cost-=b.cost*(sold/b.qty);b.qty-=sold;
-    }
-  });
-  return book;
+
+ const book={};
+
+ state.history.slice().reverse().forEach(t=>{
+
+  if(!book[t.asset]){
+   book[t.asset]={qty:0,cost:0};
+  }
+
+  const b=book[t.asset];
+  const q=Number(t.qty)||Number(t.amount)/Number(t.price);
+
+  if(t.type==="BUY"){
+   b.cost+=q*Number(t.price);
+   b.qty+=q;
+
+  }else if(t.type==="SELL"&&b.qty>0){
+
+   const sold=Math.min(q,b.qty);
+   b.cost-=b.cost*(sold/b.qty);
+   b.qty-=sold;
+  }
+
+ });
+
+ return book;
 }
+
+/* DASHBOARD AND PORTFOLIO */
 
 function render(){
-  const costs=getAverageCosts();
-  let marketValue=0,unrealized=0;
-  const assets=Object.keys(state.holdings).filter(a=>state.holdings[a]>1e-10);
-  let html="";
-  assets.forEach(asset=>{
-    const qty=state.holdings[asset];
-    const price=Number(state.prices[asset]||0);
-    const avg=costs[asset]&&costs[asset].qty>0?costs[asset].cost/costs[asset].qty:0;
-    const value=qty*price;
-    const pl=avg>0?qty*(price-avg):0;
-    marketValue+=value;unrealized+=pl;
-    html+='<div class="item"><b>'+safe(asset)+'</b><br>'+
-      'Quantity: '+qty.toFixed(8)+'<br>'+
-      'Demo Price: '+money(price)+'<br>'+
-      'Market Value: '+money(value)+'<br>'+
-      'Unrealized P/L: <span class="'+(pl>=0?'green':'red')+'">'+money(pl)+'</span></div>';
-  });
-  if(!html)html='<p class="muted">No holdings yet. Make a demo BUY order to begin.</p>';
-  const total=state.cash+marketValue;
-  const totalPL=total-10000;
-  document.getElementById("homeCash").textContent=money(state.cash);
-  document.getElementById("homeValue").textContent=money(total);
-  document.getElementById("homePL").textContent=money(totalPL);
-  document.getElementById("homePL").className="stat "+(totalPL>=0?"green":"red");
-  document.getElementById("homeTrades").textContent=state.history.length;
-  document.getElementById("demoCash").textContent=money(state.cash);
-  document.getElementById("portfolioCash").textContent=money(state.cash);
-  document.getElementById("portfolioValue").textContent=money(total);
-  document.getElementById("holdings").innerHTML=html;
 
-  const history=state.history.slice(0,30).map(t=>
-    '<div class="item"><b class="'+(t.type==="BUY"?"green":"red")+'">'+safe(t.type)+'</b> '+
-    safe(t.asset)+' • '+money(t.amount)+'<br><span class="muted">'+
-    safe(new Date(t.date).toLocaleString())+'</span></div>'
-  ).join("");
-  document.getElementById("tradeHistory").innerHTML=history||'<p class="muted">No trades yet.</p>';
+ const costs=getAverageCosts();
+
+ let marketValue=0;
+ const assets=Object.keys(state.holdings)
+  .filter(a=>state.holdings[a]>1e-10);
+
+ let html="";
+
+ assets.forEach(asset=>{
+
+  const qty=state.holdings[asset];
+  const price=Number(state.prices[asset]||0);
+
+  const avg=costs[asset]&&costs[asset].qty>0
+   ?costs[asset].cost/costs[asset].qty:0;
+
+  const value=qty*price;
+  const pl=avg>0?qty*(price-avg):0;
+
+  marketValue+=value;
+
+  html+=
+   '<div class="item"><b>'+safe(asset)+'</b><br>'+
+   'Quantity: '+qty.toFixed(8)+'<br>'+
+   'Demo Price: '+money(price)+'<br>'+
+   'Market Value: '+money(value)+'<br>'+
+   'Unrealized P/L: <span class="'+
+   (pl>=0?'green':'red')+'">'+money(pl)+'</span></div>';
+
+ });
+
+ if(!html){
+  html='<p class="muted">No holdings yet. Make a demo BUY order to begin.</p>';
+ }
+
+ const total=state.cash+marketValue;
+ const totalPL=total-10000;
+
+ document.getElementById("homeCash").textContent=money(state.cash);
+ document.getElementById("homeValue").textContent=money(total);
+ document.getElementById("homePL").textContent=money(totalPL);
+
+ document.getElementById("homePL").className=
+  "stat "+(totalPL>=0?"green":"red");
+
+ document.getElementById("homeTrades").textContent=state.history.length;
+
+ document.getElementById("demoCash").textContent=money(state.cash);
+ document.getElementById("portfolioCash").textContent=money(state.cash);
+ document.getElementById("portfolioValue").textContent=money(total);
+
+ document.getElementById("holdings").innerHTML=html;
+
+ const history=state.history.slice(0,30).map(t=>{
+
+  const date=new Date(t.date);
+  const dateText=Number.isFinite(date.getTime())
+   ?date.toLocaleString():"Date unavailable";
+
+  return '<div class="item">'+
+   '<b class="'+(t.type==="BUY"?"green":"red")+'">'+
+   safe(t.type)+'</b> '+safe(t.asset)+' • '+money(t.amount)+
+   '<br><span class="muted">'+safe(dateText)+'</span></div>';
+
+ }).join("");
+
+ document.getElementById("tradeHistory").innerHTML=
+  history||'<p class="muted">No trades yet.</p>';
 }
+
+/* RESET */
 
 function resetDemo(){
-  if(!confirm("Reset all demo balance, holdings and trade history?"))return;
-  state=structuredClone(initialState);saveState();render();
+
+ if(!confirm("Reset all demo balance, holdings and trade history?")){
+  return;
+ }
+
+ const previous=state;
+ state=freshState();
+
+ if(!saveState()){
+  state=previous;
+  return;
+ }
+
+ render();
 }
 
+/* TRADING ACADEMY */
+
 const lessons=[
-["Trading Basics","Trading means buying and selling financial assets. Learn the risks before participating."],
-["Markets","Understand stocks, forex, crypto and commodities."],
-["Candlesticks","Learn how open, high, low and close prices form a candle."],
-["Trends","Understand uptrends, downtrends and sideways markets."],
-["Support & Resistance","Learn how traders identify possible price reaction zones."],
-["Risk Management","Learn position sizing, stop losses and capital protection."],
-["Demo Trading","Practise trading with virtual money before risking real capital."],
-["Trading Psychology","Understand patience, discipline and emotional decisions."]
+ ["Trading Basics","Trading means buying and selling financial assets. Learn the risks before participating."],
+ ["Markets","Understand stocks, forex, crypto and commodities."],
+ ["Candlesticks","Learn how open, high, low and close prices form a candle."],
+ ["Trends","Understand uptrends, downtrends and sideways markets."],
+ ["Support & Resistance","Learn how traders identify possible price reaction zones."],
+ ["Risk Management","Learn position sizing, stop losses and capital protection."],
+ ["Demo Trading","Practise trading with virtual money before risking real capital."],
+ ["Trading Psychology","Understand patience, discipline and emotional decisions."]
 ];
+
 document.getElementById("lessons").innerHTML=lessons.map((l,i)=>
-'<div class="card"><h3>Lesson '+(i+1)+': '+safe(l[0])+'</h3><p class="muted">'+safe(l[1])+'</p></div>'
+ '<div class="card"><h3>Lesson '+(i+1)+': '+
+ safe(l[0])+'</h3><p class="muted">'+safe(l[1])+'</p></div>'
 ).join("");
+
+/* AI MODULES */
 
 const modules=[
-"AI Trading Council","AI Market Memory","AI Risk Guardian",
-"Future Scenario Simulator","Voice Trading Assistant",
-"AI Trading Teacher","Cross-Market Intelligence","AI News Radar",
-"Smart Entry & Exit Alerts","AI Pattern Scanner","Trading Journal",
-"Economic Calendar","Halal Investment Filter","AI Fraud Detector"
+ "AI Trading Council",
+ "AI Market Memory",
+ "AI Risk Guardian",
+ "Future Scenario Simulator",
+ "Voice Trading Assistant",
+ "AI Trading Teacher",
+ "Cross-Market Intelligence",
+ "AI News Radar",
+ "Smart Entry & Exit Alerts",
+ "AI Pattern Scanner",
+ "Trading Journal",
+ "Economic Calendar",
+ "Halal Investment Filter",
+ "AI Fraud Detector"
 ];
+
 document.getElementById("aiModules").innerHTML=modules.map(m=>
-'<div class="card"><b>'+safe(m)+'</b><p class="muted">Backend required • Planned module</p></div>'
+ '<div class="card"><b>'+safe(m)+'</b>'+
+ '<p class="muted">Backend required • Planned module</p></div>'
 ).join("");
 
+/* ROBOT PREVIEW */
+
 document.getElementById("robotSignals").innerHTML=
-["XAUUSD","EURUSD","GBPUSD","BTCUSD","ETHUSD"].map(a=>
-'<div class="item"><b>'+a+'</b> — Waiting for verified market data</div>'
-).join("");
+ ["XAUUSD","EURUSD","GBPUSD","BTCUSD","ETHUSD"].map(a=>
+  '<div class="item"><b>'+safe(a)+
+  '</b> — Waiting for verified market data</div>'
+ ).join("");
 
 render();
 </script>
 
+<!-- FIREBASE ACCOUNT -->
+
 <script type="module">
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import {
- getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,
- signOut,onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
-const firebaseConfig={
- apiKey:"AIzaSyAFO-wWoEaiAGD3kCWkp9Og-W7eP6NfWmA",
- authDomain:"kohistani-ai-trader.firebaseapp.com",
- projectId:"kohistani-ai-trader",
- storageBucket:"kohistani-ai-trader.firebasestorage.app",
- messagingSenderId:"699686141858",
- appId:"1:699686141858:web:7f6f88ccf5034fda8dbcfb"
-};
-
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
 const status=document.getElementById("authStatus");
 const message=document.getElementById("authMessage");
 
+let auth=null;
+let createUserWithEmailAndPassword=null;
+let signInWithEmailAndPassword=null;
+let signOut=null;
+
+function showAuthMessage(text){
+ message.textContent=text;
+}
+
 function credentials(){
+
  const email=document.getElementById("email").value.trim();
  const password=document.getElementById("password").value;
- if(!email||!password)throw new Error("Enter email and password.");
- if(password.length<6)throw new Error("Password must be at least 6 characters.");
+
+ if(!email||!password){
+  throw new Error("Enter email and password.");
+ }
+
+ if(password.length<6){
+  throw new Error("Password must be at least 6 characters.");
+ }
+
  return {email,password};
 }
 
 window.registerUser=async function(){
+
  try{
+
+  if(!auth)throw new Error("Firebase is not connected.");
+
   const c=credentials();
+
   await createUserWithEmailAndPassword(auth,c.email,c.password);
-  message.textContent="Account created successfully.";
- }catch(e){message.textContent=e.message}
+
+  showAuthMessage("Account created successfully.");
+
+ }catch(e){
+
+  showAuthMessage(e.message);
+
+ }
 };
 
 window.loginUser=async function(){
+
  try{
+
+  if(!auth)throw new Error("Firebase is not connected.");
+
   const c=credentials();
+
   await signInWithEmailAndPassword(auth,c.email,c.password);
-  message.textContent="Login successful.";
- }catch(e){message.textContent=e.message}
+
+  showAuthMessage("Login successful.");
+
+ }catch(e){
+
+  showAuthMessage(e.message);
+
+ }
 };
 
 window.logoutUser=async function(){
+
  try{
+
+  if(!auth)throw new Error("Firebase is not connected.");
+
   await signOut(auth);
-  message.textContent="Logged out.";
- }catch(e){message.textContent=e.message}
+
+  showAuthMessage("Logged out.");
+
+ }catch(e){
+
+  showAuthMessage(e.message);
+
+ }
 };
 
-onAuthStateChanged(auth,user=>{
- status.textContent=user?"Logged in: "+user.email:"Not logged in";
-});
+async function initializeFirebase(){
+
+ try{
+
+  const firebaseConfig={
+   apiKey:"AIzaSyAFO-wWoEaiAGD3kCWkp9Og-W7eP6NfWmA",
+   authDomain:"kohistani-ai-trader.firebaseapp.com",
+   projectId:"kohistani-ai-trader",
+   storageBucket:"kohistani-ai-trader.firebasestorage.app",
+   messagingSenderId:"699686141858",
+   appId:"1:699686141858:web:7f6f88ccf5034fda8dbcfb"
+  };
+
+  const appModule=await import(
+   "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js"
+  );
+
+  const authModule=await import(
+   "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js"
+  );
+
+  const app=appModule.initializeApp(firebaseConfig);
+
+  auth=authModule.getAuth(app);
+
+  createUserWithEmailAndPassword=
+   authModule.createUserWithEmailAndPassword;
+
+  signInWithEmailAndPassword=
+   authModule.signInWithEmailAndPassword;
+
+  signOut=authModule.signOut;
+
+  authModule.onAuthStateChanged(auth,user=>{
+
+   status.textContent=user
+    ?"Logged in: "+user.email
+    :"Not logged in";
+
+  });
+
+  showAuthMessage("Firebase connected.");
+
+ }catch(e){
+
+  console.error("Firebase initialization error:",e);
+
+  status.textContent="Firebase connection failed.";
+
+  showAuthMessage(
+   "Check internet, Firebase configuration and Authentication settings."
+  );
+
+ }
+
+}
+
+initializeFirebase();
+
 </script>
+
+<!-- SERVICE WORKER -->
 
 <script>
 if("serviceWorker" in navigator){
+
  window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("./pwabuilder-sw.js").catch(err=>{
-   console.log("Service worker registration failed:",err);
-  });
+
+  navigator.serviceWorker.register("./pwabuilder-sw.js")
+   .catch(err=>{
+    console.log("Service worker registration failed:",err);
+   });
+
  });
+
 }
 </script>
+
 </body>
 </html>
