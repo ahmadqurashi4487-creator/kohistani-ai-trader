@@ -56,6 +56,7 @@ button{
  background:var(--green);color:#061321;border:0;
  border-radius:9px;padding:11px 14px;font-weight:bold;
  cursor:pointer;margin:4px 3px 4px 0;
+ min-height:44px;
 }
 button:disabled{opacity:.5;cursor:not-allowed}
 button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
@@ -88,7 +89,8 @@ label{font-size:13px;color:var(--muted)}
  padding:8px 3px;margin:0;font-size:11px;
  border-radius:7px;
 }
-.bottom-nav button.active{color:var(--green);background:#19334b}
+.bottom-nav button.active,.bottom-nav button[aria-current="page"]{color:var(--green);background:#19334b}
+.bottom-nav button{min-height:48px}
 .bottom-nav span{display:block;font-size:17px;margin-bottom:3px}
 .notice{
  background:#192d40;border-left:3px solid var(--green);
@@ -96,6 +98,24 @@ label{font-size:13px;color:var(--muted)}
  color:var(--muted);margin-bottom:12px;
  line-height:1.6;
 }
+.lesson-btn,.quiz-option{
+ display:block;width:100%;text-align:left;
+ background:var(--panel2);color:var(--text);
+ border:1px solid var(--border);margin:0 0 8px;
+}
+.chart-frame{height:420px;width:100%;border:0;border-radius:10px;background:#07111f}
+.chart-box{margin-top:8px}
+.price-row{
+ display:flex;justify-content:space-between;gap:8px;
+ padding:9px 0;border-bottom:1px solid var(--border);font-size:13px;
+}
+.price-row:last-child{border-bottom:0}
+.pill{
+ display:inline-block;font-size:11px;font-weight:normal;
+ padding:2px 8px;border-radius:999px;
+ background:var(--panel2);border:1px solid var(--border);color:var(--muted);
+}
+.risk-line{line-height:1.7;white-space:pre-line}
 @media(max-width:380px){
  main{padding:10px}
  .card{padding:12px}
@@ -139,10 +159,21 @@ label{font-size:13px;color:var(--muted)}
 
 <section id="tab-markets" class="page">
 <h3>Markets</h3>
-<div class="card"><h3>Pakistan Stock Exchange</h3><p class="muted">Live data connection pending.</p></div>
-<div class="card"><h3>Forex</h3><p class="muted">Live data connection pending.</p></div>
-<div class="card"><h3>Cryptocurrency</h3><p class="muted">Live data connection pending.</p></div>
-<div class="card"><h3>Gold</h3><p class="muted">Live data connection pending.</p></div>
+<div class="card">
+ <h3>Live Crypto Prices <span class="pill" id="marketSource">CoinGecko</span></h3>
+ <div id="marketQuotes"><p class="muted">Open the Markets tab to load prices.</p></div>
+ <p class="muted" id="marketUpdated" aria-live="polite"></p>
+ <button type="button" id="marketRefresh" onclick="refreshMarketQuotes()">Refresh Prices</button>
+ <p class="muted">Quotes come from the public CoinGecko API and are refreshed automatically while this tab is open. Educational reference only — not trading advice or execution prices.</p>
+</div>
+<div class="card">
+ <h3>TradingView Charts</h3>
+ <p class="muted">Charts load on demand from TradingView. An internet connection is required.</p>
+ <div id="chartSlots"></div>
+</div>
+<div class="card"><h3>Pakistan Stock Exchange</h3><p class="muted">Live data connection not yet integrated.</p></div>
+<div class="card"><h3>Forex</h3><p class="muted">Live data connection not yet integrated.</p></div>
+<div class="card"><h3>Gold</h3><p class="muted">Live data connection not yet integrated.</p></div>
 </section>
 
 <section id="tab-ai" class="page">
@@ -160,15 +191,50 @@ label{font-size:13px;color:var(--muted)}
  <p class="muted">Signal engine: Preview only</p>
 </div>
 <div class="card">
- <h3>Signal Preview</h3>
+ <h3>Signal Preview <span class="pill">Sample data</span></h3>
  <div id="robotSignals"></div>
- <p class="muted">No verified trading signals available.</p>
+ <p class="muted">Sample preview values for interface testing only. Not live signals and not verified market data.</p>
 </div>
 </section>
 
 <section id="tab-learn" class="page">
 <h3>Trading Academy</h3>
-<div id="lessons"></div>
+<div class="card">
+ <label for="learnLanguage">Language</label>
+ <select id="learnLanguage" onchange="renderLearn()">
+  <option value="ur">اردو</option>
+  <option value="en">English</option>
+  <option value="ar">العربية</option>
+  <option value="hi">हिन्दी</option>
+  <option value="zh">中文</option>
+  <option value="es">Español</option>
+  <option value="fr">Français</option>
+  <option value="tr">Türkçe</option>
+ </select>
+ <h3 id="learnCourseTitle"></h3>
+ <p class="muted" id="learnCourseDesc"></p>
+ <div id="lessons"></div>
+</div>
+<div class="card" id="studyCard" hidden>
+ <h3 id="lessonTitle"></h3>
+ <p id="lessonContent" class="risk-line"></p>
+ <button type="button" id="quizButton" onclick="showQuiz()"></button>
+ <div id="quiz" aria-live="polite"></div>
+</div>
+<div class="card">
+ <h3 id="calcTitle"></h3>
+ <p class="muted" id="calcDesc"></p>
+ <label for="calcInvestment" id="calcInvestmentLabel"></label>
+ <input id="calcInvestment" type="number" min="0" step="any" placeholder="100">
+ <label for="calcChange" id="calcChangeLabel"></label>
+ <input id="calcChange" type="number" step="any" placeholder="5">
+ <button type="button" id="calcButton" onclick="calculateDemo()"></button>
+ <p id="calcResult" aria-live="polite"></p>
+</div>
+<div class="card">
+ <h3 id="riskTitle"></h3>
+ <p class="muted risk-line" id="riskDesc"></p>
+</div>
 </section>
 
 <section id="tab-demo" class="page">
@@ -226,9 +292,10 @@ label{font-size:13px;color:var(--muted)}
  <input id="email" type="email" autocomplete="email" placeholder="Enter email">
  <label for="password">Password</label>
  <input id="password" type="password" autocomplete="current-password" placeholder="Enter password">
- <button id="registerButton" onclick="registerUser()">Create Account</button>
- <button class="secondary" id="loginButton" onclick="loginUser()">Login</button>
- <button class="danger" id="logoutButton" onclick="logoutUser()">Logout</button>
+ <button id="registerButton" onclick="registerUser()" disabled>Create Account</button>
+ <button class="secondary" id="loginButton" onclick="loginUser()" disabled>Login</button>
+ <button class="secondary" id="resetPasswordButton" onclick="resetPasswordUser()" disabled>Reset Password</button>
+ <button class="danger" id="logoutButton" onclick="logoutUser()" disabled>Logout</button>
  <p id="authMessage" class="muted" aria-live="polite"></p>
 </div>
 <div class="notice">
@@ -239,7 +306,7 @@ label{font-size:13px;color:var(--muted)}
 </main>
 
 <nav class="bottom-nav" aria-label="Main navigation">
-<button class="active" data-tab="home" onclick="showTab('home')"><span>⌂</span>Home</button>
+<button class="active" data-tab="home" aria-current="page" onclick="showTab('home')"><span>⌂</span>Home</button>
 <button data-tab="markets" onclick="showTab('markets')"><span>📈</span>Markets</button>
 <button data-tab="ai" onclick="showTab('ai')"><span>🤖</span>AI</button>
 <button data-tab="robot" onclick="showTab('robot')"><span>⚙</span>Robot</button>
@@ -254,6 +321,8 @@ label{font-size:13px;color:var(--muted)}
 
 /* NAVIGATION */
 
+let activeTab="home";
+
 function showTab(id){
  const page=document.getElementById("tab-"+id);
  const button=document.querySelector('[data-tab="'+id+'"]');
@@ -261,10 +330,15 @@ function showTab(id){
  if(!page||!button)return;
 
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.remove("active"));
+ document.querySelectorAll(".bottom-nav button").forEach(b=>{
+  b.classList.remove("active");
+  b.removeAttribute("aria-current");
+ });
 
  page.classList.add("active");
  button.classList.add("active");
+ button.setAttribute("aria-current","page");
+ activeTab=id;
 
  button.scrollIntoView({
   behavior:"smooth",
@@ -273,6 +347,10 @@ function showTab(id){
  });
 
  window.scrollTo({top:0,behavior:"smooth"});
+
+ if(id==="markets"&&typeof onMarketsTabShown==="function"){onMarketsTabShown();}
+ if(id!=="markets"&&typeof stopMarketAutoRefresh==="function"){stopMarketAutoRefresh();}
+ if(id==="learn"&&typeof renderLearn==="function"){renderLearn();}
 }
 
 /* DEMO ACCOUNT */
