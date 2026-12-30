@@ -4,9 +4,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#071321">
+<meta name="theme-color" content="#10243b">
 <meta name="description" content="Kohistani AI Trader - Learn trading, practice safely and manage risk.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kohistani Trader">
 <link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="launchericon-192x192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Kohistani AI Trader</title>
 
 <style>
@@ -39,6 +46,7 @@ h3{margin:8px 0 14px}
  min-width:0;
 }
 .card h3{margin-top:0}
+[hidden]{display:none!important}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stat{font-size:21px;font-weight:bold;margin-top:7px;overflow-wrap:anywhere}
 .muted{color:var(--muted);font-size:12px}
@@ -120,6 +128,12 @@ label{font-size:13px;color:var(--muted)}
  <button onclick="showTab('demo')">Start Demo Trading</button>
  <button onclick="showTab('learn')">Trading Academy</button>
 </div>
+<div class="card" id="installCard" hidden>
+ <h3>Install Kohistani AI Trader</h3>
+ <p class="muted">Install the app for quicker access and offline use.</p>
+ <button type="button" id="installButton">Install App</button>
+</div>
+<div class="muted" id="installMessage" aria-live="polite" hidden></div>
 <div class="notice">Educational demo only. No real trading or guaranteed profits.</div>
 </section>
 
@@ -725,6 +739,63 @@ async function initializeFirebase(){
 
 initializeFirebase();
 
+</script>
+
+<!-- PWA INSTALL -->
+
+<script>
+(function(){
+ var card=document.getElementById("installCard");
+ var button=document.getElementById("installButton");
+ var message=document.getElementById("installMessage");
+ if(!card||!button||!message)return;
+ var deferredPrompt=null;
+ var STORAGE_KEY="kohistaniAppInstalled";
+
+ function isStandalone(){
+  return (window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)
+   ||window.navigator.standalone===true;
+ }
+
+ function hideInstallCard(){card.hidden=true;}
+
+ function showInstalledMessage(){
+  message.textContent="Kohistani AI Trader is installed.";
+  message.hidden=false;
+ }
+
+ window.addEventListener("beforeinstallprompt",function(event){
+  event.preventDefault();
+  deferredPrompt=event;
+  card.hidden=false;
+ });
+
+ button.addEventListener("click",async function(){
+  if(!deferredPrompt){hideInstallCard();return;}
+  var promptEvent=deferredPrompt;
+  deferredPrompt=null;
+  try{
+   promptEvent.prompt();
+   await promptEvent.userChoice;
+  }catch(e){}
+  hideInstallCard();
+ });
+
+ window.addEventListener("appinstalled",function(){
+  deferredPrompt=null;
+  hideInstallCard();
+  try{localStorage.setItem(STORAGE_KEY,"1");}catch(e){}
+  showInstalledMessage();
+ });
+
+ var alreadyInstalled=false;
+ try{alreadyInstalled=localStorage.getItem(STORAGE_KEY)==="1";}catch(e){}
+
+ if(isStandalone()||alreadyInstalled){
+  hideInstallCard();
+  if(alreadyInstalled)showInstalledMessage();
+ }
+})();
 </script>
 
 <!-- SERVICE WORKER -->
