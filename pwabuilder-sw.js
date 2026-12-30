@@ -6,7 +6,7 @@
  * Bump CACHE_VERSION whenever the cached app shell changes.
  */
 
-const CACHE_VERSION = "1";
+const CACHE_VERSION = "2";
 const CACHE_NAME = "kohistani-shell-v" + CACHE_VERSION;
 
 /* Offline fallback page shown for navigations that are not the app shell. */
@@ -18,8 +18,11 @@ const APP_SHELL = [
   "./index.html",
   "./offline.html",
   "./manifest.json",
+  "./favicon.ico",
+  "./apple-touch-icon.png",
   "./launchericon-192x192.png",
-  "./launchericon-512x512.png"
+  "./launchericon-512x512.png",
+  "./maskable-512x512.png"
 ];
 
 /* Cache names produced by earlier service worker versions. */
