@@ -1,8 +1,8 @@
 /*
  * Kohistani AI Trader - offline service worker
  *
- * Self-contained: no external Workbox/CDN dependency, so the worker can
- * install and run with the network unavailable.
+ * Self-contained: no external CDN dependency, so the worker can install
+ * and run with the network unavailable.
  * Bump CACHE_VERSION whenever the cached app shell changes.
  */
 

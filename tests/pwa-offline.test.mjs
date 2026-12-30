@@ -203,9 +203,16 @@ test("browser: worker registers, shell is cached and offline fallback works", as
       const registration = await Promise.race([
         navigator.serviceWorker.ready,
         new Promise((_, reject) =>
-          setTimeout(() => reject(new Error("service worker did not activate")), 15000)
+          setTimeout(() => reject(new Error("service worker did not become ready")), 15000)
         )
       ]);
+
+      // "ready" can resolve while the worker is still activating; wait for the
+      // terminal state instead of sampling once.
+      const deadline = Date.now() + 15000;
+      while (registration.active && registration.active.state !== "activated" && Date.now() < deadline) {
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
 
       return {
         hasWorker: !!navigator.serviceWorker,
@@ -217,11 +224,17 @@ test("browser: worker registers, shell is cached and offline fallback works", as
 
     assert.equal(worker.hasWorker, true, "serviceWorker API available");
     assert.equal(worker.active, true, "service worker must be active");
-    assert.equal(worker.state, "activated");
+    assert.equal(worker.state, "activated", "worker must reach the activated state");
     assert.match(worker.script, /\/pwabuilder-sw\.js$/);
 
     // Reload so the claimed worker is known to control the page.
     await page.reload({ waitUntil: "load" });
+
+    await page.waitForFunction(
+      () => !!navigator.serviceWorker.controller,
+      null,
+      { timeout: 10000 }
+    );
 
     assert.equal(
       await page.evaluate(() => !!navigator.serviceWorker.controller),
