@@ -618,23 +618,231 @@ function resetDemo(){
  render();
 }
 
-/* TRADING ACADEMY */
+/* TRADING ACADEMY — 8 LANGUAGES, LESSONS, QUIZ, CALCULATOR */
 
-const lessons=[
- ["Trading Basics","Trading means buying and selling financial assets. Learn the risks before participating."],
- ["Markets","Understand stocks, forex, crypto and commodities."],
- ["Candlesticks","Learn how open, high, low and close prices form a candle."],
- ["Trends","Understand uptrends, downtrends and sideways markets."],
- ["Support & Resistance","Learn how traders identify possible price reaction zones."],
- ["Risk Management","Learn position sizing, stop losses and capital protection."],
- ["Demo Trading","Practise trading with virtual money before risking real capital."],
- ["Trading Psychology","Understand patience, discipline and emotional decisions."]
-];
+const coursesByLanguage={
+ur:[
+["ٹریڈنگ کا تعارف","ٹریڈنگ میں مالی اثاثے خریدے اور بیچے جاتے ہیں۔ منافع یقینی نہیں اور نقصان بھی ہو سکتا ہے۔","ٹریڈنگ کیا ہے؟","اثاثے خریدنا اور بیچنا"],
+["مارکیٹس کی اقسام","اسٹاک، فاریکس، کرپٹو اور کموڈیٹیز مختلف مارکیٹس ہیں۔","فاریکس میں کیا ٹریڈ ہوتا ہے؟","کرنسی کے جوڑے"],
+["کینڈل اسٹک","کینڈل کا جسم اوپن اور کلوز قیمت دکھاتا ہے۔","کینڈل کا جسم کیا دکھاتا ہے؟","اوپن اور کلوز قیمت"],
+["ٹرینڈ کی پہچان","اپ ٹرینڈ میں قیمت اوپر اور ڈاؤن ٹرینڈ میں نیچے جاتی ہے۔","اپ ٹرینڈ کیا ہے؟","قیمت کا اوپر جانا"],
+["سپورٹ اور ریزسٹنس","سپورٹ خریداری اور ریزسٹنس فروخت کا اہم علاقہ ہے۔","سپورٹ کیا ہے؟","خریداری بڑھنے کا علاقہ"],
+["رسک مینجمنٹ","ہر ٹریڈ سے پہلے نقصان کی حد طے کریں۔","اسٹاپ لاس کا مقصد؟","نقصان محدود کرنا"],
+["ڈیمو ٹریڈنگ","ڈیمو اکاؤنٹ میں فرضی رقم سے مشق ہوتی ہے۔","ڈیمو میں کون سی رقم ہوتی ہے؟","فرضی رقم"],
+["ٹریڈنگ نفسیات","لالچ اور خوف غلط فیصلے کروا سکتے ہیں۔","جلد بازی کیا کر سکتی ہے؟","غلط فیصلے"]
+],
+en:[
+["Introduction to Trading","Trading means buying and selling financial assets. Losses are possible.","What is trading?","Buying and selling assets"],
+["Types of Markets","Stocks, forex, crypto and commodities are different markets.","What is traded in forex?","Currency pairs"],
+["Candlesticks","The candle body shows open and close prices.","What does the body show?","Open and close prices"],
+["Trends","An uptrend moves higher. A downtrend moves lower.","What is an uptrend?","Price moving upward"],
+["Support and Resistance","Support is an area where buying may increase.","What is support?","An area where buying may increase"],
+["Risk Management","Set a loss limit before trading.","What is a stop-loss for?","Limiting possible loss"],
+["Demo Trading","A demo account uses virtual money for practice.","What does a demo use?","Virtual money"],
+["Trading Psychology","Fear and greed can cause poor decisions.","What can rushing cause?","Poor decisions"]
+],
+ar:[
+["مقدمة في التداول","التداول هو شراء الأصول المالية وبيعها. الخسارة ممكنة.","ما هو التداول؟","شراء الأصول وبيعها"],
+["أنواع الأسواق","تشمل الأسواق الأسهم والفوركس والعملات الرقمية والسلع.","ماذا يُتداول في الفوركس؟","أزواج العملات"],
+["الشموع","يمثل جسم الشمعة سعري الافتتاح والإغلاق.","ماذا يمثل جسم الشمعة؟","الافتتاح والإغلاق"],
+["الاتجاهات","الاتجاه الصاعد يتحرك للأعلى والهابط للأسفل.","ما هو الاتجاه الصاعد؟","حركة السعر للأعلى"],
+["الدعم والمقاومة","الدعم منطقة قد يزداد فيها الشراء.","ما هو الدعم؟","منطقة زيادة الشراء"],
+["إدارة المخاطر","حدد حد الخسارة قبل التداول.","ما هدف وقف الخسارة؟","تقليل الخسائر"],
+["التداول التجريبي","يستخدم الحساب التجريبي أموالاً افتراضية.","ما نوع المال؟","أموال افتراضية"],
+["نفسية التداول","قد يسبب الخوف والطمع قرارات سيئة.","ماذا يسبب التسرع؟","قرارات سيئة"]
+],
+hi:[
+["ट्रेडिंग का परिचय","ट्रेडिंग में संपत्ति खरीदी और बेची जाती है। नुकसान भी हो सकता है।","ट्रेडिंग क्या है?","संपत्ति खरीदना और बेचना"],
+["बाजार के प्रकार","स्टॉक, फॉरेक्स और क्रिप्टो अलग-अलग बाजार हैं।","फॉरेक्स में क्या ट्रेड होता है?","मुद्राएं"],
+["कैंडलस्टिक","कैंडलस्टिक कीमत के बदलाव को दिखाती है।","कैंडल क्या दिखाती है?","कीमत का बदलाव"],
+["ट्रेंड","बाजार ऊपर या नीचे जा सकता है।","ऊपर जाने वाले ट्रेंड को क्या कहते हैं?","अपट्रेंड"],
+["सपोर्ट और रेजिस्टेंस","सपोर्ट नीचे और रेजिस्टेंस ऊपर होता है।","रेजिस्टेंस कहाँ होता है?","ऊपर"],
+["रिस्क मैनेजमेंट","हर ट्रेड में जोखिम सीमित रखना जरूरी है।","स्टॉप लॉस क्यों लगाते हैं?","नुकसान सीमित करने के लिए"],
+["डेमो ट्रेडिंग","डेमो में नकली पैसे से अभ्यास होता है।","डेमो में असली पैसा लगता है?","नहीं"],
+["ट्रेडिंग मनोविज्ञान","डर और लालच गलत फैसले करा सकते हैं।","जल्दबाजी से क्या होता है?","गलत फैसले"]
+],
+zh:[
+["交易入门","交易是买卖金融资产，也可能亏损。","什么是交易？","买卖资产"],
+["市场类型","股票、外汇和加密货币是不同的市场。","外汇交易什么？","货币"],
+["K线图","K线图显示价格变化。","K线图显示什么？","价格变化"],
+["趋势","市场可以上涨或下跌。","上涨趋势叫什么？","上升趋势"],
+["支撑与阻力","支撑位在下方，阻力位在上方。","阻力位在哪里？","上方"],
+["风险管理","每次交易都要控制风险。","止损的目的是什么？","限制亏损"],
+["模拟交易","模拟交易使用虚拟资金练习。","模拟交易使用真钱吗？","不使用"],
+["交易心理","恐惧和贪婪会导致错误决定。","急于交易会怎样？","做出错误决定"]
+],
+es:[
+["Introducción al trading","El trading consiste en comprar y vender activos. Puede haber pérdidas.","¿Qué es el trading?","Comprar y vender activos"],
+["Tipos de mercados","Existen mercados de acciones, divisas y criptomonedas.","¿Qué se negocia en Forex?","Divisas"],
+["Velas japonesas","Las velas muestran los cambios de precio.","¿Qué muestran las velas?","Cambios de precio"],
+["Tendencias","El mercado puede subir o bajar.","¿Cómo se llama una tendencia al alza?","Tendencia alcista"],
+["Soporte y resistencia","El soporte está abajo y la resistencia arriba.","¿Dónde se encuentra la resistencia?","Arriba"],
+["Gestión del riesgo","Es importante limitar el riesgo.","¿Para qué sirve el stop loss?","Limitar pérdidas"],
+["Trading demo","La cuenta demo usa dinero virtual.","¿Se usa dinero real en demo?","No"],
+["Psicología del trading","El miedo y la codicia pueden causar malas decisiones.","¿Qué causa la prisa?","Malas decisiones"]
+],
+fr:[
+["Introduction au trading","Le trading consiste à acheter et vendre des actifs. Des pertes sont possibles.","Qu'est-ce que le trading ?","Acheter et vendre des actifs"],
+["Types de marchés","Il existe les marchés des actions, du Forex et des cryptomonnaies.","Que négocie-t-on sur le Forex ?","Des devises"],
+["Chandeliers","Les chandeliers montrent les variations des prix.","Que montrent les chandeliers ?","Les variations des prix"],
+["Tendances","Le marché peut monter ou baisser.","Comment appelle-t-on une tendance à la hausse ?","Tendance haussière"],
+["Support et résistance","Le support est en bas et la résistance en haut.","Où se trouve la résistance ?","En haut"],
+["Gestion du risque","Il est important de limiter le risque.","À quoi sert le stop loss ?","À limiter les pertes"],
+["Trading démo","Le compte démo utilise de l'argent virtuel.","Utilise-t-on de l'argent réel en démo ?","Non"],
+["Psychologie du trading","La peur et la cupidité peuvent provoquer de mauvaises décisions.","Que provoque la précipitation ?","De mauvaises décisions"]
+],
+tr:[
+["Ticarete Giriş","Ticaret, finansal varlıkları alıp satmaktır. Zarar da olabilir.","Ticaret nedir?","Varlık alıp satmak"],
+["Piyasa Türleri","Hisse senedi, Forex ve kripto farklı piyasalardır.","Forex'te ne işlem görür?","Döviz"],
+["Mum Grafikleri","Mum grafikleri fiyat değişimlerini gösterir.","Mum grafikleri neyi gösterir?","Fiyat değişimlerini"],
+["Trendler","Piyasa yükselebilir veya düşebilir.","Yükselen trende ne denir?","Yükseliş trendi"],
+["Destek ve Direnç","Destek aşağıda, direnç yukarıda bulunur.","Direnç nerede bulunur?","Yukarıda"],
+["Risk Yönetimi","Her işlemde riski sınırlamak önemlidir.","Zarar durdurma ne işe yarar?","Zararı sınırlamak"],
+["Demo İşlem","Demo hesap sanal parayla pratik yapmayı sağlar.","Gerçek para kullanılır mı?","Hayır"],
+["İşlem Psikolojisi","Korku ve açgözlülük yanlış kararlara yol açabilir.","Acele etmek neye yol açar?","Yanlış kararlara"]
+]
+};
 
-document.getElementById("lessons").innerHTML=lessons.map((l,i)=>
- '<div class="card"><h3>Lesson '+(i+1)+': '+
- safe(l[0])+'</h3><p class="muted">'+safe(l[1])+'</p></div>'
-).join("");
+const learnStrings={
+ur:{title:"ابتدائی ٹریڈنگ کورس",desc:"آسان اسباق کے ذریعے ٹریڈنگ سیکھیں۔",quizButton:"کوئز شروع کریں",calcTitle:"ڈیمو ٹریڈنگ کیلکولیٹر",calcDesc:"یہ فرضی حساب ہے، حقیقی تجارت نہیں۔",investment:"فرضی سرمایہ",change:"منافع یا نقصان فیصد",calc:"حساب کریں",riskTitle:"رسک مینجمنٹ",riskDesc:"اپنا سارا سرمایہ ایک ٹریڈ میں نہ لگائیں۔",correct:"درست جواب! شاباش۔",invalid:"درست رقم درج کریں۔",wrong:"غلط جواب۔ درست جواب: ",score:"آپ کا اسکور: "},
+en:{title:"Beginner Trading Course",desc:"Learn trading through simple lessons.",quizButton:"Start Quiz",calcTitle:"Demo Trading Calculator",calcDesc:"This is a hypothetical calculation, not real trading.",investment:"Virtual Investment",change:"Profit or Loss Percentage",calc:"Calculate",riskTitle:"Risk Management",riskDesc:"Do not invest all your money in one trade.",correct:"Correct answer! Well done.",invalid:"Enter a valid amount.",wrong:"Wrong answer. Correct answer: ",score:"Your score: "},
+ar:{title:"دورة التداول للمبتدئين",desc:"تعلم التداول من خلال دروس سهلة.",quizButton:"ابدأ الاختبار",calcTitle:"حاسبة التداول التجريبي",calcDesc:"هذا حساب افتراضي وليس تداولاً حقيقياً.",investment:"رأس المال الافتراضي",change:"نسبة الربح أو الخسارة",calc:"احسب",riskTitle:"إدارة المخاطر",riskDesc:"لا تستثمر كل أموالك في صفقة واحدة.",correct:"إجابة صحيحة! أحسنت.",invalid:"أدخل مبلغاً صحيحاً.",wrong:"إجابة خاطئة. الإجابة الصحيحة: ",score:"نتيجتك: "},
+hi:{title:"शुरुआती ट्रेडिंग कोर्स",desc:"आसान पाठों से ट्रेडिंग सीखें।",quizButton:"क्विज़ शुरू करें",calcTitle:"डेमो ट्रेडिंग कैलकुलेटर",calcDesc:"यह काल्पनिक गणना है, वास्तविक ट्रेडिंग नहीं।",investment:"काल्पनिक पूंजी",change:"लाभ या हानि प्रतिशत",calc:"गणना करें",riskTitle:"जोखिम प्रबंधन",riskDesc:"अपना सारा पैसा एक ट्रेड में न लगाएं।",correct:"सही जवाब! शाबाश।",invalid:"सही राशि दर्ज करें।",wrong:"गलत उत्तर। सही उत्तर: ",score:"आपका स्कोर: "},
+zh:{title:"初级交易课程",desc:"通过简单课程学习交易。",quizButton:"开始测验",calcTitle:"模拟交易计算器",calcDesc:"这是模拟计算，不是真实交易。",investment:"虚拟资金",change:"盈利或亏损百分比",calc:"计算",riskTitle:"风险管理",riskDesc:"不要把所有资金投入一笔交易。",correct:"回答正确！做得好。",invalid:"请输入有效金额。",wrong:"回答错误。正确答案：",score:"你的得分："},
+es:{title:"Curso básico de trading",desc:"Aprende trading con lecciones sencillas.",quizButton:"Iniciar cuestionario",calcTitle:"Calculadora de trading demo",calcDesc:"Este cálculo es hipotético, no es trading real.",investment:"Capital virtual",change:"Porcentaje de ganancia o pérdida",calc:"Calcular",riskTitle:"Gestión del riesgo",riskDesc:"No inviertas todo tu dinero en una operación.",correct:"¡Respuesta correcta! Muy bien.",invalid:"Introduce una cantidad válida.",wrong:"Respuesta incorrecta. Respuesta correcta: ",score:"Tu puntuación: "},
+fr:{title:"Cours de trading pour débutants",desc:"Apprenez le trading avec des leçons simples.",quizButton:"Commencer le quiz",calcTitle:"Calculateur de trading démo",calcDesc:"Ce calcul est fictif, ce n'est pas du trading réel.",investment:"Capital virtuel",change:"Pourcentage de gain ou de perte",calc:"Calculer",riskTitle:"Gestion des risques",riskDesc:"N'investissez pas tout votre argent dans une seule opération.",correct:"Bonne réponse ! Bravo.",invalid:"Entrez un montant valide.",wrong:"Réponse incorrecte. Bonne réponse : ",score:"Votre score : "},
+tr:{title:"Başlangıç Ticaret Kursu",desc:"Kolay derslerle ticareti öğrenin.",quizButton:"Sınavı Başlat",calcTitle:"Demo İşlem Hesaplayıcısı",calcDesc:"Bu varsayımsal bir hesaplamadır, gerçek işlem değildir.",investment:"Sanal sermaye",change:"Kâr veya zarar yüzdesi",calc:"Hesapla",riskTitle:"Risk Yönetimi",riskDesc:"Tüm paranızı tek bir işleme yatırmayın.",correct:"Doğru cevap! Aferin.",invalid:"Geçerli bir tutar girin.",wrong:"Yanlış cevap. Doğru cevap: ",score:"Puanınız: "}
+};
+
+let currentLessonIndex=0;
+let learnQuizScore=0;
+let answeredLessons=[];
+let learnLanguageRendered=null;
+
+function learnText(lang){
+ return learnStrings[lang]||learnStrings.en;
+}
+
+function renderLearn(){
+ const select=document.getElementById("learnLanguage");
+ if(!select)return;
+ const lang=select.value;
+ const t=learnText(lang);
+ const courses=coursesByLanguage[lang]||coursesByLanguage.en;
+
+ document.getElementById("learnCourseTitle").textContent=t.title;
+ document.getElementById("learnCourseDesc").textContent=t.desc;
+ document.getElementById("quizButton").textContent=t.quizButton;
+ document.getElementById("calcTitle").textContent=t.calcTitle;
+ document.getElementById("calcDesc").textContent=t.calcDesc;
+ document.getElementById("calcInvestmentLabel").textContent=t.investment;
+ document.getElementById("calcChangeLabel").textContent=t.change;
+ document.getElementById("calcButton").textContent=t.calc;
+ document.getElementById("riskTitle").textContent=t.riskTitle;
+ document.getElementById("riskDesc").textContent=t.riskDesc;
+
+ if(learnLanguageRendered!==lang){
+  learnLanguageRendered=lang;
+  learnQuizScore=0;
+  answeredLessons=[];
+  document.getElementById("studyCard").hidden=true;
+  document.getElementById("quiz").innerHTML="";
+  document.getElementById("calcResult").textContent="";
+ }
+
+ const box=document.getElementById("lessons");
+ box.innerHTML="";
+ courses.forEach((lesson,index)=>{
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="lesson-btn";
+  button.textContent=(index+1)+". "+lesson[0];
+  button.addEventListener("click",()=>openLesson(index));
+  box.appendChild(button);
+ });
+}
+
+function openLesson(index){
+ const lang=document.getElementById("learnLanguage").value;
+ const courses=coursesByLanguage[lang]||coursesByLanguage.en;
+ const lesson=courses[index];
+ if(!lesson)return;
+
+ currentLessonIndex=index;
+ document.getElementById("studyCard").hidden=false;
+ document.getElementById("lessonTitle").textContent=lesson[0];
+ document.getElementById("lessonContent").textContent=lesson[1];
+ document.getElementById("quiz").innerHTML="";
+ document.getElementById("studyCard").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function showQuiz(){
+ const lang=document.getElementById("learnLanguage").value;
+ const t=learnText(lang);
+ const courses=coursesByLanguage[lang]||coursesByLanguage.en;
+ const lesson=courses[currentLessonIndex]||courses[0];
+ const quiz=document.getElementById("quiz");
+ quiz.innerHTML="";
+
+ const question=document.createElement("h3");
+ question.textContent=lesson[2];
+ quiz.appendChild(question);
+
+ const wrongAnswers=[...new Set(
+  courses.map(item=>item[3]).filter(answer=>answer!==lesson[3])
+ )].slice(0,3);
+
+ const options=[lesson[3],...wrongAnswers];
+ for(let i=options.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [options[i],options[j]]=[options[j],options[i]];
+ }
+
+ options.forEach(option=>{
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="quiz-option";
+  button.textContent=option;
+  button.addEventListener("click",()=>{
+   quiz.querySelectorAll("button").forEach(b=>b.disabled=true);
+   const feedback=document.createElement("p");
+   if(option===lesson[3]){
+    if(!answeredLessons.includes(currentLessonIndex)){
+     learnQuizScore++;
+     answeredLessons.push(currentLessonIndex);
+    }
+    feedback.textContent=t.correct;
+    feedback.className="green";
+   }else{
+    feedback.textContent=t.wrong+lesson[3];
+    feedback.className="red";
+   }
+   const score=document.createElement("h3");
+   score.textContent=t.score+learnQuizScore+" / "+courses.length;
+   quiz.appendChild(feedback);
+   quiz.appendChild(score);
+  });
+  quiz.appendChild(button);
+ });
+}
+
+function calculateDemo(){
+ const lang=document.getElementById("learnLanguage").value;
+ const t=learnText(lang);
+ const investment=Number(document.getElementById("calcInvestment").value);
+ const change=Number(document.getElementById("calcChange").value);
+ const result=document.getElementById("calcResult");
+
+ if(!Number.isFinite(investment)||investment<=0||!Number.isFinite(change)){
+  result.textContent=t.invalid;
+  result.className="red";
+  return;
+ }
+
+ const total=investment+(investment*change/100);
+ result.textContent=total.toFixed(2);
+ result.className="";
+}
 
 /* AI MODULES */
 
@@ -660,14 +868,217 @@ document.getElementById("aiModules").innerHTML=modules.map(m=>
  '<p class="muted">Backend required • Planned module</p></div>'
 ).join("");
 
-/* ROBOT PREVIEW */
+/* ROBOT PREVIEW (HONEST SAMPLE DATA) */
+
+const robotSampleRows=[
+ ["XAUUSD","Sample preview: 2,350.00","Not a live quote"],
+ ["EURUSD","Sample preview: 1.0850","Not a live quote"],
+ ["GBPUSD","Sample preview: 1.2700","Not a live quote"],
+ ["BTCUSD","Sample preview: 65,000.00","Not a live quote"],
+ ["ETHUSD","Sample preview: 3,200.00","Not a live quote"]
+];
 
 document.getElementById("robotSignals").innerHTML=
- ["XAUUSD","EURUSD","GBPUSD","BTCUSD","ETHUSD"].map(a=>
-  '<div class="item"><b>'+safe(a)+
-  '</b> — Waiting for verified market data</div>'
+ robotSampleRows.map(r=>
+  '<div class="item"><b>'+safe(r[0])+
+  '</b> <span class="pill">Sample</span><br>'+
+  safe(r[1])+' • <span class="muted">'+safe(r[2])+'</span></div>'
  ).join("");
 
+/* MARKETS — LIVE QUOTES + TRADINGVIEW CHARTS */
+
+const MARKET_CACHE_KEY="kohistaniMarketCache";
+const MARKET_STALE_MS=5*60*1000;
+const MARKET_COINS=[
+ ["bitcoin","Bitcoin (BTC)"],
+ ["ethereum","Ethereum (ETH)"],
+ ["solana","Solana (SOL)"],
+ ["binancecoin","BNB"],
+ ["ripple","XRP"],
+ ["dogecoin","Dogecoin"]
+];
+
+const MARKET_PROVIDER={
+ id:"CoinGecko",
+ url:"https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,binancecoin,ripple,dogecoin&vs_currencies=usd",
+ async fetchQuotes(){
+  const response=await fetch(this.url,{headers:{Accept:"application/json"}});
+  if(!response.ok)throw new Error("Market API error: "+response.status);
+  const data=await response.json();
+  const quotes={};
+  MARKET_COINS.forEach(([id])=>{
+   const price=data&&data[id]&&Number(data[id].usd);
+   if(Number.isFinite(price)&&price>0){
+    quotes[id]=price;
+   }
+  });
+  if(!Object.keys(quotes).length)throw new Error("Market API returned no prices");
+  return quotes;
+ }
+};
+
+let marketLoaded=false;
+let marketLoading=false;
+let marketRefreshTimer=null;
+
+function formatMarketTime(ts){
+ const date=new Date(ts);
+ return Number.isFinite(date.getTime())?date.toLocaleTimeString():"unknown time";
+}
+
+function saveMarketCache(quotes,fetchedAt){
+ try{
+  localStorage.setItem(MARKET_CACHE_KEY,JSON.stringify({quotes,fetchedAt}));
+ }catch(e){}
+}
+
+function loadMarketCache(){
+ try{
+  const raw=JSON.parse(localStorage.getItem(MARKET_CACHE_KEY));
+  if(!raw||typeof raw!=="object"||!raw.quotes||typeof raw.quotes!=="object")return null;
+  const quotes={};
+  Object.keys(raw.quotes).forEach(id=>{
+   const value=Number(raw.quotes[id]);
+   if(/^[a-z]{2,20}$/.test(id)&&Number.isFinite(value)&&value>0)quotes[id]=value;
+  });
+  if(!Object.keys(quotes).length)return null;
+  return {quotes,fetchedAt:Number(raw.fetchedAt)||0};
+ }catch(e){
+  return null;
+ }
+}
+
+function renderMarketQuotes(quotes){
+ const box=document.getElementById("marketQuotes");
+ box.innerHTML=MARKET_COINS.filter(([id])=>quotes[id]).map(([id,name])=>
+  '<div class="price-row"><span>'+safe(name)+'</span><b>$'+
+  Number(quotes[id]).toLocaleString(undefined,{maximumFractionDigits:6})+'</b></div>'
+ ).join("");
+}
+
+function showCachedMarketQuotes(forceStale){
+ const cached=loadMarketCache();
+ if(!cached)return false;
+ renderMarketQuotes(cached.quotes);
+ const stale=!!forceStale||(Date.now()-cached.fetchedAt>MARKET_STALE_MS);
+ document.getElementById("marketUpdated").textContent=
+  (stale?"Cached prices: ":"Updated: ")+formatMarketTime(cached.fetchedAt)+
+  (stale?" — may be stale.":" • Source: "+MARKET_PROVIDER.id);
+ return true;
+}
+
+async function refreshMarketQuotes(){
+ if(marketLoading)return {ok:false,pending:true};
+ marketLoading=true;
+ const button=document.getElementById("marketRefresh");
+ if(button)button.disabled=true;
+ const status=document.getElementById("marketUpdated");
+ status.textContent="Loading live prices...";
+
+ try{
+  if(typeof navigator!=="undefined"&&navigator.onLine===false){
+   throw new Error("Offline");
+  }
+  const quotes=await MARKET_PROVIDER.fetchQuotes();
+  const now=Date.now();
+  saveMarketCache(quotes,now);
+  renderMarketQuotes(quotes);
+  status.textContent="Updated: "+formatMarketTime(now)+" • Source: "+MARKET_PROVIDER.id;
+  return {ok:true,source:MARKET_PROVIDER.id,quotes};
+ }catch(error){
+  if(!showCachedMarketQuotes(true)){
+   document.getElementById("marketQuotes").innerHTML=
+    '<p class="muted">Live prices are unavailable right now. Check your connection and try again.</p>';
+   status.textContent="Live prices unavailable.";
+  }
+  return {ok:false,error:String(error&&error.message||error)};
+ }finally{
+  marketLoading=false;
+  if(button)button.disabled=false;
+ }
+}
+
+function stopMarketAutoRefresh(){
+ if(marketRefreshTimer){
+  clearInterval(marketRefreshTimer);
+  marketRefreshTimer=null;
+ }
+}
+
+function onMarketsTabShown(){
+ if(!marketLoaded){
+  marketLoaded=true;
+  showCachedMarketQuotes(false);
+  refreshMarketQuotes();
+ }
+ if(!marketRefreshTimer){
+  marketRefreshTimer=setInterval(()=>{
+   if(activeTab==="markets"&&document.visibilityState==="visible"){
+    refreshMarketQuotes();
+   }
+  },60000);
+ }
+}
+
+const MARKET_CHARTS=[
+ {id:"btc-usd",title:"Bitcoin (BTC/USD)",symbol:"BITSTAMP:BTCUSD"},
+ {id:"eth-usd",title:"Ethereum (ETH/USD)",symbol:"BITSTAMP:ETHUSD"},
+ {id:"btc-usdt",title:"Binance Bitcoin (BTC/USDT)",symbol:"BINANCE:BTCUSDT"},
+ {id:"sol-usdt",title:"Solana (SOL/USDT)",symbol:"BINANCE:SOLUSDT"}
+];
+
+function chartWidgetUrl(symbol){
+ return "https://s.tradingview.com/widgetembed/?symbol="+encodeURIComponent(symbol)+
+  "&interval=60&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=07111f&theme=dark&style=1&timezone=Asia%2FKarachi";
+}
+
+function loadTradingViewChart(chart,button,holder){
+ if(holder.querySelector("iframe"))return;
+ const frame=document.createElement("iframe");
+ frame.className="chart-frame";
+ frame.src=chartWidgetUrl(chart.symbol);
+ frame.title=chart.title+" TradingView chart";
+ frame.loading="lazy";
+ frame.setAttribute("allowtransparency","true");
+ frame.setAttribute("scrolling","no");
+ frame.setAttribute("referrerpolicy","origin");
+ holder.appendChild(frame);
+ button.disabled=true;
+ button.textContent="Chart loaded";
+}
+
+function renderChartSlots(){
+ const box=document.getElementById("chartSlots");
+ if(!box)return;
+ box.innerHTML="";
+ MARKET_CHARTS.forEach(chart=>{
+  const wrap=document.createElement("div");
+  wrap.className="item";
+
+  const title=document.createElement("b");
+  title.textContent=chart.title;
+  wrap.appendChild(title);
+  wrap.appendChild(document.createElement("br"));
+
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="secondary";
+  button.id="load-chart-"+chart.id;
+  button.textContent="Load chart";
+
+  const holder=document.createElement("div");
+  holder.className="chart-box";
+
+  button.addEventListener("click",()=>loadTradingViewChart(chart,button,holder));
+
+  wrap.appendChild(button);
+  wrap.appendChild(holder);
+  box.appendChild(wrap);
+ });
+}
+
+renderLearn();
+renderChartSlots();
 render();
 </script>
 
@@ -682,10 +1093,41 @@ let auth=null;
 let createUserWithEmailAndPassword=null;
 let signInWithEmailAndPassword=null;
 let signOut=null;
+let sendEmailVerification=null;
+let sendPasswordResetEmail=null;
+
+const AUTH_BUTTON_IDS=["registerButton","loginButton","resetPasswordButton","logoutButton"];
+
+function setAuthButtonsDisabled(disabled){
+ AUTH_BUTTON_IDS.forEach(id=>{
+  const button=document.getElementById(id);
+  if(button)button.disabled=disabled;
+ });
+}
 
 function showAuthMessage(text){
  message.textContent=text;
 }
+
+function mapAuthError(error){
+ const code=error&&error.code?String(error.code):"";
+ const map={
+  "auth/email-already-in-use":"An account with this email already exists.",
+  "auth/invalid-email":"Enter a valid email address.",
+  "auth/weak-password":"Password must be at least 6 characters.",
+  "auth/user-not-found":"Email or password is incorrect.",
+  "auth/wrong-password":"Email or password is incorrect.",
+  "auth/invalid-credential":"Email or password is incorrect.",
+  "auth/missing-password":"Enter your password.",
+  "auth/missing-email":"Enter your email address.",
+  "auth/too-many-requests":"Too many attempts. Try again later.",
+  "auth/network-request-failed":"Network error. Check your internet connection.",
+  "auth/operation-not-allowed":"Email sign-in is not enabled in Firebase."
+ };
+ return map[code]||(error&&error.message?String(error.message):"Something went wrong.");
+}
+
+window.kohistaniAuth={mapAuthError};
 
 function credentials(){
 
@@ -705,28 +1147,47 @@ function credentials(){
 
 window.registerUser=async function(){
 
+ setAuthButtonsDisabled(true);
+
  try{
 
-  if(!auth)throw new Error("Firebase is not connected.");
+  if(!auth)throw new Error("Firebase is not connected. Check your internet connection.");
 
   const c=credentials();
 
-  await createUserWithEmailAndPassword(auth,c.email,c.password);
+  const result=await createUserWithEmailAndPassword(auth,c.email,c.password);
 
-  showAuthMessage("Account created successfully.");
+  let verificationNote="";
+
+  if(sendEmailVerification&&result&&result.user){
+   try{
+    await sendEmailVerification(result.user);
+    verificationNote=" Verification email sent.";
+   }catch(e){
+    verificationNote=" Could not send the verification email right now.";
+   }
+  }
+
+  showAuthMessage("Account created successfully."+verificationNote);
 
  }catch(e){
 
-  showAuthMessage(e.message);
+  showAuthMessage(e.code?mapAuthError(e):(e.message||"Could not create the account."));
+
+ }finally{
+
+  setAuthButtonsDisabled(!auth);
 
  }
 };
 
 window.loginUser=async function(){
 
+ setAuthButtonsDisabled(true);
+
  try{
 
-  if(!auth)throw new Error("Firebase is not connected.");
+  if(!auth)throw new Error("Firebase is not connected. Check your internet connection.");
 
   const c=credentials();
 
@@ -736,16 +1197,51 @@ window.loginUser=async function(){
 
  }catch(e){
 
-  showAuthMessage(e.message);
+  showAuthMessage(e.code?mapAuthError(e):(e.message||"Could not log in."));
+
+ }finally{
+
+  setAuthButtonsDisabled(!auth);
+
+ }
+};
+
+window.resetPasswordUser=async function(){
+
+ setAuthButtonsDisabled(true);
+
+ try{
+
+  if(!auth)throw new Error("Firebase is not connected. Check your internet connection.");
+
+  const email=document.getElementById("email").value.trim();
+
+  if(!/^\S+@\S+\.\S+$/.test(email)){
+   throw new Error("Enter a valid email address.");
+  }
+
+  await sendPasswordResetEmail(auth,email);
+
+  showAuthMessage("Password reset email sent.");
+
+ }catch(e){
+
+  showAuthMessage(e.code?mapAuthError(e):(e.message||"Could not send the reset email."));
+
+ }finally{
+
+  setAuthButtonsDisabled(!auth);
 
  }
 };
 
 window.logoutUser=async function(){
 
+ setAuthButtonsDisabled(true);
+
  try{
 
-  if(!auth)throw new Error("Firebase is not connected.");
+  if(!auth)throw new Error("Firebase is not connected. Check your internet connection.");
 
   await signOut(auth);
 
@@ -753,7 +1249,11 @@ window.logoutUser=async function(){
 
  }catch(e){
 
-  showAuthMessage(e.message);
+  showAuthMessage(e.code?mapAuthError(e):(e.message||"Could not log out."));
+
+ }finally{
+
+  setAuthButtonsDisabled(!auth);
 
  }
 };
@@ -790,14 +1290,18 @@ async function initializeFirebase(){
    authModule.signInWithEmailAndPassword;
 
   signOut=authModule.signOut;
+  sendEmailVerification=authModule.sendEmailVerification;
+  sendPasswordResetEmail=authModule.sendPasswordResetEmail;
 
   authModule.onAuthStateChanged(auth,user=>{
 
    status.textContent=user
-    ?"Logged in: "+user.email
+    ?"Logged in: "+(user.email||"account")+(user.emailVerified?" (verified)":" (email not verified)")
     :"Not logged in";
 
   });
+
+  setAuthButtonsDisabled(false);
 
   showAuthMessage("Firebase connected.");
 
