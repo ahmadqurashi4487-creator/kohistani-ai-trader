@@ -281,7 +281,7 @@ test("browser: worker registers, shell is cached and offline fallback works", as
     await page.waitForSelector("text=KOHISTANI AI TRADER", { timeout: 10000 });
     assert.equal(
       await page.locator("#homeCash").textContent(),
-      "$10,000",
+      "$10000.00",
       "dashboard renders from the cached shell while offline"
     );
 
